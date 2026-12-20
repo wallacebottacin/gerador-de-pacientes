@@ -47,7 +47,7 @@ def main():
     check('toda situação clínica tem condição crônica', all(s['cron'] for s in D['situacao']))
     check('nenhum trecho com HTML', not any('<' in x['t'] for k in D for x in D[k]))
     todos = '\n'.join(x['t'] for k in D for x in D[k])
-    for erro in ['Arcabose', '400 mg/jato', 'inti-inflamat', 'garganda', 'Se. Alex']:
+    for erro in ['Arcabose', '400 mg/jato', 'inti-inflamat', 'garganda', 'Se. Alex', '1437/82']:
         check(f'erro corrigido: "{erro}"', erro not in todos)
     textos = todos + ler('index.html') + ler('assets/js/app.js') + ler('README.md') + ler('NOTICE.md')
     check('nenhum travessão (em dash)', '\u2014' not in textos)

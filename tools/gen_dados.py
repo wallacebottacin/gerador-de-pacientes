@@ -21,7 +21,7 @@ CORRECOES = {
     'Flatulencia': 'Flatulência', 'diarréia': 'diarreia', 'alcóolicas': 'alcoólicas', 'alcool': 'álcool',
     'Ômega 3 capsula': 'Ômega 3 cápsula', 'ao unha': 'a unha', 'apresente nenhum': 'apresenta nenhum',
     'outro sinais': 'outros sinais', 'nao sabe dizer': 'não sabe dizer', 'cancer de próstata': 'câncer de próstata',
-    'Se. Alex': 'Sr. Alex', 'necessida de': 'necessita de', 'assitir': 'assistir', 'datilógrafra': 'datilógrafa',
+    'Se. Alex': 'Sr. Alex', '1437/82 mmHg': '143/82 mmHg', 'necessida de': 'necessita de', 'assitir': 'assistir', 'datilógrafra': 'datilógrafa',
     'apostentada': 'aposentada', 'viuvo': 'viúvo', 'cacháça': 'cachaça', 'hamister': 'hamster', 'indústria textil': 'indústria têxtil',
     'diminuido': 'diminuído', 'tabalho': 'trabalho', 'peder a barriga': 'perder a barriga', 'equanto': 'enquanto',
     'wisky': 'uísque', 'Whisky': 'uísque', 'beber gyn': 'beber gim', 'area educacional': 'área educacional', 'empresa área': 'empresa aérea',
