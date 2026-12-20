@@ -1,7 +1,8 @@
 # Histórico de versões
 
 ## [3.0.0] · 2026-12-20
-- Nova identidade visual própria e consultório farmacêutico virtual: consulta guiada em cinco etapas (anamnese, parâmetros, queixa, problemas da farmacoterapia e plano de cuidado), prontuário, avatar do paciente e registro SOAP.
+- Identidade visual de ficha clínica (papel, tinta, verde de farmácia e carimbo), sem emojis, e página inicial que apresenta o Gerador como ferramenta educacional para o ensino do cuidado farmacêutico em farmácia clínica.
+- Consultório farmacêutico virtual: consulta guiada em cinco etapas (anamnese, parâmetros, queixa, problemas da farmacoterapia e plano de cuidado), prontuário, avatar do paciente e registro SOAP.
 - Gabarito de problemas da farmacoterapia para cada trecho (186 anotações) e regras que cruzam os blocos; conduta esperada para as 54 queixas. Revisão docente em `docs/gabarito.md`.
 - Treino dos problemas da farmacoterapia, pontos de experiência, níveis, estrelas, sequências e conquistas.
 - Modo projeção para aula e link para a turma atender o mesmo paciente.

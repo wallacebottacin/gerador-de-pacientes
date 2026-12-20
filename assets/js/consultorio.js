@@ -27,18 +27,18 @@
   var NIVEIS = [[0, 'Calouro'], [150, 'Estagiário'], [400, 'Residente'], [800, 'Farmacêutico clínico'], [1500, 'Especialista'], [2500, 'Preceptor']];
   function nivel(x) { var n = 0; NIVEIS.forEach(function (v, i) { if (x >= v[0]) n = i; }); return n; }
   var CONQ = {
-    primeira: ['🩺', 'Primeiro atendimento', 'Concluiu a primeira consulta.'],
-    escuta: ['👂', 'Escuta ativa', 'Abriu a anamnese com uma pergunta aberta e não deixou nada de fora.'],
-    estrelas: ['⭐', 'Consulta exemplar', 'Fez uma consulta com 3 estrelas.'],
-    olho: ['🔎', 'Olho clínico', 'Encontrou todos os problemas essenciais de um caso.'],
-    alarme: ['🚨', 'Sinal de alarme', 'Reconheceu uma queixa que exigia encaminhamento urgente.'],
-    concilia: ['🧩', 'Conciliador', 'Achou uma discrepância entre prescrições.'],
-    ram: ['💊', 'Farmacovigilante', 'Identificou uma reação adversa.'],
-    armario: ['🏠', 'Guardião do armário', 'Percebeu um problema de armazenamento.'],
-    calculo: ['🧮', 'Conta certa', 'Calculou e classificou o IMC corretamente.'],
-    plantao: ['🏥', 'Plantão completo', 'Concluiu 10 consultas.'],
-    ficha: ['📋', 'Ficha na ponta da língua', 'Acertou 20 questões no treino dos problemas.'],
-    seq10: ['🔥', 'Dez seguidas', 'Acertou 10 questões seguidas no treino.']
+    primeira: ['1', 'Primeiro atendimento', 'Concluiu a primeira consulta.'],
+    escuta: ['A', 'Escuta ativa', 'Abriu a anamnese com uma pergunta aberta e não deixou nada de fora.'],
+    estrelas: ['3', 'Consulta exemplar', 'Fez uma consulta com 3 estrelas.'],
+    olho: ['P', 'Olho clínico', 'Encontrou todos os problemas essenciais de um caso.'],
+    alarme: ['!', 'Sinal de alarme', 'Reconheceu uma queixa que exigia encaminhamento urgente.'],
+    concilia: ['C', 'Conciliador', 'Achou uma discrepância entre prescrições.'],
+    ram: ['R', 'Farmacovigilante', 'Identificou uma reação adversa.'],
+    armario: ['Q', 'Guardião do armário', 'Percebeu um problema de armazenamento.'],
+    calculo: ['M', 'Conta certa', 'Calculou e classificou o IMC corretamente.'],
+    plantao: ['10', 'Plantão completo', 'Concluiu 10 consultas.'],
+    ficha: ['20', 'Ficha na ponta da língua', 'Acertou 20 questões no treino dos problemas.'],
+    seq10: ['S', 'Dez seguidas', 'Acertou 10 questões seguidas no treino.']
   };
 
   /* Som e vibração */
@@ -53,7 +53,7 @@
   function ganhaXp(n) {
     if (document.body.classList.contains('proj')) return;
     var a = nivel(E.xp); E.xp += n; salvar(); hud();
-    var b = nivel(E.xp); if (b > a) { SOM.fim(); toast('🎓', 'Novo nível: ' + NIVEIS[b][1], 'Você chegou a ' + NIVEIS[b][0] + ' pontos de experiência.'); }
+    var b = nivel(E.xp); if (b > a) { SOM.fim(); toast('↑', 'Novo nível: ' + NIVEIS[b][1], 'Você chegou a ' + NIVEIS[b][0] + ' pontos de experiência.'); }
   }
   function hud() {
     $('hudXp').textContent = E.xp; $('hudNv').textContent = NIVEIS[nivel(E.xp)][1];
@@ -244,11 +244,11 @@
   function avatar(c, tam) {
     var p = perfilDe(c), i = c.perfil, pele = ['#f6d3b3', '#e8b98f', '#c98b5c', '#a0663d', '#7a4a2a', '#5a3720'][(i * 7) % 6];
     var cab = p.idade >= 60 ? ['#d9d9d9', '#bdbdbd', '#efefef'][i % 3] : ['#2b1d14', '#4a3020', '#6b4a2b', '#1a1a1a', '#8a5a2b'][i % 5];
-    var roupa = ['#2bb39a', '#4f7cff', '#ff6b4a', '#8b6cf0', '#f2a93b', '#1f2a44'][(i * 3) % 6];
+    var roupa = ['#0f5c4c', '#2f5d8a', '#c4452f', '#6b5b3e', '#a8650f', '#1b2433'][(i * 3) % 6];
     var f = p.sexo === 'F', ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
     svg.setAttribute('viewBox', '0 0 120 120'); svg.setAttribute('width', tam || 96); svg.setAttribute('height', tam || 96); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('class', 'avatar');
     function s(tag, at) { var e = document.createElementNS(ns, tag); for (var k in at) e.setAttribute(k, at[k]); svg.appendChild(e); return e; }
-    s('circle', { cx: 60, cy: 60, r: 60, fill: '#ffe9dc' });
+    s('circle', { cx: 60, cy: 60, r: 60, fill: '#f3f0e8' });
     if (f) s('path', { d: 'M28 62c0-24 14-38 32-38s32 14 32 38v26H28z', fill: cab });
     s('path', { d: 'M22 120c2-22 18-34 38-34s36 12 38 34z', fill: roupa });
     s('rect', { x: 52, y: 72, width: 16, height: 16, rx: 6, fill: pele });
@@ -256,8 +256,8 @@
     if (f) s('path', { d: 'M38 52c2-14 10-22 22-22s20 8 22 22c-8-6-16-10-22-16-6 6-14 10-22 16z', fill: cab });
     else s('path', { d: p.idade >= 70 ? 'M38 50c0-10 10-18 22-18s22 8 22 18c-4-4-8-6-10-6-6 0-8 4-12 4s-6-4-12-4c-2 0-6 2-10 6z' : 'M37 52c0-15 10-23 23-23s23 8 23 23c-6-6-14-9-23-9s-17 3-23 9z', fill: cab });
     s('circle', { cx: 51, cy: 59, r: 2.6, fill: '#2b2b2b' }); s('circle', { cx: 69, cy: 59, r: 2.6, fill: '#2b2b2b' });
-    s('path', { d: 'M53 71c4 3 10 3 14 0', stroke: '#8a4b3a', 'stroke-width': 2.4, fill: 'none', 'stroke-linecap': 'round' });
-    if (p.idade >= 68 || G.perfil.visao.indexOf(i) >= 0) { s('circle', { cx: 51, cy: 59, r: 7, fill: 'none', stroke: '#1f2a44', 'stroke-width': 2 }); s('circle', { cx: 69, cy: 59, r: 7, fill: 'none', stroke: '#1f2a44', 'stroke-width': 2 }); s('path', { d: 'M58 59h4', stroke: '#1f2a44', 'stroke-width': 2 }); }
+    s('path', { d: 'M53 71c4 3 10 3 14 0', stroke: '#7a3e30', 'stroke-width': 2.4, fill: 'none', 'stroke-linecap': 'round' });
+    if (p.idade >= 68 || G.perfil.visao.indexOf(i) >= 0) { s('circle', { cx: 51, cy: 59, r: 7, fill: 'none', stroke: '#1b2433', 'stroke-width': 2 }); s('circle', { cx: 69, cy: 59, r: 7, fill: 'none', stroke: '#1b2433', 'stroke-width': 2 }); s('path', { d: 'M58 59h4', stroke: '#1b2433', 'stroke-width': 2 }); }
     return svg;
   }
 
@@ -285,7 +285,7 @@
     var b = $('painel'); if (!b) return; b.textContent = '';
     [['Experiência', E.xp + ' XP'], ['Nível', NIVEIS[nivel(E.xp)][1]], ['Consultas', String(E.consultas)], ['Acertos no treino', E.quiz.acertos + '/' + E.quiz.feitos]].forEach(function (x) { var d = el('div', 'stat'); d.appendChild(el('span', null, x[0])); d.appendChild(el('strong', null, x[1])); b.appendChild(d); });
     var cq = $('conquistas'); cq.textContent = '';
-    Object.keys(CONQ).forEach(function (id) { var c = CONQ[id], ok = E.conq.indexOf(id) >= 0, d = el('div', 'conq' + (ok ? ' tem' : '')); d.title = c[2]; d.appendChild(el('span', 'conq-i', ok ? c[0] : '🔒')); d.appendChild(el('span', null, c[1])); cq.appendChild(d); });
+    Object.keys(CONQ).forEach(function (id) { var c = CONQ[id], ok = E.conq.indexOf(id) >= 0, d = el('div', 'conq' + (ok ? ' tem' : '')); d.title = c[2]; d.appendChild(el('span', 'conq-i', ok ? c[0] : '·')); d.appendChild(el('span', null, c[1])); cq.appendChild(d); });
   }
 
   /* ---------- Consulta guiada ---------- */
@@ -339,7 +339,7 @@
   function avancar() { SOM.clique(); CS.passo++; desenhaConsulta(); if (!calmo) $('v-consulta').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   function titulo(a, t, sub) { a.appendChild(el('h2', 'cs-h', t)); if (sub) a.appendChild(el('p', 'cs-sub', sub)); }
   function botaoAvancar(a, txt, fn) { var b = el('button', 'btn prim grande', txt || 'Próxima etapa →'); b.type = 'button'; b.addEventListener('click', fn || avancar); var w = el('div', 'acoes'); w.appendChild(b); a.appendChild(w); return b; }
-  function revelar(a, fn) { if (!document.body.classList.contains('proj')) return; var b = el('button', 'btn ghost', '👁 Revelar resposta'); b.type = 'button'; b.addEventListener('click', function () { fn(); b.remove(); }); a.appendChild(b); }
+  function revelar(a, fn) { if (!document.body.classList.contains('proj')) return; var b = el('button', 'btn ghost', 'Revelar resposta'); b.type = 'button'; b.addEventListener('click', function () { fn(); b.remove(); }); a.appendChild(b); }
 
   function falas(id) {
     var c = CS.caso, X = contexto(c), r = [];
@@ -358,16 +358,16 @@
     var X = contexto(CS.caso);
     titulo(a, 'Etapa 1 · Anamnese', 'Converse com ' + X.p.primeiro + '. Escolha as perguntas na ordem que faria em um atendimento real. Abrir com uma pergunta aberta sobre a queixa vale bônus.');
     var chat = el('div', 'chat'); chat.setAttribute('aria-live', 'polite'); a.appendChild(chat);
-    var bv = el('div', 'msg paciente'); bv.appendChild(el('p', null, 'Bom dia! Pode me chamar de ' + X.p.primeiro + '.')); chat.appendChild(bv);
+    var bv = el('div', 'msg paciente'); bv.appendChild(el('span', 'quem', X.p.primeiro)); bv.appendChild(el('p', null, 'Bom dia! Pode me chamar de ' + X.p.primeiro + '.')); chat.appendChild(bv);
     var g = el('div', 'perguntas'); a.appendChild(g);
     var fim;
     function pergunta(q, bt) {
       bt.disabled = true; bt.classList.add('usada'); CS.perg.push(q.id); SOM.clique();
-      var me = el('div', 'msg far'); me.appendChild(el('p', null, q.t)); chat.appendChild(me);
-      var re = el('div', 'msg paciente'), fs = falas(q.id), ul = null;
+      var me = el('div', 'msg far'); me.appendChild(el('span', 'quem', 'Farmacêutico(a)')); me.appendChild(el('p', null, q.t)); chat.appendChild(me);
+      var re = el('div', 'msg paciente'), fs = falas(q.id), ul = null; re.appendChild(el('span', 'quem', X.p.primeiro));
       fs.forEach(function (f) { if (f.lista) { if (!ul) { ul = el('ul'); re.appendChild(ul); } ul.appendChild(el('li', null, f.t)); } else { ul = null; re.appendChild(el('p', null, f.t)); } });
       chat.appendChild(re);
-      if (q.tipo === 'indutora') { var n = el('div', 'nota alerta'); n.textContent = '⚠ ' + q.dica; chat.appendChild(n); SOM.erro(); }
+      if (q.tipo === 'indutora') { var n = el('div', 'nota alerta'); n.textContent = 'Atenção: ' + q.dica; chat.appendChild(n); SOM.erro(); }
       else anota(ROT_ACHADO[q.id], fs);
       re.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'nearest' });
       if (PERG.filter(function (x) { return x.tipo === 'aberta'; }).every(function (x) { return CS.perg.indexOf(x.id) >= 0; })) fim.textContent = 'Encerrar a anamnese →';
@@ -447,13 +447,13 @@
     titulo(a, 'Etapa 3 · Queixa principal', 'Decida a conduta para a queixa de ' + X.p.primeiro + ' e marque os cuidados que o restante do caso exige.');
     var qx = el('blockquote', 'queixa'); qx.textContent = D.queixa[CS.caso.queixa].t; a.appendChild(qx);
     a.appendChild(el('h3', 'cs-h3', 'Conduta'));
-    var g = opcoesGrupo('Conduta', [['f', '🏪 Manejar na farmácia'], ['e', '👩‍⚕️ Encaminhar'], ['u', '🚑 Encaminhar com urgência']], function (v) { esc = v; }); a.appendChild(g);
+    var g = opcoesGrupo('Conduta', [['f', 'Manejar na farmácia'], ['e', 'Encaminhar'], ['u', 'Encaminhar com urgência']], function (v) { esc = v; }); a.appendChild(g);
     a.appendChild(el('h3', 'cs-h3', 'Cuidados na escolha do tratamento'));
     var ck = el('div', 'checks'); a.appendChild(ck);
     var opc = CUIDADOS_TODOS.slice(); opc.push(['nenhum', 'Nenhum cuidado especial além do habitual.']);
     opc.forEach(function (o) { var l = el('label', 'chk'), i = el('input'); i.type = 'checkbox'; i.value = o[0]; i.addEventListener('change', function () { marcados[o[0]] = i.checked; }); l.appendChild(i); l.appendChild(el('span', null, o[1])); ck.appendChild(l); });
     var b = botaoAvancar(a, 'Conferir →', function () {
-      if (!esc) { toast('👆', 'Escolha uma conduta', ''); return; }
+      if (!esc) { toast('!', 'Escolha uma conduta', ''); return; }
       marca(g, cd.cod, esc);
       var pc = esc === cd.cod ? 10 : ((esc !== 'f' && cd.cod !== 'f') ? 5 : 0);
       var esper = cu.map(function (x) { return x.id; }); if (!esper.length) esper = ['nenhum'];
@@ -576,7 +576,7 @@
     });
     r.appendChild(tb); a.appendChild(r);
     var ac = el('div', 'acoes lado');
-    [['📋 Copiar o registro SOAP', function () { copiar(textoSoap(), 'Registro copiado.'); }], ['🖨 Imprimir', function () { window.print(); }], ['🔁 Refazer este caso', function () { iniciaConsulta(CS.caso); }], ['🩺 Próximo paciente', function () { iniciaConsulta(null); }]]
+    [['Copiar o registro SOAP', function () { copiar(textoSoap(), 'Registro copiado.'); }], ['Imprimir', function () { window.print(); }], ['Refazer este caso', function () { iniciaConsulta(CS.caso); }], ['Próximo paciente', function () { iniciaConsulta(null); }]]
       .forEach(function (x, i) { var b = el('button', i === 3 ? 'btn prim grande' : 'btn', x[0]); b.type = 'button'; b.addEventListener('click', x[1]); ac.appendChild(b); });
     a.appendChild(ac);
     var pre = el('details', 'soap'); pre.appendChild(el('summary', null, 'Ver o registro SOAP')); pre.appendChild(el('pre', null, textoSoap())); a.appendChild(pre);
@@ -623,7 +623,7 @@
         E.quiz.feitos++; if (ok) { E.quiz.acertos++; E.quiz.seq++; E.quiz.melhor = Math.max(E.quiz.melhor, E.quiz.seq); SOM.ok(); ganhaXp(5 + Math.min(E.quiz.seq, 5)); } else { E.quiz.seq = 0; SOM.erro(); }
         salvar(); placarTreino();
         if (E.quiz.acertos >= 20) conquista('ficha'); if (E.quiz.seq >= 10) conquista('seq10');
-        var fb = el('div', 'veredito ' + (ok ? 'ok' : 'meio')); fb.appendChild(el('strong', null, ok ? (E.quiz.seq >= 3 ? 'Certo! ' + E.quiz.seq + ' seguidas 🔥' : 'Certo!') : 'Resposta: ' + NOME_PF[certo]));
+        var fb = el('div', 'veredito ' + (ok ? 'ok' : 'meio')); fb.appendChild(el('strong', null, ok ? (E.quiz.seq >= 3 ? 'Certo! ' + E.quiz.seq + ' seguidas' : 'Certo!') : 'Resposta: ' + NOME_PF[certo]));
         fb.appendChild(el('p', null, it.alvo + ': ' + it.e)); var nx = el('button', 'btn prim', 'Próxima →'); nx.type = 'button'; nx.addEventListener('click', novaQuestao); fb.appendChild(nx);
         card.appendChild(fb); nx.focus({ preventScroll: true });
       });
@@ -631,7 +631,7 @@
     });
     card.appendChild(g); area.appendChild(card); placarTreino();
   }
-  function placarTreino() { var b = $('trPlacar'); b.textContent = ''; [['Acertos', E.quiz.acertos + '/' + E.quiz.feitos], ['Sequência', E.quiz.seq + (E.quiz.seq >= 3 ? ' 🔥' : '')], ['Melhor', String(E.quiz.melhor)]].forEach(function (x) { var d = el('div', 'stat'); d.appendChild(el('span', null, x[0])); d.appendChild(el('strong', null, x[1])); b.appendChild(d); }); }
+  function placarTreino() { var b = $('trPlacar'); b.textContent = ''; [['Acertos', E.quiz.acertos + '/' + E.quiz.feitos], ['Sequência', E.quiz.seq + (E.quiz.seq >= 3 ? ' seguidas' : '')], ['Melhor', String(E.quiz.melhor)]].forEach(function (x) { var d = el('div', 'stat'); d.appendChild(el('span', null, x[0])); d.appendChild(el('strong', null, x[1])); b.appendChild(d); }); }
   document.addEventListener('keydown', function (e) {
     if ($('v-treino').hidden || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName)) return;
     var n = parseInt(e.key, 10), g = document.querySelector('#trArea .opcoes'); if (!g) return;
@@ -700,12 +700,12 @@
   $('btLink').addEventListener('click', function () { copiar(location.origin + location.pathname + '#caso=' + codigo(GER.caso), 'Link copiado. Quem abrir verá este mesmo paciente.'); });
   $('btImprimir').addEventListener('click', function () { window.print(); });
   $('btAtender').addEventListener('click', function () { var c = {}; for (var k in GER.caso) c[k] = GER.caso[k]; location.hash = 'consulta=' + codigo(c); });
-  $('btGab').addEventListener('click', function () { var g = $('gerGab'); g.hidden = !g.hidden; this.setAttribute('aria-expanded', String(!g.hidden)); this.textContent = g.hidden ? '👁 Mostrar gabarito proposto' : '🙈 Esconder gabarito'; });
+  $('btGab').addEventListener('click', function () { var g = $('gerGab'); g.hidden = !g.hidden; this.setAttribute('aria-expanded', String(!g.hidden)); this.textContent = g.hidden ? 'Mostrar gabarito proposto' : 'Esconder gabarito'; });
   $('btCitar').addEventListener('click', function () { var M = ['jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'], d = new Date(); copiar($('citacao').textContent.trim() + ' Acesso em: ' + d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear() + '.', 'Referência copiada.'); });
-  $('btProj').addEventListener('click', function () { var on = document.body.classList.toggle('proj'); this.setAttribute('aria-pressed', String(on)); try { sessionStorage.setItem('gp_proj', on ? '1' : ''); } catch (e) { } toast(on ? '📽' : '💻', on ? 'Modo projeção ligado' : 'Modo projeção desligado', on ? 'Letras maiores e botão "Revelar resposta" em cada etapa. O progresso não é salvo neste modo.' : ''); if (CS && !$('v-consulta').hidden) desenhaConsulta(); });
+  $('btProj').addEventListener('click', function () { var on = document.body.classList.toggle('proj'); this.setAttribute('aria-pressed', String(on)); try { sessionStorage.setItem('gp_proj', on ? '1' : ''); } catch (e) { } toast(on ? '▣' : '▢', on ? 'Modo projeção ligado' : 'Modo projeção desligado', on ? 'Letras maiores e botão "Revelar resposta" em cada etapa. O progresso não é salvo neste modo.' : ''); if (CS && !$('v-consulta').hidden) desenhaConsulta(); });
   try { if (sessionStorage.getItem('gp_proj')) { document.body.classList.add('proj'); $('btProj').setAttribute('aria-pressed', 'true'); } } catch (e) { }
-  $('btSom').addEventListener('click', function () { E.som = !E.som; salvar(); this.textContent = E.som ? '🔊' : '🔇'; this.setAttribute('aria-pressed', String(E.som)); });
-  $('btSom').textContent = E.som ? '🔊' : '🔇';
+  $('btSom').addEventListener('click', function () { E.som = !E.som; salvar(); this.textContent = E.som ? 'Som: ligado' : 'Som: desligado'; this.setAttribute('aria-pressed', String(E.som)); });
+  $('btSom').textContent = E.som ? 'Som: ligado' : 'Som: desligado';
   $('btZerar').addEventListener('click', function () { if (this.dataset.c) { E = { xp: 0, consultas: 0, tres: 0, conq: [], quiz: { feitos: 0, acertos: 0, seq: 0, melhor: 0 }, som: E.som }; salvar(); hud(); painel(); this.textContent = 'Zerar meu progresso'; delete this.dataset.c; } else { this.dataset.c = '1'; this.textContent = 'Toque de novo para confirmar'; } });
   hud(); rota();
   window.GP_APP = { gabarito: gabarito, parametros: parametros, conduta: conduta, cuidados: cuidados, imc: imcDe, perfil: perfilDe, codigo: codigo, lerCodigo: lerCodigo, novoCaso: novoCaso, estado: function () { return E; }, consulta: function () { return CS; } };
