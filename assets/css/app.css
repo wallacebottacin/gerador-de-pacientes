@@ -1,8 +1,8 @@
 /* Gerador de Pacientes · identidade própria: consultório acolhedor (marinho, coral e menta) */
-@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/inter-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:optional;src:url(../fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:optional;src:url(../fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:optional;src:url(../fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:optional;src:url(../fonts/inter-latin-700-normal.woff2) format('woff2')}
 :root{--navy:#1f2a44;--navy2:#2c3a5c;--coral:#ff6b4a;--coral-d:#e2502f;--coral-c:#ffe9e2;--menta:#2bb39a;--menta-c:#e2f6f1;--creme:#fff8f1;--areia:#f4ebe0;
 --ink:#1d2333;--sub:#4a5468;--muted:#6c7488;--bd:#eadfd2;--card:#fff;--ok:#1f9d7a;--ok-c:#e3f6ef;--erro:#d64545;--erro-c:#fdeaea;--falta:#e88a1a;--falta-c:#fff1df;--info:#3b6fd8;--info-c:#e8efff;
 --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--sombra:0 1px 2px rgba(31,42,68,.06),0 8px 24px rgba(31,42,68,.07);--r:18px}
