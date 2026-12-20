@@ -98,9 +98,14 @@ def main():
 
         # Consulta completa
         pg.goto(base + '#consulta=0-0-0-0-0'); pg.wait_for_timeout(300)
-        check('consulta abre com o paciente do link', 'Helena' in pg.locator('#csPac').inner_text())
+        check('chamada do paciente antes da consulta', pg.locator('#btChamar').count() == 1 and 'Helena' in pg.locator('#csArea').inner_text())
+        pg.click('#btChamar'); pg.wait_for_timeout(150)
+        check('consulta abre com o paciente do link', 'Helena' in pg.locator('#csPac').inner_text() and pg.locator('#csAvatar svg').count() == 1)
+        c0 = int(pg.locator('#csConfV').inner_text())
         for t in ['O que traz', 'Me conte', 'Quais problemas', 'Quais medicamentos', 'exames ou medidas', 'Como você se sente', 'alergias']:
             pg.locator('.perg', has_text=t).click()
+        check('confiança do paciente sobe com perguntas abertas', int(pg.locator('#csConfV').inner_text()) > c0)
+        pg.wait_for_timeout(300); check('paciente responde no balão', len(pg.locator('#csFala').inner_text()) > 10)
         pg.locator('#csArea .acoes .btn').click(); pg.wait_for_timeout(100)
         check('anamnese completa iniciando pela queixa: 20 pontos', '20 de 20' in pg.locator('#csArea').inner_text())
         pg.locator('#csArea .acoes .btn').click()
@@ -127,6 +132,8 @@ def main():
         r = pg.locator('#csArea').inner_text()
         check('resultado com estrelas e 100 pontos possíveis', 'de 100 pontos' in r and pg.locator('.estrelas .on').count() >= 2, r[:120])
         check('XP e consulta registrados', pg.evaluate('GP_APP.estado().consultas') == 1 and pg.evaluate('GP_APP.estado().xp') > 50)
+        check('estrelas desenhadas como ícones', pg.locator('.estrelas svg').count() == 3)
+        check('placar de pontos atualizado', int(pg.evaluate("document.getElementById('csPts').textContent")) > 50)
         check('registro SOAP', 'S (subjetivo)' in pg.locator('.soap pre').text_content())
 
         # Consultas aleatórias completas, clicando em qualquer coisa
@@ -134,6 +141,7 @@ def main():
         for _ in range(6):
             pg.goto(base + '#consulta'); pg.reload(); pg.wait_for_timeout(200)
             try:
+                pg.click('#btChamar')
                 for _passo in range(14):
                     if 'de 100 pontos' in pg.locator('#csArea').inner_text(): break
                     livres = pg.locator('.perg:not(.usada)')
@@ -150,13 +158,23 @@ def main():
 
         # Treino
         pg.goto(base + '#treino'); pg.wait_for_timeout(200)
-        ok = 0
-        for _ in range(8):
+        f0 = pg.evaluate('GP_APP.estado().quiz.feitos'); fim = False
+        check('plantão com 3 vidas e cronômetro', pg.locator('.pl-vidas svg').count() == 3 and not pg.locator('.tr-tempo').evaluate("e => e.classList.contains('off')"))
+        for _ in range(14):
+            if pg.locator('#trArea .tr-fim').count(): fim = True; pg.keyboard.press('Enter'); pg.wait_for_timeout(60); continue
             pg.keyboard.press('1'); pg.wait_for_timeout(50)
-            ok += pg.locator('#trArea .veredito').count() == 1
             pg.keyboard.press('Enter'); pg.wait_for_timeout(50)
-        check('treino: 8 questões respondidas pelo teclado', ok == 8)
-        check('treino contabiliza', pg.evaluate('GP_APP.estado().quiz.feitos') >= 8)
+        check('treino: questões respondidas pelo teclado', pg.evaluate('GP_APP.estado().quiz.feitos') - f0 >= 8)
+        check('plantão termina com resultado e recomeça', fim and pg.locator('#trArea .opc').count() == 4)
+        pg.locator('.pl-cron').click(); pg.wait_for_timeout(50)
+        check('cronômetro pode ser desligado', pg.locator('.tr-tempo').evaluate("e => e.classList.contains('off')"))
+        pg.locator('.pl-cron').click()
+        pg.set_viewport_size({'width': 1440, 'height': 860}); pg.wait_for_timeout(100)
+        check('treino cabe numa tela no desktop', pg.evaluate("document.querySelector('#trArea .opcoes').getBoundingClientRect().bottom <= innerHeight"))
+        pg.goto(base + '#inicio'); pg.wait_for_timeout(100)
+        check('conquistas com ícones e barra de nível', pg.locator('#conquistas .conq-i svg').count() == pg.locator('#conquistas .conq').count() and pg.locator('#nivelBarra .nb-b span').count() == 1)
+        txt = pg.evaluate('document.body.innerText')
+        check('sem emojis ou símbolos no lugar de ícones', not any(ch in txt for ch in '✓✗★↻▣▢⭐🎉🏆'))
 
         # Gerador livre e links antigos
         pg.goto(base + '#gerador'); pg.wait_for_timeout(200)
@@ -176,7 +194,7 @@ def main():
         # Projeção
         pg.goto(base + '#consulta=0-0-0-0-0'); pg.reload(); pg.wait_for_timeout(200)
         xp0 = pg.evaluate('GP_APP.estado().xp')
-        pg.click('#btProj'); pg.wait_for_timeout(100)
+        pg.click('#btProj'); pg.wait_for_timeout(100); pg.click('#btChamar')
         pg.locator('#csArea .acoes .btn').click(); pg.locator('#csArea .acoes .btn').click()
         check('projeção: botão revelar resposta', pg.locator('#csArea .btn.ghost').count() == 1)
         pg.click('#btProj')

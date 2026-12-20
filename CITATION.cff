@@ -8,7 +8,7 @@ authors:
     affiliation: "Lab Coral, Departamento de Ciências Farmacêuticas, Universidade Federal de Pernambuco"
   - family-names: Bottacin
     given-names: Wadham Entringer
-version: 3.0.0
+version: 3.1.0
 doi: 10.5281/zenodo.25461202
 identifiers:
   - type: doi

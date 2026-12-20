@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## [3.1.0] · 2026-12-20
+- Consultório imersivo: a consulta ocupa a tela inteira, com cena do consultório, chamada do paciente por senha, paciente que responde em balão de fala e muda de expressão, barra de confiança do paciente, placar animado, dica de semiologia em cada etapa e confete na consulta com 3 estrelas.
+- Treino virou plantão: 10 casos, 3 vidas, cronômetro de 30 segundos (pode ser desligado; desligado no modo projeção), bônus de tempo, recorde e tela de resultado. No computador, caso e alternativas cabem numa só tela.
+- Ícones próprios em SVG no lugar de símbolos de texto: conquistas (com cadeado nas bloqueadas), estrelas, avisos e feedback. Barra de progresso até o próximo nível e duas conquistas novas (Vínculo e Plantão perfeito).
+- Sons novos (campainha da chamada, moeda dos pontos, contagem final do cronômetro), todos desligáveis.
+
 ## [3.0.0] · 2026-12-20
 - Identidade visual de ficha clínica (papel, tinta, verde de farmácia e carimbo), sem emojis, e página inicial que apresenta o Gerador como ferramenta educacional para o ensino do cuidado farmacêutico em farmácia clínica.
 - Consultório farmacêutico virtual: consulta guiada em cinco etapas (anamnese, parâmetros, queixa, problemas da farmacoterapia e plano de cuidado), prontuário, avatar do paciente e registro SOAP.
