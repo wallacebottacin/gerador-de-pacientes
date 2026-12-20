@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## [3.0.0] · 2026-12-20
+- Nova identidade visual própria e consultório farmacêutico virtual: consulta guiada em cinco etapas (anamnese, parâmetros, queixa, problemas da farmacoterapia e plano de cuidado), prontuário, avatar do paciente e registro SOAP.
+- Gabarito de problemas da farmacoterapia para cada trecho (186 anotações) e regras que cruzam os blocos; conduta esperada para as 54 queixas. Revisão docente em `docs/gabarito.md`.
+- Treino dos problemas da farmacoterapia, pontos de experiência, níveis, estrelas, sequências e conquistas.
+- Modo projeção para aula e link para a turma atender o mesmo paciente.
+- Rodapé padronizado com registro no INPI, TRL e contato; política de privacidade e termos de uso; SEO revisado.
+- Correção: a queixa de aftas era classificada como insônia.
+
 ## [2.0.0] · 2026-12-20
 - Nova versão web estática, publicada no GitHub Pages, sem servidor, banco de dados ou cadastro.
 - Conteúdo recuperado da planilha original: 199 perfis, 24 situações clínicas, 54 queixas, 57 experiências com a medicação e 59 outras informações (mais de 867 milhões de combinações).

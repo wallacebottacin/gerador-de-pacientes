@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Gerador de Pacientes">
+  <rect width="64" height="64" rx="16" fill="#1f2a44"/>
+  <path d="M14 18a8 8 0 0 1 8-8h20a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8H30l-9 8v-8h1a8 8 0 0 1-8-8z" fill="#ff6b4a"/>
+  <path d="M29 17h6v6h6v6h-6v6h-6v-6h-6v-6h6z" fill="#fff"/>
+  <circle cx="48" cy="48" r="7" fill="#2bb39a" stroke="#1f2a44" stroke-width="3"/>
+</svg>

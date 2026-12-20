@@ -27,3 +27,7 @@ Programa de computador registrado no Instituto Nacional da Propriedade Industria
 - Fontes **Inter** (Rasmus Andersson) e **Instrument Serif** (Instrument), sob a SIL Open Font License 1.1 (`assets/fonts/`).
 - Logotipo do **Lab Coral** (`assets/img/labcoral.svg`): marca do laboratório, usada apenas na versão oficial. Não é coberta pelas licenças acima e deve ser removida das versões modificadas.
 - A versão original em Django (`legado/django-2021/`) usa o framework Django (licença BSD) e o Bootstrap (licença MIT), carregados de fora do repositório.
+
+## Ficha de problemas da farmacoterapia
+
+A classificação usada no gabarito vem da ficha "Problemas da farmacoterapia", desenvolvida pela Profa. Dra. Thaís Teles de Souza (UFPB) e adaptada pelo Prof. Dr. Wallace Entringer Bottacin (UFPE). Versões modificadas devem manter este crédito.

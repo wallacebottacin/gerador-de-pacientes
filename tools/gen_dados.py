@@ -39,8 +39,8 @@ CRONICAS = [  # (rótulo, padrão no HMP)
 ]
 
 QUEIXAS = [  # (rótulo, padrão) avaliados em ordem
-    ('Insônia', r'dormir|ins[ôo]nia'), ('Micose de pele ou unha', r'micose|tinea|entre os dedos dos dois p[ée]s|pano branco|pitir'),
-    ('Tosse, resfriado e gripe', r'tosse|resfriad|gripe'), ('Acne e rosácea', r'acne|ros[áa]cea'), ('Aftas', r'afta'),
+    ('Aftas', r'afta'), ('Insônia', r'dormir|ins[ôo]nia'), ('Micose de pele ou unha', r'micose|tinea|entre os dedos dos dois p[ée]s|pano branco|pitir'),
+    ('Tosse, resfriado e gripe', r'tosse|resfriad|gripe'), ('Acne e rosácea', r'acne|ros[áa]cea'),
     ('Azia e má digestão', r'queima[cç][ãa]o|est[ôo]mago pesado'), ('Caspa e couro cabeludo', r'caspa|queda capilar|piolho|cabe[çc]a co[çc]ando'),
     ('Cólica, gases e constipação', r'c[óo]lica|constipa|pris[ãa]o de ventre|gases|barulhos estranhos|meteorismo'),
     ('Congestão nasal e rinite', r'congest[ãa]o nasal|nariz entupido|espirros'), ('Ferimentos, queimaduras e picadas', r'corte|queimadura|picad|hematoma'),

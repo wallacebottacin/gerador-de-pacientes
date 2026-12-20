@@ -2,93 +2,229 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gerador de Pacientes · casos clínicos para ensino de farmácia clínica</title>
-<meta name="description" content="Gera casos clínicos fictícios para ensino, treinamento e avaliação em farmacoterapia e cuidado farmacêutico. Gratuito, em português e sem cadastro.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gerador de Pacientes · consultório farmacêutico virtual para ensino de farmácia clínica</title>
+<meta name="description" content="Consultório farmacêutico virtual com pacientes fictícios: anamnese, parâmetros, problemas da farmacoterapia e plano de cuidado, com pontos. Gratuito.">
 <meta name="author" content="Wallace Entringer Bottacin; Wadham Entringer Bottacin">
-<meta name="keywords" content="caso clínico, gerador de casos clínicos, paciente simulado, farmácia clínica, cuidado farmacêutico, farmacoterapia, ensino farmacêutico, problemas relacionados a medicamentos, Lab Coral, UFPE">
-<meta name="theme-color" content="#0b2e38">
-<link rel="canonical" href="https://wallacebottacin.github.io/gerador-de-pacientes/">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="assets/img/icon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<meta name="keywords" content="caso clínico, gerador de casos clínicos, paciente simulado, consultório farmacêutico, semiologia farmacêutica, propedêutica, problemas da farmacoterapia, problemas relacionados a medicamentos, cuidado farmacêutico, farmácia clínica, ensino farmacêutico, gamificação">
+<meta name="theme-color" content="#1f2a44">
+<meta property="og:site_name" content="Gerador de Pacientes">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Gerador de Pacientes">
-<meta property="og:description" content="Casos clínicos fictícios para ensino de farmácia clínica, gerados na hora. Mais de 800 milhões de combinações.">
+<meta property="og:title" content="Gerador de Pacientes · consultório farmacêutico virtual">
+<meta property="og:description" content="Pacientes fictícios para treinar anamnese, interpretação de parâmetros, problemas da farmacoterapia e plano de cuidado.">
 <meta property="og:url" content="https://wallacebottacin.github.io/gerador-de-pacientes/">
-<meta property="og:image" content="https://wallacebottacin.github.io/gerador-de-pacientes/assets/img/icon-512.png">
+<meta property="og:image" content="https://wallacebottacin.github.io/gerador-de-pacientes/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gerador de Pacientes · Lab Coral, UFPE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gerador de Pacientes · consultório farmacêutico virtual">
+<meta name="twitter:description" content="Pacientes fictícios para treinar anamnese, interpretação de parâmetros, problemas da farmacoterapia e plano de cuidado.">
+<meta name="twitter:image" content="https://wallacebottacin.github.io/gerador-de-pacientes/assets/img/og-image.png">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="alternate" hreflang="pt-BR" href="https://wallacebottacin.github.io/gerador-de-pacientes/">
+<link rel="alternate" hreflang="x-default" href="https://wallacebottacin.github.io/gerador-de-pacientes/">
+<link rel="canonical" href="https://wallacebottacin.github.io/gerador-de-pacientes/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/app.css?v=__BUILD__">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":["SoftwareApplication","WebApplication"],"@id":"https://wallacebottacin.github.io/gerador-de-pacientes/#app","name":"Gerador de Pacientes","alternateName":"Software gerador de casos clínicos para ensino, treinamento e avaliação de profissionais de saúde nos campos da farmacoterapia, prescrição e terapêutica","url":"https://wallacebottacin.github.io/gerador-de-pacientes/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"pt-BR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"license":"https://www.gnu.org/licenses/gpl-3.0.html","softwareVersion":"2.0.0","identifier":"https://doi.org/10.5281/zenodo.25461202","codeRepository":"https://github.com/wallacebottacin/gerador-de-pacientes","audience":{"@type":"EducationalAudience","educationalRole":"student, teacher"},"description":"Gera casos clínicos fictícios, combinando perfil do paciente, situação clínica, queixa, experiência com a medicação e outras informações, para ensino e avaliação em farmácia clínica.","author":[{"@type":"Person","name":"Wallace Entringer Bottacin","url":"https://labcoral.org"},{"@type":"Person","name":"Wadham Entringer Bottacin"}],"publisher":{"@id":"https://labcoral.org/#org"}},
-{"@type":"ResearchOrganization","@id":"https://labcoral.org/#org","name":"Lab Coral · Laboratório de Saúde Digital e IA Aplicada à Clínica","url":"https://labcoral.org","parentOrganization":{"@type":"CollegeOrUniversity","name":"Universidade Federal de Pernambuco"}}
-]}
-</script>
+<link rel="stylesheet" href="assets/css/rodape.css?v=__BUILD__">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["SoftwareApplication", "WebApplication"], "@id": "https://wallacebottacin.github.io/gerador-de-pacientes/#app", "name": "Gerador de Pacientes", "alternateName": "Software gerador de casos clínicos para ensino, treinamento e avaliação de profissionais de saúde nos campos da farmacoterapia, prescrição e terapêutica", "url": "https://wallacebottacin.github.io/gerador-de-pacientes/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "pt-BR", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "softwareVersion": "3.0.0", "codeRepository": "https://github.com/wallacebottacin/gerador-de-pacientes", "audience": {"@type": "EducationalAudience", "educationalRole": "student, teacher"}, "educationalUse": ["simulação clínica", "autoavaliação", "aula expositiva dialogada"], "teaches": ["semiologia farmacêutica", "propedêutica", "problemas da farmacoterapia", "plano de cuidado farmacêutico"], "description": "Consultório farmacêutico virtual com pacientes fictícios: anamnese, interpretação de parâmetros clínicos, conduta para a queixa, identificação dos problemas da farmacoterapia e plano de cuidado, com pontuação e conquistas.", "featureList": ["Consulta guiada em cinco etapas", "Mais de 860 milhões de combinações de casos", "Gabarito proposto de problemas da farmacoterapia", "Treino dos problemas da farmacoterapia", "Modo projeção para aula", "Registro SOAP"], "author": [{"@type": "Person", "name": "Wallace Entringer Bottacin", "url": "https://labcoral.org"}, {"@type": "Person", "name": "Wadham Entringer Bottacin"}], "identifier": [{"@type": "PropertyValue", "propertyID": "DOI", "value": "10.5281/zenodo.25461202"}, {"@type": "PropertyValue", "propertyID": "Registro de Programa de Computador no INPI", "value": "BR512022003359-3"}], "sameAs": ["https://doi.org/10.5281/zenodo.25461202", "https://github.com/wallacebottacin/gerador-de-pacientes"], "dateModified": "2026-12-20", "image": "https://wallacebottacin.github.io/gerador-de-pacientes/assets/img/og-image.png", "screenshot": "https://wallacebottacin.github.io/gerador-de-pacientes/assets/img/og-image.png", "countryOfOrigin": "BR", "publisher": {"@id": "https://labcoral.org/#org"}, "provider": {"@id": "https://labcoral.org/#org"}, "maintainer": {"@id": "https://labcoral.org/#wallace"}, "additionalProperty": [{"@type": "PropertyValue", "name": "Nível de maturidade tecnológica (TRL)", "value": "TRL 9: em produção e aberto ao público"}], "termsOfService": "https://wallacebottacin.github.io/gerador-de-pacientes/termos/"}, {"@type": "FAQPage", "@id": "https://wallacebottacin.github.io/gerador-de-pacientes/#faq", "mainEntity": [{"@type": "Question", "name": "Os pacientes são reais?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Todos os pacientes são fictícios, montados a partir de trechos independentes escritos para ensino."}}, {"@type": "Question", "name": "Como o Gerador corrige os problemas da farmacoterapia se o caso muda a cada vez?", "acceptedAnswer": {"@type": "Answer", "text": "Cada trecho do caso traz os problemas que ele mesmo evidencia, e regras cruzam os blocos (gestação, idade, álcool, alergias, função renal, reações adversas sugeridas pela queixa). O gabarito é uma proposta didática para discussão."}}, {"@type": "Question", "name": "Posso usar em aula com datashow?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O modo projeção aumenta as letras e mostra um botão para revelar a resposta de cada etapa. Os estudantes podem abrir o mesmo paciente no celular pelo link do caso."}}, {"@type": "Question", "name": "Preciso de cadastro?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Tudo roda no navegador e o progresso fica só no seu aparelho."}}]}, {"@type": "ResearchOrganization", "@id": "https://labcoral.org/#org", "name": "Lab Coral · Laboratório de Saúde Digital e IA Aplicada à Clínica", "url": "https://labcoral.org/", "logo": "https://wallacebottacin.github.io/gerador-de-pacientes/assets/img/labcoral.svg", "email": "wallace.bottacin@ufpe.br", "parentOrganization": {"@type": "CollegeOrUniversity", "name": "Universidade Federal de Pernambuco", "url": "https://www.ufpe.br/"}, "contactPoint": {"@type": "ContactPoint", "contactType": "parcerias, colaborações e relato de problemas", "email": "wallace.bottacin@ufpe.br", "availableLanguage": ["pt-BR", "en"]}}, {"@type": "Person", "@id": "https://labcoral.org/#wallace", "name": "Wallace Entringer Bottacin", "honorificPrefix": "Prof. Dr.", "email": "wallace.bottacin@ufpe.br", "jobTitle": "Professor", "affiliation": {"@id": "https://labcoral.org/#org"}, "url": "https://labcoral.org/"}]}</script>
 </head>
 <body>
+<a class="pular" href="#main">Pular para o conteúdo</a>
 <header class="hd">
-  <a class="brand" href="./"><img src="assets/img/icon-32.png" alt="" width="28" height="28"><span>Gerador de Pacientes</span></a>
-  <nav><a href="#como-usar">Como usar</a><a href="#citar">Como citar</a><a href="https://github.com/wallacebottacin/gerador-de-pacientes">Código</a></nav>
+  <a class="brand" href="#inicio" aria-label="Gerador de Pacientes, início"><img src="assets/img/logo.svg" alt="" width="40" height="40"><span><strong>Gerador de Pacientes</strong><small>consultório farmacêutico virtual</small></span></a>
+  <nav class="nav" aria-label="Seções">
+    <a href="#consulta" data-v="consulta">Atender</a>
+    <a href="#treino" data-v="treino">Treinar</a>
+    <a href="#gerador" data-v="gerador">Gerador livre</a>
+    <a href="#ficha" data-v="ficha">Ficha</a>
+  </nav>
+  <div class="hd-ferr">
+    <a class="hud" href="#inicio" title="Seu progresso"><span class="hud-i">🎓</span><span><strong id="hudXp">0</strong> XP<span class="sep"> · </span><span id="hudNv">Calouro</span></span><span class="hud-b"><span id="hudBarra"></span></span></a>
+    <button id="btProj" class="ico" type="button" aria-pressed="false" title="Modo projeção (datashow)">📽</button>
+    <button id="btSom" class="ico" type="button" aria-pressed="true" title="Som">🔊</button>
+    <a class="lc" href="https://labcoral.org/" rel="noopener" title="Lab Coral · Laboratório de Saúde Digital e IA Aplicada à Clínica"><img src="assets/img/labcoral.svg" alt="" width="26" height="21"><span>Lab Coral</span></a>
+  </div>
 </header>
 
-<main id="main">
-  <section class="hero">
-    <h1>Casos clínicos para treinar o <em>cuidado farmacêutico</em></h1>
-    <p class="lead">Cada clique monta um paciente fictício, juntando perfil, situação clínica, queixa, experiência com a medicação e outras informações. São <strong id="nComb">milhões</strong> de combinações possíveis, todas em português.</p>
+<main id="main" tabindex="-1">
+
+<!-- INÍCIO -->
+<section id="v-inicio" class="view">
+  <div class="hero">
+    <div class="hero-t">
+      <p class="kicker">Ensino de semiologia, propedêutica e cuidado farmacêutico</p>
+      <h1>Seu consultório farmacêutico, <span>com pacientes que nunca se repetem</span></h1>
+      <p class="lead">Converse com o paciente, interprete os parâmetros, decida a conduta para a queixa, encontre os problemas da farmacoterapia e monte o plano de cuidado. São <strong class="nComb">milhões</strong> de combinações, corrigidas na hora.</p>
+      <div class="hero-acoes">
+        <a class="btn prim grande" href="#consulta">🩺 Atender um paciente</a>
+        <a class="btn grande" href="#treino">🧠 Treinar os problemas</a>
+      </div>
+    </div>
+    <div class="hero-sala" aria-hidden="true">
+      <div class="sala">
+        <div class="sala-placa">Consultório farmacêutico · Sala 1</div>
+        <div class="sala-msg a">O que traz você aqui hoje?</div>
+        <div class="sala-msg b">Não consigo dormir direito há meses…</div>
+        <div class="sala-msg a">E quais medicamentos você usa?</div>
+        <div class="sala-pts">+20 pts</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="trilhas">
+    <a class="trilha" href="#consulta"><span class="t-i">🩺</span><strong>Saber fazer</strong><span>Consulta completa em 5 etapas, do acolhimento ao plano de cuidado, com nota e registro SOAP.</span></a>
+    <a class="trilha" href="#treino"><span class="t-i">🧠</span><strong>Mostrar que sabe</strong><span>Questões rápidas sobre os <b class="nProb">71</b> problemas da farmacoterapia, com sequências e conquistas.</span></a>
+    <a class="trilha" href="#gerador"><span class="t-i">📽</span><strong>Usar em aula</strong><span>Gerador livre para o professor, modo projeção e link para a turma atender o mesmo paciente no celular.</span></a>
+  </div>
+
+  <section class="sec" aria-labelledby="progTit">
+    <h2 id="progTit">Seu progresso</h2>
+    <div id="painel" class="stats"></div>
+    <h3 class="sub">Conquistas</h3>
+    <div id="conquistas" class="conqs"></div>
+    <p class="muted">O progresso fica só neste aparelho. <button id="btZerar" class="link" type="button">Zerar meu progresso</button></p>
   </section>
 
-  <section class="painel" aria-label="Gerar caso">
-    <form id="filtros" class="filtros">
+  <section class="sec" id="metodo" aria-labelledby="metTit">
+    <h2 id="metTit">Como funciona a consulta</h2>
+    <ol class="metodo">
+      <li><strong>Anamnese</strong><span>Semiologia: escolha as perguntas e a ordem. Abrir com a queixa principal vale bônus; perguntas indutoras custam pontos.</span></li>
+      <li><strong>Parâmetros</strong><span>Propedêutica: calcule o IMC e classifique pressão, glicemias, lipídios e outros exames em relação à meta do paciente.</span></li>
+      <li><strong>Queixa</strong><span>Decida entre manejar na farmácia, encaminhar ou encaminhar com urgência, e marque os cuidados que o restante do caso exige.</span></li>
+      <li><strong>Problemas</strong><span>Percorra a ficha de problemas da farmacoterapia e compare com o gabarito, que mostra onde cada problema aparece no caso.</span></li>
+      <li><strong>Plano</strong><span>Para cada problema essencial, escolha a intervenção farmacêutica. No fim, copie ou imprima o registro SOAP.</span></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="perguntas" aria-labelledby="faqTit">
+    <h2 id="faqTit">Perguntas frequentes</h2>
+    <details class="faq"><summary>Os pacientes são reais?</summary><p>Não. Todos são fictícios, montados a partir de trechos independentes escritos para ensino. Algumas combinações podem soar pouco naturais, e essa revisão crítica também faz parte do exercício.</p></details>
+    <details class="faq"><summary>Como o gabarito acompanha o caso, se os blocos mudam?</summary><p>Cada trecho traz os problemas que ele mesmo evidencia (por exemplo, "prescrito pela manhã, toma à noite"). Regras cruzam os blocos: gestação, idade, consumo de álcool, alergias, função renal, formas de liberação prolongada e reações adversas sugeridas pela queixa. O gabarito é uma proposta didática para discussão e pode não esgotar as respostas corretas.</p></details>
+    <details class="faq"><summary>Como uso em aula?</summary><p>Ligue o modo projeção (📽 no topo): as letras crescem e cada etapa ganha um botão "Revelar resposta". Compartilhe o link do caso para que a turma atenda o mesmo paciente no celular, ou use o gerador livre para montar e imprimir casos.</p></details>
+    <details class="faq"><summary>De onde vem a ficha de problemas?</summary><p id="fonteFicha">Da ficha "Problemas da farmacoterapia", desenvolvida pela Profa. Dra. Thaís Teles de Souza (UFPB) e adaptada pelo Prof. Dr. Wallace Entringer Bottacin (UFPE).</p></details>
+  </section>
+
+  <section id="citar" class="sec" aria-labelledby="citTit">
+    <h2 id="citTit">Como citar</h2>
+    <div class="ref"><p class="ref-t" id="citacao">BOTTACIN, Wallace Entringer; BOTTACIN, Wadham Entringer. <strong>Gerador de Pacientes</strong>: software gerador de casos clínicos para ensino, treinamento e avaliação de profissionais de saúde nos campos da farmacoterapia, prescrição e terapêutica. Versão 3.0.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. DOI: 10.5281/zenodo.25461202. Disponível em: https://wallacebottacin.github.io/gerador-de-pacientes/.</p>
+      <button class="btn small" type="button" id="btCitar">📋 Copiar referência</button></div>
+    <p class="muted">O DOI aponta sempre para a versão mais recente. O repositório traz o arquivo <a href="https://github.com/wallacebottacin/gerador-de-pacientes/blob/main/CITATION.cff" rel="noopener">CITATION.cff</a>, que o GitHub converte para APA e BibTeX. Quer contribuir com novos trechos? Veja o <a href="https://github.com/wallacebottacin/gerador-de-pacientes#como-contribuir-com-casos" rel="noopener">guia no GitHub</a>.</p>
+  </section>
+</section>
+
+<!-- CONSULTA -->
+<section id="v-consulta" class="view" hidden aria-labelledby="csTit">
+  <h1 id="csTit" class="sr">Consulta farmacêutica</h1>
+  <div class="cs-topo">
+    <div id="csPac" class="pac"></div>
+    <div class="cs-ctrl">
+      <span id="csPts" class="pts">0 pts</span>
+      <details class="cs-filtros"><summary>Escolher o perfil do próximo paciente</summary>
+        <label>Sexo<select id="cfSexo"><option value="">Qualquer</option><option value="F">Feminino</option><option value="M">Masculino</option></select></label>
+        <label>Faixa etária<select id="cfIdade"><option value="">Qualquer</option><option value="adulto">Adulto</option><option value="idoso">Pessoa idosa</option></select></label>
+        <label>Condição crônica<select id="cfCron"><option value="">Qualquer</option></select></label>
+      </details>
+      <button id="btNovaConsulta" class="btn small" type="button">Novo paciente</button>
+    </div>
+  </div>
+  <ol id="csPassos" class="passos" aria-label="Etapas da consulta"></ol>
+  <div class="cs-grid">
+    <div id="csArea" class="cs-area" tabindex="-1"></div>
+    <aside class="pront" aria-labelledby="prTit">
+      <details open><summary id="prTit">📁 Prontuário</summary><div id="csPront"></div></details>
+    </aside>
+  </div>
+</section>
+
+<!-- TREINO -->
+<section id="v-treino" class="view" hidden aria-labelledby="trTit">
+  <div class="tr-topo"><h1 id="trTit">Treino dos problemas da farmacoterapia</h1><p class="lead">Leia o trecho e diga qual problema ele mostra. Cada acerto vale XP; acertos seguidos valem mais. No computador, as teclas 1 a 4 respondem.</p></div>
+  <div id="trPlacar" class="stats compacto"></div>
+  <div id="trArea"></div>
+</section>
+
+<!-- GERADOR LIVRE -->
+<section id="v-gerador" class="view" hidden aria-labelledby="gerTit">
+  <h1 id="gerTit">Gerador livre de casos</h1>
+  <p class="lead">Para o professor montar casos para aula, prova ou estudo dirigido. São <strong class="nComb">milhões</strong> de combinações; use os filtros para focar um tema e o botão Trocar para variar só uma parte do caso.</p>
+  <div class="painel-g">
+    <form class="filtros" onsubmit="return false">
       <label>Sexo<select id="fSexo"><option value="">Qualquer</option><option value="F">Feminino</option><option value="M">Masculino</option></select></label>
       <label>Faixa etária<select id="fIdade"><option value="">Qualquer</option><option value="adulto">Adulto (até 59 anos)</option><option value="idoso">Pessoa idosa (60 anos ou mais)</option></select></label>
       <label>Condição crônica<select id="fCron"><option value="">Qualquer</option></select></label>
       <label>Queixa<select id="fQueixa"><option value="">Qualquer</option></select></label>
     </form>
-    <div class="acoes">
-      <button id="btGerar" class="btn primary" type="button">Gerar paciente</button>
-      <button id="btCopiar" class="btn" type="button" disabled>📋 Copiar caso</button>
-      <button id="btLink" class="btn" type="button" disabled>🔗 Copiar link deste caso</button>
-      <button id="btImprimir" class="btn" type="button" disabled>🖨️ Imprimir</button>
-      <span id="status" class="muted" role="status" aria-live="polite"></span>
+    <div class="acoes lado">
+      <button id="btGerar" class="btn prim" type="button">🎲 Gerar paciente</button>
+      <button id="btAtender" class="btn" type="button">🩺 Atender este paciente</button>
+      <button id="btCopiar" class="btn" type="button">📋 Copiar caso</button>
+      <button id="btLink" class="btn" type="button">🔗 Link do caso</button>
+      <button id="btImprimir" class="btn" type="button">🖨 Imprimir</button>
+      <button id="btGab" class="btn" type="button" aria-expanded="false" aria-controls="gerGab">👁 Mostrar gabarito proposto</button>
     </div>
-  </section>
-
-  <article id="caso" class="caso" hidden aria-live="polite">
-    <header class="caso-hd"><h2>Caso clínico <span id="casoCod" class="cod"></span></h2><p class="muted">Paciente fictício, gerado para fins de ensino.</p></header>
+    <p id="status" class="muted" role="status" aria-live="polite"></p>
+  </div>
+  <article id="gerCaso" class="caso" hidden>
     <div id="blocos"></div>
+    <div id="gerGab" class="gab-prof" hidden></div>
   </article>
+</section>
 
-  <section id="como-usar" class="sec">
-    <h2>Como usar em aula</h2>
-    <ol>
-      <li>Escolha os filtros, se quiser focar um tema (por exemplo, pessoa idosa com diabetes), e clique em <strong>Gerar paciente</strong>.</li>
-      <li>Use o botão <strong>Trocar</strong> de cada bloco para variar só aquela parte do caso.</li>
-      <li>Peça aos estudantes que identifiquem os problemas relacionados à farmacoterapia, as necessidades de encaminhamento e as intervenções, e que montem o plano de cuidado.</li>
-      <li>Para que todos trabalhem o mesmo paciente, envie o <strong>link deste caso</strong> ou imprima.</li>
-    </ol>
-    <p>Os casos são montados de forma aleatória a partir de trechos independentes. Algumas combinações podem soar pouco naturais. Essa revisão crítica também faz parte do exercício. Alguns trechos trazem sinais de alerta de propósito, para treinar a decisão de encaminhar.</p>
-    <p class="muted">Todos os pacientes são fictícios. O Gerador é um recurso educacional e não deve ser usado para decisões sobre pacientes reais.</p>
-  </section>
+<!-- FICHA -->
+<section id="v-ficha" class="view" hidden aria-labelledby="fiTit">
+  <h1 id="fiTit">Ficha de problemas da farmacoterapia</h1>
+  <p class="lead">Depois da coleta de dados (etapa 1), percorra a ficha para encontrar os problemas e fazer a avaliação do caso (etapa 2). Em seguida, defina a solução para cada problema (etapa 3).</p>
+  <p class="muted" id="fichaFonte"></p>
+  <div id="fichaLista" class="ficha-ref"></div>
+  <h2>Intervenções farmacêuticas usadas no plano</h2>
+  <ul id="fichaInterv" class="interv"></ul>
+</section>
 
-  <section id="citar" class="sec">
-    <h2>Como citar</h2>
-    <div class="ref"><p class="ref-t" id="citacao">BOTTACIN, Wallace Entringer; BOTTACIN, Wadham Entringer. <strong>Gerador de Pacientes</strong>: software gerador de casos clínicos para ensino, treinamento e avaliação de profissionais de saúde nos campos da farmacoterapia, prescrição e terapêutica. Versão 2.0.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. DOI: 10.5281/zenodo.25461202. Disponível em: https://wallacebottacin.github.io/gerador-de-pacientes/.</p>
-      <div class="ref-bar"><button class="btn small" type="button" id="btCitar">📋 Copiar referência</button><span id="citado" class="muted" role="status" aria-live="polite"></span></div></div>
-    <p>Programa de computador registrado no INPI (processo BR512022003359-3). O DOI <a href="https://doi.org/10.5281/zenodo.25461202">10.5281/zenodo.25461202</a> (Zenodo) aponta sempre para a versão mais recente. O repositório traz o arquivo <a href="https://github.com/wallacebottacin/gerador-de-pacientes/blob/main/CITATION.cff">CITATION.cff</a>, que o GitHub converte para APA e BibTeX.</p>
-  </section>
-
-  <section class="sec realiz">
-    <img src="assets/img/labcoral.svg" alt="Lab Coral" width="64" height="64">
-    <div><h2>Realização</h2><p>Desenvolvido por Wallace Entringer Bottacin e Wadham Entringer Bottacin. Mantido pelo <a href="https://labcoral.org">Lab Coral</a> (Laboratório de Saúde Digital e IA Aplicada à Clínica), Departamento de Ciências Farmacêuticas da Universidade Federal de Pernambuco. Quer contribuir com novos trechos de casos? Veja o <a href="https://github.com/wallacebottacin/gerador-de-pacientes#como-contribuir-com-casos">guia no GitHub</a>.</p></div>
-  </section>
 </main>
 
-<footer class="ft">
-  <p><strong>Gerador de Pacientes</strong> · software livre sob a <a href="https://github.com/wallacebottacin/gerador-de-pacientes/blob/main/LICENSE">licença GPL-3.0</a>, com termo de atribuição; conteúdo dos casos sob CC BY 4.0. · <a href="https://github.com/wallacebottacin/gerador-de-pacientes">Código-fonte</a> · <a href="https://github.com/wallacebottacin/gerador-de-pacientes/issues">Relatar problema</a></p>
+<!-- rodape:inicio -->
+<footer class="rp" style="--rp-cor:#ff6b4a;--rp-fundo:#fff8f1">
+  <div class="rp-in">
+    <a class="rp-marca" href="https://labcoral.org/" rel="noopener"><img src="assets/img/labcoral.svg" alt="" width="44" height="36"><span><strong>Lab Coral</strong><span>Laboratório de Saúde Digital e IA Aplicada à Clínica · UFPE</span></span></a>
+    <div class="rp-cols">
+      <div>
+        <p class="rp-t">Produto</p>
+        <p><strong>Gerador de Pacientes</strong>, versão 3.0.0. Desenvolvido por Prof. Dr. Wallace Entringer Bottacin e Wadham Entringer Bottacin, no Departamento de Ciências Farmacêuticas da Universidade Federal de Pernambuco (UFPE).</p>
+      </div>
+      <div>
+        <p class="rp-t">Registro e maturidade</p>
+        <ul>
+          <li><span class="rp-selo">INPI</span>Registro de Programa de Computador nº BR512022003359-3</li>
+          <li><span class="rp-selo">TRL 9</span>Em produção e aberto ao público</li>
+          <li><span class="rp-selo">DOI</span><a href="https://doi.org/10.5281/zenodo.25461202" rel="noopener">10.5281/zenodo.25461202</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="rp-t">Contato</p>
+        <p>Parcerias, colaborações e relato de problemas: <a href="mailto:wallace.bottacin@ufpe.br">wallace.bottacin@ufpe.br</a></p>
+        <p><a href="https://github.com/wallacebottacin/gerador-de-pacientes/issues" rel="noopener">Relatar problema no GitHub</a></p>
+      </div>
+    </div>
+    <nav class="rp-links" aria-label="Informações institucionais">
+      <a href="privacidade/">Política de privacidade</a>
+      <a href="termos/">Termos de uso e isenção de responsabilidade</a>
+      <a href="./#citar">Como citar</a>
+      <a href="https://github.com/wallacebottacin/gerador-de-pacientes" rel="noopener">Código-fonte</a>
+      <a href="https://github.com/wallacebottacin/gerador-de-pacientes/blob/main/LICENSE" rel="noopener license">Licença GPL-3.0</a>
+    </nav>
+    <p class="rp-aviso">Ferramenta educacional e de apoio, de uso gratuito. Não substitui o julgamento profissional, a legislação vigente nem a avaliação por profissional de saúde.</p>
+  </div>
 </footer>
+<!-- rodape:fim -->
 <script src="assets/js/dados.js?v=__BUILD__"></script>
-<script src="assets/js/app.js?v=__BUILD__"></script>
+<script src="assets/js/gabarito.js?v=__BUILD__"></script>
+<script src="assets/js/consultorio.js?v=__BUILD__"></script>
 </body>
 </html>

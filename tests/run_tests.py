@@ -38,9 +38,10 @@ def dados():
 def main():
     srv = serve()
     errors = []
-    antes = ler('assets/js/dados.js')
+    antes, antes_g = ler('assets/js/dados.js'), ler('assets/js/gabarito.js')
     subprocess.run([sys.executable, os.path.join(ROOT, 'tools/gen_dados.py')], check=True, capture_output=True)
-    check('dados.js está em dia com dados/conteudo.csv (rode tools/gen_dados.py)', ler('assets/js/dados.js') == antes)
+    subprocess.run([sys.executable, os.path.join(ROOT, 'tools/gen_gabarito.py')], check=True, capture_output=True)
+    check('dados.js e gabarito.js em dia com tools/ (rode gen_dados.py e gen_gabarito.py)', ler('assets/js/dados.js') == antes and ler('assets/js/gabarito.js') == antes_g)
     D = dados()
     check('todos os blocos têm conteúdo', all(len(D[k]) > 10 for k in ['perfil', 'situacao', 'queixa', 'experiencia', 'outros']))
     check('todo perfil tem sexo e idade', all(p['sexo'] in ('F', 'M') and p['idade'] for p in D['perfil']))
@@ -49,77 +50,151 @@ def main():
     todos = '\n'.join(x['t'] for k in D for x in D[k])
     for erro in ['Arcabose', '400 mg/jato', 'inti-inflamat', 'garganda', 'Se. Alex', '1437/82']:
         check(f'erro corrigido: "{erro}"', erro not in todos)
-    textos = todos + ler('index.html') + ler('assets/js/app.js') + ler('README.md') + ler('NOTICE.md')
+    textos = todos + ler('index.html') + ler('assets/js/consultorio.js') + ler('assets/js/gabarito.js') + ler('privacidade/index.html') + ler('termos/index.html') + ler('README.md') + ler('NOTICE.md')
     check('nenhum travessão (em dash)', '\u2014' not in textos)
     html = ler('index.html')
     json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1))
     check('JSON-LD válido', True)
     check('meta description entre 70 e 170 caracteres', 70 <= len(re.search(r'name="description" content="([^"]+)"', html).group(1)) <= 170)
 
+
     with sync_playwright() as p:
         kw = {'executable_path': os.environ['CHROME']} if os.environ.get('CHROME') else {}
         b = p.chromium.launch(**kw)
-        ctx = b.new_context(viewport={'width': 1200, 'height': 900})
+        ctx = b.new_context(viewport={'width': 1280, 'height': 900})
         ctx.grant_permissions(['clipboard-read', 'clipboard-write'], origin=f'http://127.0.0.1:{PORT}')
         pg = ctx.new_page()
         pg.on('pageerror', lambda e: errors.append(str(e)))
         pg.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
         base = f'http://127.0.0.1:{PORT}/'
-        pg.goto(base)
-        check('número de combinações exibido', re.search(r'\d{3}\.\d{3}\.\d{3}', pg.locator('#nComb').inner_text()))
-        check('caso começa escondido', pg.locator('#caso').is_hidden())
-        pg.click('#btGerar')
-        check('gera caso com 5 blocos', pg.locator('#blocos .bloco').count() == 5)
-        check('URL com código do caso', re.search(r'#caso=[0-9a-z]+(-[0-9a-z]+){4}$', pg.url))
+        pg.goto(base); pg.wait_for_timeout(200)
+        check('início com número de combinações', re.search(r'\d{3}\.\d{3}\.\d{3}', pg.locator('#v-inicio .nComb').first.inner_text()))
+        check('logotipo do Lab Coral no cabeçalho', pg.locator('header .lc img[src*="labcoral"]').count() == 1)
+        check('rodapé com INPI, TRL e e-mail', all(x in pg.locator('footer.rp').inner_text() for x in ['BR512022003359-3', 'TRL 9', 'wallace.bottacin@ufpe.br']))
 
-        # Filtros respeitados em vários sorteios
-        pg.select_option('#fSexo', 'F'); pg.select_option('#fIdade', 'idoso'); pg.select_option('#fCron', 'Diabetes')
-        ok = True
-        for _ in range(25):
-            pg.click('#btGerar')
-            tags = pg.locator('#blocos .bloco').nth(0).locator('.tag').all_inner_texts()
-            tags2 = pg.locator('#blocos .bloco').nth(1).locator('.tag').all_inner_texts()
-            if 'Feminino' not in tags or 'Pessoa idosa' not in tags or 'Diabetes' not in tags2:
-                ok = False; break
-        check('filtros de sexo, idade e condição respeitados', ok)
-        pg.select_option('#fQueixa', 'Escabiose')
-        pg.click('#btGerar')
-        check('filtro de queixa respeitado', 'Escabiose' in pg.locator('#blocos .bloco').nth(2).inner_text())
+        # Gabarito: casos conhecidos
+        g = pg.evaluate("""() => { const A = GP_APP, cod = c => A.gabarito(A.lerCodigo(c)).map(x => x.c + (x.ess ? '!' : ''));
+          return { c0: cod('0-0-0-0-0'), gest: cod('3-c-0-0-0'), idoso: cod('1-e-0-0-0'), alc: cod('6-0-0-0-0'), xr: cod('0-3-0-1-0'), aine: cod('0-1-0-0-10'),
+                   bup: cod('0-c-z-0-0'), concil: cod('0-g-0-0-0') }; }""")
+        check('caso 0: diurético à noite, dislipidemia sem tratamento', 'ad4!' in g['c0'] and 'sp1!' in g['c0'])
+        check('gestante com IECA, BRA e estatina: contraindicado', g['gest'].count('sp9!') >= 2)
+        check('pessoa idosa com clonazepam: Beers', 'sp9!' in g['idoso'])
+        check('álcool diário com metformina: interação', 'sp14!' in g['alc'])
+        check('triturar metformina XR: forma incorreta', 'ad3!' in g['xr'])
+        check('alergia a anti-inflamatório com ibuprofeno', 'sp9!' in g['aine'])
+        check('insônia com bupropiona: reação adversa', 're3!' in g['bup'])
+        check('duas prescrições: duplicidade entre prescrições', 'cm3!' in g['concil'])
+        par = pg.evaluate("() => GP_APP.parametros(GP_APP.lerCodigo('0-0-0-0-0')).map(p => p.id + ':' + p.cls)")
+        check('parâmetros do caso 0 (PA, glicemia, LDL)', 'pa:acima' in par and 'gj:acima' in par and 'ldl:acima' in par, str(par))
+        imc = pg.evaluate("() => GP_APP.imc(GP_APP.perfil(GP_APP.lerCodigo('0-0-0-0-0')))")
+        check('IMC da Sra. Helena (87 kg, 1,74 m) = 28,7, pessoa idosa: sobrepeso', abs(imc['v'] - 28.7) < 0.05 and imc['cl'] == 'Sobrepeso')
+        cond = pg.evaluate("() => [GP_APP.conduta(GP_APP.lerCodigo('0-0-m-0-0')).cod, GP_APP.conduta(GP_APP.lerCodigo('0-0-h-0-0')).cod, GP_APP.conduta(GP_APP.lerCodigo('0-0-1-0-0')).cod]")
+        check('condutas: cefaleia súbita urgente, diarreia grave urgente, micose na farmácia', cond == ['u', 'u', 'f'], str(cond))
+        varre = pg.evaluate("""() => { const A = GP_APP; let erro = 0, vazios = 0;
+          for (let i = 0; i < 1500; i++) { const c = A.novoCaso({}); try { const g = A.gabarito(c); A.parametros(c); A.conduta(c); A.cuidados(c); if (!g.some(x => x.ess)) vazios++; } catch (e) { erro++; } }
+          return { erro, vazios }; }""")
+        check('1.500 casos aleatórios sem erro no gabarito', varre['erro'] == 0, str(varre))
+        check('quase todo caso tem ao menos um problema essencial', varre['vazios'] < 30, str(varre))
 
-        # Trocar um bloco não muda os outros
-        antes_txt = [pg.locator('#blocos .bloco').nth(i).locator('.txt').inner_text() for i in range(5)]
-        pg.locator('#blocos .bloco').nth(3).locator('button').click()
-        depois = [pg.locator('#blocos .bloco').nth(i).locator('.txt').inner_text() for i in range(5)]
-        check('Trocar muda só o próprio bloco', depois[3] != antes_txt[3] and depois[:3] == antes_txt[:3] and depois[4] == antes_txt[4])
-        pg.locator('#blocos .bloco').nth(2).locator('button').click()
-        check('aviso quando não há outro trecho para trocar', 'Não há outro' in pg.locator('#status').inner_text())
+        # Consulta completa
+        pg.goto(base + '#consulta=0-0-0-0-0'); pg.wait_for_timeout(300)
+        check('consulta abre com o paciente do link', 'Helena' in pg.locator('#csPac').inner_text())
+        for t in ['O que traz', 'Me conte', 'Quais problemas', 'Quais medicamentos', 'exames ou medidas', 'Como você se sente', 'alergias']:
+            pg.locator('.perg', has_text=t).click()
+        pg.locator('#csArea .acoes .btn').click(); pg.wait_for_timeout(100)
+        check('anamnese completa iniciando pela queixa: 20 pontos', '20 de 20' in pg.locator('#csArea').inner_text())
+        pg.locator('#csArea .acoes .btn').click()
+        pg.fill('.calc input', '28,7'); pg.locator('.param').first.locator('.opc', has_text='Sobrepeso').click()
+        for prm in pg.locator('.param').all()[1:]:
+            prm.locator('.opc', has_text='Acima').click()
+        pg.locator('#csArea .acoes .btn').click(); pg.wait_for_timeout(100)
+        check('parâmetros conferidos com explicação', pg.locator('.param .fb').count() >= 4)
+        pg.locator('#csArea .acoes .btn').click()
+        pg.locator('.opc', has_text='Manejar na farmácia').click(); pg.locator('.chk', has_text='Nenhum cuidado especial').click()
+        pg.locator('#csArea .acoes .btn').click(); pg.wait_for_timeout(100)
+        check('queixa: insônia manejada na farmácia', 'Conduta esperada: manejo na farmácia' in pg.locator('#csArea').inner_text())
+        pg.locator('#csArea .acoes .btn').click()
+        pg.evaluate("document.querySelectorAll('#csArea details').forEach(d => d.open = true)")
+        for c in ['ad4', 'sp1', 're2', 'sp4', 'ad2']:
+            pg.locator(f'#csArea input[value={c}]').check()
+        pg.locator('#csArea .acoes .btn').click(); pg.wait_for_timeout(100)
+        check('problemas: todos os essenciais encontrados', 'Você encontrou 5 de 5' in pg.locator('#csArea').inner_text(), pg.locator('#csArea .veredito').inner_text()[:200])
+        pg.locator('#csArea .acoes .btn').click()
+        for it in pg.locator('.pl-it').all():
+            it.locator('input[value=i1]').check(); it.locator('input[value=i2]').check()
+        pg.locator('#csArea .acoes .btn').click(); pg.wait_for_timeout(100)
+        pg.locator('#csArea .acoes .btn').click(); pg.wait_for_timeout(300)
+        r = pg.locator('#csArea').inner_text()
+        check('resultado com estrelas e 100 pontos possíveis', 'de 100 pontos' in r and pg.locator('.estrelas .on').count() >= 2, r[:120])
+        check('XP e consulta registrados', pg.evaluate('GP_APP.estado().consultas') == 1 and pg.evaluate('GP_APP.estado().xp') > 50)
+        check('registro SOAP', 'S (subjetivo)' in pg.locator('.soap pre').text_content())
 
-        # Link compartilhado reabre o mesmo caso
-        url = pg.url
-        texto = pg.locator('#blocos').inner_text()
-        p2 = ctx.new_page(); p2.goto(url)
-        check('link do caso reabre o mesmo paciente', p2.locator('#blocos').inner_text() == texto)
-        p2.goto(base + '#caso=zz-zz-zz-zz-zz'); p2.reload()
-        check('link inválido mostra aviso', 'não é válido' in p2.locator('#status').inner_text())
-        p2.close()
+        # Consultas aleatórias completas, clicando em qualquer coisa
+        falhas = 0
+        for _ in range(6):
+            pg.goto(base + '#consulta'); pg.reload(); pg.wait_for_timeout(200)
+            try:
+                for _passo in range(14):
+                    if 'de 100 pontos' in pg.locator('#csArea').inner_text(): break
+                    livres = pg.locator('.perg:not(.usada)')
+                    if livres.count(): livres.first.click()
+                    for prm in pg.locator('.param').all():
+                        if prm.locator('.opc:not([disabled])').count(): prm.locator('.opc').first.click()
+                    urg = pg.locator('.opc', has_text='Encaminhar com urgência')
+                    if urg.count() and not urg.is_disabled(): urg.click()
+                    pg.locator('#csArea .acoes .btn').first.click(); pg.wait_for_timeout(60)
+                if 'de 100 pontos' not in pg.locator('#csArea').inner_text(): falhas += 1
+            except Exception as e:
+                falhas += 1; print('   ', str(e)[:200])
+        check('6 consultas aleatórias chegam ao resultado', falhas == 0, str(falhas))
 
-        # Copiar caso e referência
-        pg.click('#btCopiar'); pg.wait_for_timeout(200)
-        clip = pg.evaluate('navigator.clipboard.readText()')
-        check('copiar caso traz os 5 blocos', all(s in clip for s in ['PERFIL DO PACIENTE', 'SITUAÇÃO CLÍNICA', 'QUEIXA', 'EXPERIÊNCIA COM A MEDICAÇÃO', 'OUTRAS INFORMAÇÕES']))
-        pg.click('#btCitar'); pg.wait_for_timeout(200)
-        clip = pg.evaluate('navigator.clipboard.readText()')
-        check('copiar referência com Acesso em', clip.startswith('BOTTACIN, Wallace') and 'Acesso em:' in clip)
+        # Treino
+        pg.goto(base + '#treino'); pg.wait_for_timeout(200)
+        ok = 0
+        for _ in range(8):
+            pg.keyboard.press('1'); pg.wait_for_timeout(50)
+            ok += pg.locator('#trArea .veredito').count() == 1
+            pg.keyboard.press('Enter'); pg.wait_for_timeout(50)
+        check('treino: 8 questões respondidas pelo teclado', ok == 8)
+        check('treino contabiliza', pg.evaluate('GP_APP.estado().quiz.feitos') >= 8)
 
-        # Filtros impossíveis
-        pg.select_option('#fCron', 'HIV'); pg.select_option('#fQueixa', 'Escabiose'); pg.select_option('#fIdade', 'adulto'); pg.select_option('#fSexo', 'M')
-        pg.click('#btGerar')
-        check('não quebra com filtros sem resultado', pg.locator('#status').inner_text() != '' or pg.locator('#blocos .bloco').count() == 5)
+        # Gerador livre e links antigos
+        pg.goto(base + '#gerador'); pg.wait_for_timeout(200)
+        check('gerador livre mostra 5 blocos', pg.locator('#blocos .bloco').count() == 5)
+        pg.click('#btGab'); check('gabarito do professor aparece', pg.locator('#gerGab').is_visible() and 'Conduta para a queixa' in pg.locator('#gerGab').inner_text())
+        pg.select_option('#fSexo', 'F'); pg.select_option('#fIdade', 'idoso')
+        okf = True
+        for _ in range(15):
+            pg.click('#btGerar'); c = pg.evaluate("GP_APP.lerCodigo(location.hash.split('caso=')[1])"); pf = D['perfil'][c['perfil']]
+            okf = okf and pf['sexo'] == 'F' and pf['idade'] >= 60
+        check('filtros do gerador respeitados', okf)
+        pg.goto(base + '#caso=1-2-3-4-5'); pg.reload(); pg.wait_for_timeout(200)
+        check('link antigo #caso= abre no gerador', pg.locator('#v-gerador').is_visible() and pg.locator('#blocos .bloco').count() == 5)
+        pg.click('#btAtender'); pg.wait_for_timeout(200)
+        check('atender o caso do gerador', pg.locator('#v-consulta').is_visible() and pg.url.endswith('#consulta=1-2-3-4-5'))
 
-        # Celular
-        m = b.new_page(viewport={'width': 375, 'height': 800}); m.goto(base); m.click('#btGerar')
-        check('sem rolagem horizontal no celular', m.evaluate('document.documentElement.scrollWidth <= innerWidth'))
-        m.close()
+        # Projeção
+        pg.goto(base + '#consulta=0-0-0-0-0'); pg.reload(); pg.wait_for_timeout(200)
+        xp0 = pg.evaluate('GP_APP.estado().xp')
+        pg.click('#btProj'); pg.wait_for_timeout(100)
+        pg.locator('#csArea .acoes .btn').click(); pg.locator('#csArea .acoes .btn').click()
+        check('projeção: botão revelar resposta', pg.locator('#csArea .btn.ghost').count() == 1)
+        pg.click('#btProj')
+        pg.goto(base + '#ficha'); pg.wait_for_timeout(100)
+        check('ficha com 7 grupos de problemas', pg.locator('#fichaLista details').count() == 7)
+
+        for w, h in [(375, 760), (820, 1180)]:
+            m = b.new_page(viewport={'width': w, 'height': h})
+            for hsh in ['', '#consulta=0-0-0-0-0', '#treino', '#gerador']:
+                m.goto(base + hsh); m.reload(); m.wait_for_timeout(200)
+                if m.evaluate('document.documentElement.scrollWidth > innerWidth'):
+                    check(f'sem rolagem horizontal em {w}px ({hsh or "início"})', False)
+                    break
+            else:
+                check(f'sem rolagem horizontal em {w}px (todas as telas)', True)
+            m.close()
+        for pag in ['privacidade/', 'termos/']:
+            pg.goto(base + pag); check(f'página {pag} com rodapé', 'BR512022003359-3' in pg.locator('footer').inner_text())
         check('sem erros no console', not errors, '; '.join(errors[:3]))
         b.close()
     srv.shutdown()
