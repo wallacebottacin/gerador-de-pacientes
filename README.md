@@ -3,6 +3,7 @@
 **Casos clínicos fictícios para ensino, treinamento e avaliação em farmácia clínica, farmacoterapia e cuidado farmacêutico.**
 
 [![Abrir o Gerador](https://img.shields.io/badge/abrir-Gerador%20de%20Pacientes-e05a43)](https://wallacebottacin.github.io/gerador-de-pacientes/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25461202.svg)](https://doi.org/10.5281/zenodo.25461202)
 [![Código: GPL v3](https://img.shields.io/badge/c%C3%B3digo-GPL--3.0-blue)](LICENSE)
 [![Conteúdo: CC BY 4.0](https://img.shields.io/badge/conte%C3%BAdo-CC%20BY%204.0-lightgrey)](NOTICE.md)
 
@@ -39,9 +40,9 @@ Os pacientes são fictícios. O Gerador é um recurso educacional e não deve se
 
 ## Como citar
 
-> BOTTACIN, Wallace Entringer; BOTTACIN, Wadham Entringer. **Gerador de Pacientes**: software gerador de casos clínicos para ensino, treinamento e avaliação de profissionais de saúde nos campos da farmacoterapia, prescrição e terapêutica. Versão 2.0.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. Disponível em: https://wallacebottacin.github.io/gerador-de-pacientes/.
+> BOTTACIN, Wallace Entringer; BOTTACIN, Wadham Entringer. **Gerador de Pacientes**: software gerador de casos clínicos para ensino, treinamento e avaliação de profissionais de saúde nos campos da farmacoterapia, prescrição e terapêutica. Versão 2.0.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. DOI: 10.5281/zenodo.25461202. Disponível em: https://wallacebottacin.github.io/gerador-de-pacientes/.
 
-O arquivo [`CITATION.cff`](CITATION.cff) permite gerar a citação em APA e BibTeX pelo botão "Cite this repository" do GitHub.
+O DOI 10.5281/zenodo.25461202 (Zenodo) aponta sempre para a versão mais recente; cada versão também tem DOI próprio no Zenodo. O arquivo [`CITATION.cff`](CITATION.cff) permite gerar a citação em APA e BibTeX pelo botão "Cite this repository" do GitHub.
 
 ## Autoria e licença
 
