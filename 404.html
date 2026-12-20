@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerador de Pacientes · casos clínicos para ensino de farmácia clínica</title>
+<meta name="description" content="Gera casos clínicos fictícios para ensino, treinamento e avaliação em farmacoterapia e cuidado farmacêutico. Gratuito, em português e sem cadastro.">
+<meta name="author" content="Wallace Entringer Bottacin; Wadham Entringer Bottacin">
+<meta name="keywords" content="caso clínico, gerador de casos clínicos, paciente simulado, farmácia clínica, cuidado farmacêutico, farmacoterapia, ensino farmacêutico, problemas relacionados a medicamentos, Lab Coral, UFPE">
+<meta name="theme-color" content="#0b2e38">
+<link rel="canonical" href="https://wallacebottacin.github.io/gerador-de-pacientes/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/img/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Gerador de Pacientes">
+<meta property="og:description" content="Casos clínicos fictícios para ensino de farmácia clínica, gerados na hora. Mais de 800 milhões de combinações.">
+<meta property="og:url" content="https://wallacebottacin.github.io/gerador-de-pacientes/">
+<meta property="og:image" content="https://wallacebottacin.github.io/gerador-de-pacientes/assets/img/icon-512.png">
+<link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/app.css?v=__BUILD__">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":["SoftwareApplication","WebApplication"],"@id":"https://wallacebottacin.github.io/gerador-de-pacientes/#app","name":"Gerador de Pacientes","alternateName":"Software gerador de casos clínicos para ensino, treinamento e avaliação de profissionais de saúde nos campos da farmacoterapia, prescrição e terapêutica","url":"https://wallacebottacin.github.io/gerador-de-pacientes/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"pt-BR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"license":"https://www.gnu.org/licenses/gpl-3.0.html","softwareVersion":"2.0.0","codeRepository":"https://github.com/wallacebottacin/gerador-de-pacientes","audience":{"@type":"EducationalAudience","educationalRole":"student, teacher"},"description":"Gera casos clínicos fictícios, combinando perfil do paciente, situação clínica, queixa, experiência com a medicação e outras informações, para ensino e avaliação em farmácia clínica.","author":[{"@type":"Person","name":"Wallace Entringer Bottacin","url":"https://labcoral.org"},{"@type":"Person","name":"Wadham Entringer Bottacin"}],"publisher":{"@id":"https://labcoral.org/#org"}},
+{"@type":"ResearchOrganization","@id":"https://labcoral.org/#org","name":"Lab Coral · Laboratório de Saúde Digital e IA Aplicada à Clínica","url":"https://labcoral.org","parentOrganization":{"@type":"CollegeOrUniversity","name":"Universidade Federal de Pernambuco"}}
+]}
+</script>
+</head>
+<body>
+<header class="hd">
+  <a class="brand" href="./"><img src="assets/img/icon-32.png" alt="" width="28" height="28"><span>Gerador de Pacientes</span></a>
+  <nav><a href="#como-usar">Como usar</a><a href="#citar">Como citar</a><a href="https://github.com/wallacebottacin/gerador-de-pacientes">Código</a></nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <h1>Casos clínicos para treinar o <em>cuidado farmacêutico</em></h1>
+    <p class="lead">Cada clique monta um paciente fictício, juntando perfil, situação clínica, queixa, experiência com a medicação e outras informações. São <strong id="nComb">milhões</strong> de combinações possíveis, todas em português.</p>
+  </section>
+
+  <section class="painel" aria-label="Gerar caso">
+    <form id="filtros" class="filtros">
+      <label>Sexo<select id="fSexo"><option value="">Qualquer</option><option value="F">Feminino</option><option value="M">Masculino</option></select></label>
+      <label>Faixa etária<select id="fIdade"><option value="">Qualquer</option><option value="adulto">Adulto (até 59 anos)</option><option value="idoso">Pessoa idosa (60 anos ou mais)</option></select></label>
+      <label>Condição crônica<select id="fCron"><option value="">Qualquer</option></select></label>
+      <label>Queixa<select id="fQueixa"><option value="">Qualquer</option></select></label>
+    </form>
+    <div class="acoes">
+      <button id="btGerar" class="btn primary" type="button">Gerar paciente</button>
+      <button id="btCopiar" class="btn" type="button" disabled>📋 Copiar caso</button>
+      <button id="btLink" class="btn" type="button" disabled>🔗 Copiar link deste caso</button>
+      <button id="btImprimir" class="btn" type="button" disabled>🖨️ Imprimir</button>
+      <span id="status" class="muted" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <article id="caso" class="caso" hidden aria-live="polite">
+    <header class="caso-hd"><h2>Caso clínico <span id="casoCod" class="cod"></span></h2><p class="muted">Paciente fictício, gerado para fins de ensino.</p></header>
+    <div id="blocos"></div>
+  </article>
+
+  <section id="como-usar" class="sec">
+    <h2>Como usar em aula</h2>
+    <ol>
+      <li>Escolha os filtros, se quiser focar um tema (por exemplo, pessoa idosa com diabetes), e clique em <strong>Gerar paciente</strong>.</li>
+      <li>Use o botão <strong>Trocar</strong> de cada bloco para variar só aquela parte do caso.</li>
+      <li>Peça aos estudantes que identifiquem os problemas relacionados à farmacoterapia, as necessidades de encaminhamento e as intervenções, e que montem o plano de cuidado.</li>
+      <li>Para que todos trabalhem o mesmo paciente, envie o <strong>link deste caso</strong> ou imprima.</li>
+    </ol>
+    <p>Os casos são montados de forma aleatória a partir de trechos independentes. Algumas combinações podem soar pouco naturais. Essa revisão crítica também faz parte do exercício. Alguns trechos trazem sinais de alerta de propósito, para treinar a decisão de encaminhar.</p>
+    <p class="muted">Todos os pacientes são fictícios. O Gerador é um recurso educacional e não deve ser usado para decisões sobre pacientes reais.</p>
+  </section>
+
+  <section id="citar" class="sec">
+    <h2>Como citar</h2>
+    <div class="ref"><p class="ref-t" id="citacao">BOTTACIN, Wallace Entringer; BOTTACIN, Wadham Entringer. <strong>Gerador de Pacientes</strong>: software gerador de casos clínicos para ensino, treinamento e avaliação de profissionais de saúde nos campos da farmacoterapia, prescrição e terapêutica. Versão 2.0.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. Disponível em: https://wallacebottacin.github.io/gerador-de-pacientes/.</p>
+      <div class="ref-bar"><button class="btn small" type="button" id="btCitar">📋 Copiar referência</button><span id="citado" class="muted" role="status" aria-live="polite"></span></div></div>
+    <p>Programa de computador registrado no INPI (processo BR512022003359-3). O repositório traz o arquivo <a href="https://github.com/wallacebottacin/gerador-de-pacientes/blob/main/CITATION.cff">CITATION.cff</a>, que o GitHub converte para APA e BibTeX.</p>
+  </section>
+
+  <section class="sec realiz">
+    <img src="assets/img/labcoral.svg" alt="Lab Coral" width="64" height="64">
+    <div><h2>Realização</h2><p>Desenvolvido por Wallace Entringer Bottacin e Wadham Entringer Bottacin. Mantido pelo <a href="https://labcoral.org">Lab Coral</a> (Laboratório de Saúde Digital e IA Aplicada à Clínica), Departamento de Ciências Farmacêuticas da Universidade Federal de Pernambuco. Quer contribuir com novos trechos de casos? Veja o <a href="https://github.com/wallacebottacin/gerador-de-pacientes#como-contribuir-com-casos">guia no GitHub</a>.</p></div>
+  </section>
+</main>
+
+<footer class="ft">
+  <p><strong>Gerador de Pacientes</strong> · software livre sob a <a href="https://github.com/wallacebottacin/gerador-de-pacientes/blob/main/LICENSE">licença GPL-3.0</a>, com termo de atribuição; conteúdo dos casos sob CC BY 4.0. · <a href="https://github.com/wallacebottacin/gerador-de-pacientes">Código-fonte</a> · <a href="https://github.com/wallacebottacin/gerador-de-pacientes/issues">Relatar problema</a></p>
+</footer>
+<script src="assets/js/dados.js?v=__BUILD__"></script>
+<script src="assets/js/app.js?v=__BUILD__"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+{% extends 'main/includes/root.html' %}
+
+
+{% block content %}
+	<div class="container-sm">	
+		<table class="table">
+			<thead>
+			    <tr>
+			    	<th scope="col"></th>
+			    	<th scope="col">Condição clínica</th>			    	
+			    	<th scope="col">Estágio da vida</th>		    				  
+			    </tr>
+			</thead>
+			<tbody>
+	    		<tr>
+			      	<th scope="row"></th>
+			      	<td class="id_DISEASE">
+						<select class="form-select">
+					  		{% for choice2 in FORM2.DISEASE %}
+							    								    									    	 	
+							    {{ choice2 }}    
+							      	
+							    		    
+							{% endfor %}
+		
+						</select>	
+					</td>			
+					<td class="id_AGE">
+						<select class="form-select">
+					  		{% for choice1 in FORM1.AGE %}
+							    							    									    	 	
+							    {{ choice1 }}    
+							      	
+							    	    
+							{% endfor %}
+		
+						</select>	
+					</td>				
+				</tr>
+			</tbody>
+		</table>
+	</div>	
+	<br>
+	<div class="container-sm">
+		<div class="row justify-content-center">
+			<div class="col-auto">
+		    	<button id="gerar" class="btn btn-primary" type="submit">Gerar novo paciente</button>
+		    </div>
+	  	</div>
+	</div>	
+	<br>
+
+	<div class="container-xxl">
+		<table class="table table-striped">	
+		  <tbody>
+		    <tr>
+		      <th scope="row"></th>
+		      <td style="width:17%">Perfil do Paciente</td>
+		      <td id="RANDOM_PATIENT">{{RANDOM_PATIENT_CHARACTER}}</td>	 
+		    </tr>
+		    <tr>
+		      <th scope="row"></th>
+		      <td>Situação clínica</td>
+		      <td id = "RANDOM_CLINICAL_SITUATION">{{RANDOM_CLINICAL_SITUATION}}</td>	  
+		    </tr>
+		    <tr>
+		      <th scope="row"></th>
+		      <td>Queixas</td>
+		      <td id= "RANDOM_COMPLAINT">{{RANDOM_COMPLAINT}}</td>
+		  
+		    </tr>
+		    <tr>
+		      <th scope="row"></th>
+		      <td>Experiências com a medicação</td>
+		      <td id="RANDOM_MEDICAL_EXPERIENCE">{{RANDOM_MEDICAL_EXPERIENCE}}</td>
+		  
+		    </tr>
+		    <tr>
+		      <th scope="row"></th>
+		      <td>Outros</td>
+		      <td id="RANDOM_OTHER">{{RANDOM_OTHER}}</td>
+		  
+		    </tr>
+		  </tbody>
+		</table>
+	</div>
+	<div class="container-sm">
+		<p><b>Para cada paciente gerado, você deve pensar:</b></p>
+		<p>1) Quais são os problemas da farmacoterapia encontrados? (geralmente são muitos, identifique pelo menos 3)</p>
+		<p>2) Quais são as condutas que eu devo tomar para resolver cada um desses problemas?</p>
+		<p>3) Quais serviços farmacêuticos posso oferecer ao paciente?</p>
+		<p>4) Eu sei resolver todos os problemas apresentados?</p>
+		<p>5) Após quanto tempo o paciente deve retornar para a reavaliação?</p>
+		<p>6) Existe uma situação de urgência ou emergência? Como eu lidaria com isso na vida real?</p>
+		<p>7) Devo encaminhar esse paciente ao médico? Por qual razão? Como devo escrever esse encaminhamento?</p>
+		<p>8) Quais são os pontos falhos da minha formação que me impedem de atender esse caso em sua integralidade?</p>
+		<p>9) Posso prescrever algum medicamento não tarjado para o paciente? Como deve ser feita essa prescrição?</p>
+		<p>10) Como redigir o SOAP desse caso?</p>
+	</div>
+{% endblock %}

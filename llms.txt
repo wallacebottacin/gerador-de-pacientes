@@ -1,0 +1,8 @@
+# Gerador de Pacientes
+
+> Ferramenta web gratuita, em português, que gera casos clínicos fictícios para ensino, treinamento e avaliação em farmácia clínica, farmacoterapia e cuidado farmacêutico. Combina perfil do paciente, situação clínica (doenças crônicas e farmacoterapia), queixa (problemas de saúde autolimitados), experiência com a medicação e outras informações, com centenas de milhões de combinações.
+
+- [Aplicação](https://wallacebottacin.github.io/gerador-de-pacientes/): gerar paciente, filtrar por sexo, faixa etária, condição crônica e queixa, compartilhar o mesmo caso por link e imprimir.
+- [Código-fonte e conteúdo](https://github.com/wallacebottacin/gerador-de-pacientes): código sob GPL-3.0 com termo de atribuição; trechos dos casos em dados/conteudo.csv, sob CC BY 4.0.
+
+Autoria: Wallace Entringer Bottacin e Wadham Entringer Bottacin. Registro INPI BR512022003359-3. Mantido pelo Lab Coral (labcoral.org), Departamento de Ciências Farmacêuticas da UFPE. Pacientes fictícios, para fins educacionais.

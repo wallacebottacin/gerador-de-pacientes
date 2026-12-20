@@ -1,0 +1,54 @@
+{% extends 'main/includes/root.html' %}
+
+{% block content %}
+		<br>
+		<br>
+		<br>
+		<div class="container-sm">		
+			<div class="row">
+				<div class="col"></div>
+				<div class="col-auto">
+					<form method="POST" class="card p-5 bg-light" >
+						{% csrf_token %}
+					  	<div class="row justify-content-md-center">
+					  		<div class="col">
+						    	<label for="inputText3" class="col col-form-label">Usuário</label>
+						    </div>
+						    <div class="col-auto">
+						      	{{form.username}}
+						    </div>						  					    
+					  	</div>
+					  	<br>
+					  	<div class="row justify-content-md-center">
+					  		<div class="col">
+						    	<label for="inputPassword3" class="col col-form-label">Senha</label>
+						    </div>					    
+						    <div class="col-auto">
+						      {{form.password}}
+						    </div>					    
+					  	</div>
+					  	<div class="col-auto">
+					    	<br>
+					    	{% if form.errors %}
+					    		<p>The username or password is incorrect.</p>
+					    	{% endif %}
+						</div>	
+					  	<br>  
+					  	<div class="row justify-content-center">
+					  		<div class="col-auto">
+					  			<button type="submit" class="btn btn-primary">Entrar</button>
+					  		</div>
+					  	</div>		  
+					</form>
+				</div>
+				<div class="col"></div>
+			</div>
+		</div>
+		<br>
+		<br>
+		<br>
+		<br>
+		<br>
+		<br>
+		<br>
+{% endblock %}

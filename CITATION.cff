@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Se você usar o Gerador de Pacientes, por favor cite-o conforme abaixo."
+title: "Gerador de Pacientes: software gerador de casos clínicos para ensino, treinamento e avaliação de profissionais de saúde nos campos da farmacoterapia, prescrição e terapêutica"
+type: software
+authors:
+  - family-names: Bottacin
+    given-names: Wallace Entringer
+    affiliation: "Lab Coral, Departamento de Ciências Farmacêuticas, Universidade Federal de Pernambuco"
+  - family-names: Bottacin
+    given-names: Wadham Entringer
+version: 2.0.0
+date-released: 2026-12-20
+license: GPL-3.0-or-later
+url: "https://wallacebottacin.github.io/gerador-de-pacientes/"
+repository-code: "https://github.com/wallacebottacin/gerador-de-pacientes"
+abstract: >-
+  Ferramenta web gratuita que gera casos clínicos fictícios para ensino, treinamento e
+  avaliação em farmácia clínica, combinando perfil do paciente, situação clínica, queixa,
+  experiência com a medicação e outras informações, com filtros por sexo, faixa etária,
+  condição crônica e tipo de queixa.
+keywords:
+  - caso clínico
+  - paciente simulado
+  - farmácia clínica
+  - cuidado farmacêutico
+  - farmacoterapia
+  - ensino farmacêutico
+  - clinical case generator
+  - pharmacy education

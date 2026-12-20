@@ -1,0 +1,77 @@
+{% extends 'main/includes/root.html' %}
+
+{% block content %}	
+		<br>
+		<br>
+		<br>
+		<div class="container-sm">		
+			<div class="row">
+				<div class="col"></div>
+				<div class="col-auto">
+					<form method="POST" class="card p-5 bg-light" >
+						{% csrf_token %}			
+					  	<div class="row justify-content-md-center">
+						    <label for="inputEmail3" class="col col-sm-4 col-form-label">Usuário</label>					    
+						    <div class="col-auto">
+						    	{{form.username}}
+						    </div>
+						    <div class="col-auto">
+						    	<br>
+						    	{{ form.username.errors }}
+						    </div>
+					  	</div>
+					  	<br>
+					  	<div class="row justify-content-md-center">			  		
+						    <label for="inputEmail3" class="col col-sm-4 col-form-label">Email</label>
+						    <div class="col-auto">
+						    	{{form.email}}
+						    </div>
+						    <div class="col-auto">
+						    	<br>
+						    	{{ form.email.errors }}
+						    </div>
+					  	</div>
+					  	<br>
+					  	<div class="row justify-content-md-center">
+				
+						    <label for="inputPassword3" class="col col-sm-4 col-form-label">Senha</label>
+						    <div class="col-auto">
+						      {{form.password1}}
+						    </div>
+						    <div class="col-auto">
+						    	<br>
+						    	{{ form.password1.errors }}
+						    </div>
+					  	</div>
+					  	<br>
+					  	<div class="row justify-content-md-center">				  	
+						    <label for="inputPassword3" class="col col-sm-4 col-form-label">Confirme a senha</label>
+						    <div class="col-auto">
+						      {{form.password2}}
+						    </div>
+						    <br>
+						    <div class="col-auto">
+						    	<br>					  			
+						    	{{ form.password2.errors }}
+						    </div>
+					  	</div>
+					  	<br>
+					  	<div class="row justify-content-center">
+					  		<div class="col-auto">
+					  			<button type="submit" class="btn btn-primary">Registrar</button>
+					  		</div>
+					  	</div>		  
+					</form>
+				</div>
+				<div class="col"></div>			
+			</div>
+		</div>		
+		<br>
+		<br>
+		<br>
+		<br>
+		<br>
+		<br>
+		<br>
+		
+{% endblock %}

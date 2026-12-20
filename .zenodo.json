@@ -1,0 +1,16 @@
+{
+  "title": "Gerador de Pacientes: software gerador de casos clínicos para ensino, treinamento e avaliação de profissionais de saúde nos campos da farmacoterapia, prescrição e terapêutica",
+  "upload_type": "software",
+  "description": "<p>Ferramenta web gratuita e de código aberto que gera casos clínicos fictícios para ensino, treinamento e avaliação em farmácia clínica, farmacoterapia e cuidado farmacêutico. Cada caso combina perfil do paciente, situação clínica, queixa, experiência com a medicação e outras informações, com filtros por sexo, faixa etária, condição crônica e tipo de queixa, e pode ser compartilhado por link. Inclui a versão original em Django (2020-2022), registrada no INPI (BR512022003359-3). Código sob GPL-3.0; conteúdo dos casos sob CC BY 4.0. Mantido pelo Lab Coral (Laboratório de Saúde Digital e IA Aplicada à Clínica), Departamento de Ciências Farmacêuticas, Universidade Federal de Pernambuco.</p><p>Aplicação: https://wallacebottacin.github.io/gerador-de-pacientes/</p>",
+  "creators": [
+    {"name": "Bottacin, Wallace Entringer", "affiliation": "Lab Coral, Departamento de Ciências Farmacêuticas, Universidade Federal de Pernambuco"},
+    {"name": "Bottacin, Wadham Entringer"}
+  ],
+  "license": "GPL-3.0-or-later",
+  "language": "por",
+  "keywords": ["caso clínico", "paciente simulado", "farmácia clínica", "cuidado farmacêutico", "farmacoterapia", "ensino farmacêutico", "clinical case generator", "pharmacy education", "simulation"],
+  "related_identifiers": [
+    {"identifier": "https://wallacebottacin.github.io/gerador-de-pacientes/", "relation": "isDocumentedBy", "resource_type": "software"},
+    {"identifier": "https://labcoral.org/", "relation": "isPartOf", "resource_type": "other"}
+  ]
+}
