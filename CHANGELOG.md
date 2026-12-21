@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## [3.2.1] · 2026-12-21
+- Sem rolagem dentro dos blocos na consulta: conversa, prontuário e etapa crescem com a página. No computador, a cena do paciente acompanha a rolagem.
+- "Para professores" passa a se chamar "Gerador de casos", aberto a professores e estudantes.
+- Impressão e PDF com a identidade do Gerador: cabeçalho com o logotipo, Lab Coral, Departamento de Ciências Farmacêuticas e UFPE, código e data do caso, e rodapé com aviso de caso fictício, link para abrir o caso, versão, registro no INPI, DOI e autoria.
+
 ## [3.2.0] · 2026-12-21
 - Motor de regras: cada bloco do caso publica fatos e cada medicamento traz contratos que só disparam quando outro bloco fornece o fato que os ativa (função renal, idade, sexo, idade fértil, gestação, peso, álcool, tabagismo, fragilidade, quedas, alergias, sintomas da queixa, exames trazidos pelo paciente, fitoterápicos e automedicação).
 - Formulário com 104 medicamentos e 378 regras, 56 interações entre medicamentos ou classes e 39 regras por condição clínica, com a fonte de cada uma.

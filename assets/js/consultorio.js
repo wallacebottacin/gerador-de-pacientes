@@ -431,7 +431,7 @@
     falaEtapa(); dica();
     a.focus({ preventScroll: true });
   }
-  function avancar() { SOM.clique(); CS.passo++; desenhaConsulta(); var ar = $('csArea'); if (ar.scrollTo) ar.scrollTop = 0; if (matchMedia('(max-width: 1099px)').matches && !calmo) ar.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  function avancar() { SOM.clique(); CS.passo++; desenhaConsulta(); var h = document.querySelector('#v-consulta .jogo-hud'); if (h && h.getBoundingClientRect().top < 0) h.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'start' }); }
   function titulo(a, t, sub) { a.appendChild(el('h2', 'cs-h', t)); if (sub) a.appendChild(el('p', 'cs-sub', sub)); }
   function botaoAvancar(a, txt, fn) { var b = el('button', 'btn prim grande', txt || 'Próxima etapa →'); b.type = 'button'; b.addEventListener('click', fn || avancar); var w = el('div', 'acoes'); w.appendChild(b); a.appendChild(w); return b; }
   function revelar(a, fn) { if (!document.body.classList.contains('proj')) return; var b = el('button', 'btn ghost', 'Revelar resposta'); b.type = 'button'; b.addEventListener('click', function () { fn(); b.remove(); }); a.appendChild(b); }
@@ -850,6 +850,13 @@
   $('btCopiar').addEventListener('click', function () { copiar(textoCaso(), 'Caso copiado.'); });
   $('btLink').addEventListener('click', function () { copiar(location.origin + location.pathname + '#caso=' + codigo(GER.caso), 'Link copiado. Quem abrir verá este mesmo paciente.'); });
   $('btImprimir').addEventListener('click', function () { window.print(); });
+  window.addEventListener('beforeprint', function () {
+    var c = (location.hash.match(/caso=([\w-]+)/) || location.hash.match(/consulta=([\w-]+)/) || [])[1] || (CS && CS.caso ? codigo(CS.caso) : (GER.caso ? codigo(GER.caso) : ''));
+    $('impCod').textContent = c || '-';
+    $('impData').textContent = new Date().toLocaleDateString('pt-BR');
+    try { $('impVer').textContent = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'][0].softwareVersion; } catch (e) { }
+    $('impUrl').textContent = 'wallacebottacin.github.io/gerador-de-pacientes/' + (c ? '#consulta=' + c : '');
+  });
   $('btAtender').addEventListener('click', function () { var c = {}; for (var k in GER.caso) c[k] = GER.caso[k]; location.hash = 'consulta=' + codigo(c); });
   $('btGab').addEventListener('click', function () { var g = $('gerGab'); g.hidden = !g.hidden; this.setAttribute('aria-expanded', String(!g.hidden)); this.textContent = g.hidden ? 'Mostrar gabarito proposto' : 'Esconder gabarito'; });
   $('btCitar').addEventListener('click', function () { var M = ['jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'], d = new Date(); copiar($('citacao').textContent.trim() + ' Acesso em: ' + d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear() + '.', 'Referência copiada.'); });

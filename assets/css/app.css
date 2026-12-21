@@ -432,3 +432,33 @@ body.proj .balao{font-size:1.1rem}body.proj .cena-sala{height:270px}
 .placar-vivo.final{background:var(--verde)}.placar-vivo.final .pv-rot,.placar-vivo.final .pv-de{color:#cfe9df}
 
 .por{display:block;font-size:.82rem;color:var(--verde);margin-top:2px}
+
+/* 3.2.1 · sem rolagem dentro dos blocos: a página cresce */
+.jogo-grid{height:auto!important;min-height:0!important;align-items:start}
+.jogo-grid>*,.cs-area,.cena{overflow:visible!important}
+.pront{position:static!important}
+.pront details{max-height:none!important;height:auto!important;overflow:visible!important}
+.chat{max-height:none!important;overflow:visible!important}
+@media (min-width:1100px) and (min-height:860px){.cena{position:sticky;top:76px}}
+
+/* impressão com identidade do Gerador, do Lab Coral e da UFPE */
+.imp-cab,.imp-rod{display:none}
+@media print{
+  @page{size:A4;margin:14mm 14mm 16mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff!important;font-size:10.5pt}
+  .hd,.jogo-hud,.cena,.pront,.acoes,.painel-g,.toasts,#v-inicio,.btn,.rp,.lead,#gerTit,.confete,.ger-acoes{display:none!important}
+  main{max-width:none!important;padding:0!important;margin:0!important}
+  .imp-cab{display:grid!important;grid-template-columns:46px auto 1fr auto;gap:12px;align-items:center;border-bottom:2.5px solid #1b2433;padding-bottom:8px;margin-bottom:12px}
+  .imp-tit{white-space:nowrap}.imp-tit strong{display:block;font-size:15pt;color:#1b2433;line-height:1.2}.imp-tit span{color:#0f5c4c;font-weight:600;font-size:9.5pt}
+  .imp-inst{display:flex;gap:8px;align-items:center;font-size:7.5pt;color:#4a5568;line-height:1.35;border-left:1px solid #c9c1ae;padding-left:10px}
+  .imp-inst strong{color:#c4452f}
+  .imp-caso{display:flex;flex-direction:column;align-items:flex-end;border:1.5px solid #c4452f;border-radius:4px;padding:4px 8px;color:#c4452f;font-size:7.5pt;text-transform:uppercase;letter-spacing:.05em}
+  .imp-caso strong{font:600 11pt var(--mono);letter-spacing:0;color:#1b2433;text-transform:none}
+  .imp-rod{display:block!important;margin-top:14px;border-top:1.5px solid #1b2433;padding-top:6px;font-size:7.5pt;color:#4a5568;line-height:1.4}
+  .imp-rod p{margin:2px 0}.imp-rod strong{color:#1b2433}
+  .bloco,.gab,.ger-bloco{break-inside:avoid;box-shadow:none!important}
+  .soap{display:block}.soap pre{border:0}
+  a{color:inherit;text-decoration:none}
+}
+.pront summary{position:static!important}

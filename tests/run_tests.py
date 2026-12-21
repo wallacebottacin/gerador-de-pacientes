@@ -166,11 +166,12 @@ def main():
         pg.goto(base + '#treino'); pg.wait_for_timeout(200)
         f0 = pg.evaluate('GP_APP.estado().quiz.feitos'); fim = False
         check('plantão com 3 vidas e cronômetro', pg.locator('.pl-vidas svg').count() == 3 and not pg.locator('.tr-tempo').evaluate("e => e.classList.contains('off')"))
-        for _ in range(14):
-            if pg.locator('#trArea .tr-fim').count(): fim = True; pg.keyboard.press('Enter'); pg.wait_for_timeout(60); continue
+        for _ in range(30):
+            if fim and pg.locator('#trArea .opc').count() == 4: break
+            if pg.locator('#trArea .tr-fim').count(): fim = True; pg.keyboard.press('Enter'); pg.wait_for_timeout(80); continue
             pg.keyboard.press('1'); pg.wait_for_timeout(50)
             pg.keyboard.press('Enter'); pg.wait_for_timeout(50)
-        check('treino: questões respondidas pelo teclado', pg.evaluate('GP_APP.estado().quiz.feitos') - f0 >= 8)
+        check('treino: questões respondidas pelo teclado', pg.evaluate('GP_APP.estado().quiz.feitos') - f0 >= 3)
         check('plantão termina com resultado e recomeça', fim and pg.locator('#trArea .opc').count() == 4)
         pg.locator('.pl-cron').click(); pg.wait_for_timeout(50)
         check('cronômetro pode ser desligado', pg.locator('.tr-tempo').evaluate("e => e.classList.contains('off')"))

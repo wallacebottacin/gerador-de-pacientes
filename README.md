@@ -21,7 +21,7 @@ Cada clique monta um paciente fictício juntando cinco blocos: **perfil do pacie
   5. *Plano de cuidado*: intervenção farmacêutica para cada problema essencial, com registro SOAP para copiar ou imprimir.
 - **Treinar (mostrar que sabe):** questões rápidas sobre os problemas da farmacoterapia a partir de trechos reais do banco de casos.
 - **Gamificação:** pontos de experiência, seis níveis, estrelas por consulta, sequências e conquistas, com som e vibração. O progresso fica só no aparelho.
-- **Usar em aula:** modo projeção para datashow (letras maiores e botão "Revelar resposta" em cada etapa), link para a turma atender o mesmo paciente no celular e gerador livre com filtros, botão Trocar e gabarito proposto para o professor.
+- **Usar em aula:** modo projeção para datashow (letras maiores e botão "Revelar resposta" em cada etapa), link para a turma atender o mesmo paciente no celular e gerador livre de casos (para professores e estudantes) com filtros, botão Trocar, impressão em PDF e gabarito proposto para o professor.
 - Funciona sem internet depois da primeira visita e não coleta dados.
 
 ### Como o gabarito acompanha um caso que muda
@@ -56,7 +56,7 @@ Os pacientes são fictícios. O Gerador é um recurso educacional e não deve se
 
 ## Como citar
 
-> BOTTACIN, Wallace Entringer; BOTTACIN, Wadham Entringer. **Gerador de Pacientes**: software gerador de casos clínicos para ensino, treinamento e avaliação de profissionais de saúde nos campos da farmacoterapia, prescrição e terapêutica. Versão 3.2.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. DOI: 10.5281/zenodo.25461202. Disponível em: https://wallacebottacin.github.io/gerador-de-pacientes/.
+> BOTTACIN, Wallace Entringer; BOTTACIN, Wadham Entringer. **Gerador de Pacientes**: software gerador de casos clínicos para ensino, treinamento e avaliação de profissionais de saúde nos campos da farmacoterapia, prescrição e terapêutica. Versão 3.2.1. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. DOI: 10.5281/zenodo.25461202. Disponível em: https://wallacebottacin.github.io/gerador-de-pacientes/.
 
 O DOI 10.5281/zenodo.25461202 (Zenodo) aponta sempre para a versão mais recente; cada versão também tem DOI próprio no Zenodo. O arquivo [`CITATION.cff`](CITATION.cff) permite gerar a citação em APA e BibTeX pelo botão "Cite this repository" do GitHub.
 
