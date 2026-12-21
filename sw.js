@@ -1,6 +1,6 @@
 /* Gerador de Pacientes · service worker (funciona sem internet depois da primeira visita) */
 const CACHE = 'geradordepacientes-__BUILD__';
-const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'assets/css/app.css?v=__BUILD__', 'assets/css/rodape.css?v=__BUILD__', 'assets/js/dados.js?v=__BUILD__', 'assets/js/gabarito.js?v=__BUILD__', 'assets/js/consultorio.js?v=__BUILD__', 'assets/img/logo.svg', 'assets/fonts/inter-latin-400-normal.woff2', 'assets/fonts/inter-latin-600-normal.woff2', 'assets/fonts/jetbrains-mono-latin-400-normal.woff2',
+const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'assets/css/app.css?v=__BUILD__', 'assets/css/rodape.css?v=__BUILD__', 'assets/js/dados.js?v=__BUILD__', 'assets/js/gabarito.js?v=__BUILD__', 'assets/js/conhecimento.js?v=__BUILD__', 'assets/js/motor.js?v=__BUILD__', 'assets/js/consultorio.js?v=__BUILD__', 'assets/img/logo.svg', 'assets/fonts/inter-latin-400-normal.woff2', 'assets/fonts/inter-latin-600-normal.woff2', 'assets/fonts/jetbrains-mono-latin-400-normal.woff2',
   'assets/img/icon-192.png', 'assets/img/icon-32.png', 'assets/img/labcoral.svg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

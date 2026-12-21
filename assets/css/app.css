@@ -430,3 +430,5 @@ body.proj .balao{font-size:1.1rem}body.proj .cena-sala{height:270px}
 .passos.concluida{border-color:var(--verde);background:var(--verde-c);box-shadow:inset 0 -3px 0 var(--verde)}
 .passos.concluida li .n{background:var(--verde);border-color:var(--verde);color:#fff}
 .placar-vivo.final{background:var(--verde)}.placar-vivo.final .pv-rot,.placar-vivo.final .pv-de{color:#cfe9df}
+
+.por{display:block;font-size:.82rem;color:var(--verde);margin-top:2px}

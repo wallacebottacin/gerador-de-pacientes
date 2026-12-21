@@ -111,7 +111,13 @@
     return idx;
   }
   function sortear(k, f, evitar) { var c = candidatos(k, f || {}); if (c.length > 1 && evitar != null) c = c.filter(function (i) { return i !== evitar; }); return c.length ? sorteia(c) : -1; }
-  function novoCaso(f) { var c = {}; for (var i = 0; i < BLOCOS.length; i++) { var j = sortear(BLOCOS[i].k, f); if (j < 0) return null; c[BLOCOS[i].k] = j; } return c; }
+  function novoCaso(f) {
+    for (var t = 0; t < 60; t++) {
+      var c = {}; for (var i = 0; i < BLOCOS.length; i++) { var j = sortear(BLOCOS[i].k, f); if (j < 0) return null; c[BLOCOS[i].k] = j; }
+      if (!window.GP_MOTOR || GP_MOTOR.compativel(c, D)) return c;
+    }
+    return c;
+  }
 
   function perfilDe(c) {
     var p = D.perfil[c.perfil], t = p.t;
@@ -149,46 +155,10 @@
     var X = contexto(c), L = [];
     function add(arr, origem) { (arr || []).forEach(function (a) { L.push({ c: a[0], alvo: a[1], e: a[2], ess: !!a[3], origem: origem }); }); }
     add(G.situacao[c.situacao], 'Situação clínica'); add(G.experiencia[c.experiencia], 'Experiência com a medicação'); add(G.outros[c.outros], 'Outras informações');
-    function r(cod, alvo, txt, ess) { L.push({ c: cod, alvo: alvo, e: txt, ess: ess, origem: 'Cruzamento entre blocos' }); }
-    var GEST = [[/enalapril|captopril|lisinopril/, 'IECA', 1], [/losartana|valsartana/, 'BRA', 1], [/sinvastatina|atorvastatina/, 'Estatina', 1], [/varfarina/, 'Varfarina', 1],
-      [/dapagliflozina|empagliflozina/, 'Inibidor de SGLT2', 1], [/vildagliptina|saxagliptina/, 'Inibidor de DPP-4', 1], [/pioglitazona/, 'Pioglitazona', 1], [/alendronato/, 'Alendronato', 1],
-      [/glimepirida|glibenclamida/, 'Sulfonilureia', 0], [/atenolol/, 'Atenolol', 0], [/clonazepam/, 'Clonazepam', 0], [/ibuprofeno|nimesulida/, 'Anti-inflamatório', 0], [/hidroclorotiazida|clortalidona/, 'Diurético tiazídico', 0], [/espironolactona/, 'Espironolactona', 0]];
-    if (X.tg.gestante) {
-      GEST.forEach(function (g) { if (X.usa(g[0])) r('sp9', g[1], g[1] + ' na gestação: contraindicado ou não recomendado. Precisa de substituição pelo médico.', !!g[2]); });
-      r('sp3', 'Gestação', 'Gestante no primeiro trimestre: suplementação de ácido fólico (e de ferro a partir da 20ª semana).', false);
-    }
-    if (X.idoso) {
-      [[/glibenclamida|glimepirida/, 'Sulfonilureia de longa ação', 1], [/clonazepam/, 'Benzodiazepínico', 1], [/amitriptilina/, 'Amitriptilina', 1],
-        [/ibuprofeno|nimesulida/, 'Anti-inflamatório de uso contínuo', 0], [/clonidina/, 'Clonidina', 0], [/metildopa/, 'Alfametildopa', 0], [/esomeprazol/, 'Inibidor de bomba de prótons sem indicação', 0]]
-        .forEach(function (b) { if (X.usa(b[0])) r(b[2] ? 'sp9' : 'sp16', b[1], b[1] + ' em pessoa com ' + X.p.idade + ' anos: potencialmente inapropriado (Critérios de Beers, 2023).', !!b[2]); });
-    }
-    if (X.tg.alcool || X.tg.alcool_leve) {
-      [[/metformina/, 'Metformina', 'risco de acidose lática e hipoglicemia'], [/clonazepam|amitriptilina/, 'Depressor do sistema nervoso central', 'soma sedação e risco de quedas'],
-        [/glibenclamida|glimepirida|gliclazida|insulina/, 'Hipoglicemiante', 'risco de hipoglicemia'], [/varfarina/, 'Varfarina', 'altera o RNI e aumenta o risco de sangramento'],
-        [/ibuprofeno|nimesulida|aas/, 'Anti-inflamatório ou AAS', 'aumenta o risco de sangramento gastrointestinal'], [/bupropiona/, 'Bupropiona', 'reduz o limiar convulsivo'],
-        [/clonidina|metildopa/, 'Anti-hipertensivo central', 'soma sedação']]
-        .forEach(function (b) { if (X.usa(b[0])) r('sp14', b[1] + ' + álcool', (X.tg.alcool ? 'Consumo frequente ou excessivo' : 'Consumo regular, ainda que moderado,') + ' de bebida alcoólica com ' + b[1].toLowerCase() + ': ' + b[2] + '.', !!X.tg.alcool); });
-    }
-    if (X.tg.fumante) r('sp1', 'Tabagismo', 'Tabagismo ativo sem abordagem: oferecer apoio para parar de fumar.', false);
-    if ((X.tg.visao || X.tg.motora) && X.usa(/insulina/)) r('ad2', 'Insulina', 'Limitação visual ou motora dificulta a aplicação de insulina.', false);
-    var aine = X.usa(/ibuprofeno|nimesulida/);
-    if (X.o === 36) { if (aine) r('sp9', 'Anti-inflamatório', 'Alergia relatada a anti-inflamatórios e uso de ibuprofeno ou nimesulida.', true); if (X.usa(/dipirona/)) r('sp9', 'Dipirona', 'Alergia a anti-inflamatórios: avaliar o uso de dipirona.', false); }
-    if (X.o === 24 && aine) r('sp9', 'Anti-inflamatório', 'Problema renal relatado e uso de anti-inflamatório.', true);
-    if ((X.x === 1 || X.x === 50) && X.usa(/\bxr\b|retard|succinato de metoprolol|lib(eracao)? prol/)) r('ad3', 'Liberação prolongada', 'Comprimido de liberação prolongada não pode ser triturado ou amassado.', true);
-    var Q = [
-      [[2], /enalapril|captopril|lisinopril/, 'IECA', 'Tosse seca pode ser efeito do IECA.', false],
-      [[35], /bupropiona/, 'Bupropiona', 'A bupropiona causa insônia, e o paciente pergunta se um medicamento pode ser a causa.', true],
-      [[35], /fluoxetina|formoterol/, 'Medicamento estimulante', 'Este medicamento pode contribuir para a insônia.', false],
-      [[0], /bupropiona|fluoxetina/, 'Medicamento estimulante', 'Este medicamento pode contribuir para a insônia.', false],
-      [[6], /ibuprofeno|nimesulida|aas|alendronato/, 'Medicamento gastrolesivo', 'A azia pode ser efeito adverso deste medicamento.', false],
-      [[11, 12], /amitriptilina|carbonato de calcio|clonidina/, 'Medicamento constipante', 'A constipação pode ser efeito adverso deste medicamento.', false],
-      [[19], /dapagliflozina|empagliflozina/, 'Inibidor de SGLT2', 'Inibidores de SGLT2 aumentam o risco de infecção urinária.', false],
-      [[50], /anlodipino|pioglitazona/, 'Edema por medicamento', 'O edema de membros inferiores pode ser efeito do anlodipino ou da pioglitazona.', false],
-      [[48], /amitriptilina/, 'Amitriptilina', 'Efeito anticolinérgico causa olho seco.', false]
-    ];
-    Q.forEach(function (q) { if (q[0].indexOf(X.q) >= 0 && X.usa(q[1])) r('re3', q[2], q[3], q[4]); });
-    var vistos = {};
-    return L.filter(function (a) { var ch = a.c + '|' + norm(a.alvo); if (vistos[ch]) return false; vistos[ch] = 1; return true; });
+    if (window.GP_MOTOR) GP_MOTOR.problemas(c).forEach(function (x) { L.push(x); });
+    var vistos = {}, out = [];
+    L.forEach(function (a) { var ch = a.c + '|' + norm(a.alvo); if (vistos[ch] != null) { if (a.ess && !out[vistos[ch]].ess) { a.origem = out[vistos[ch]].origem; out[vistos[ch]] = a; } return; } vistos[ch] = out.length; out.push(a); });
+    return out;
   }
   function codigosEsperados(L) { var m = {}; L.forEach(function (a) { m[a.c] = m[a.c] || { c: a.c, ess: false, itens: [] }; m[a.c].ess = m[a.c].ess || a.ess; m[a.c].itens.push(a); }); return m; }
 
@@ -206,7 +176,9 @@
     function add(id, t) { L.push({ id: id, t: t }); }
     if (X.tg.gestante) add('gest', 'Gestação: priorizar medidas não farmacológicas e só indicar medicamento seguro na gestação.');
     if ((X.usa(/varfarina|aas/) && DOR.concat([26]).indexOf(X.q) >= 0) || X.q === 26) add('sangra', 'Evitar AAS e anti-inflamatórios (risco de sangramento).');
-    if (DOR.indexOf(X.q) >= 0 && (X.s.cron.indexOf('Insuficiência cardíaca') >= 0 || X.o === 24 || X.o === 36 || (X.usa(/enalapril|captopril|lisinopril|losartana|valsartana/) && X.usa(/hidroclorotiazida|clortalidona|espironolactona/)))) add('aine', 'Evitar anti-inflamatórios (insuficiência cardíaca, problema renal, alergia ou associação com IECA/BRA e diurético).');
+    var MF = window.GP_MOTOR ? GP_MOTOR.fatos(c) : null;
+    var riscoAine = MF && (MF.cond.ic || MF.cond.drc || MF.fatos.drc_relato || MF.alergia.aine || (MF.tfg != null && MF.tfg < 60) || MF.meds.some(function (m) { return m.ativo && (m.p.anticoag || m.p.litio || (m.p.sraa && MF.meds.some(function (o) { return o.ativo && o.p.diuretico; }))); }));
+    if (DOR.indexOf(X.q) >= 0 && (riscoAine || X.s.cron.indexOf('Insuficiência cardíaca') >= 0 || X.o === 24 || X.o === 36 || (X.usa(/enalapril|captopril|lisinopril|losartana|valsartana/) && X.usa(/hidroclorotiazida|clortalidona|espironolactona/)))) add('aine', 'Evitar anti-inflamatórios (insuficiência cardíaca, problema renal, alergia ou associação com IECA/BRA e diurético).');
     if (CONGEST.indexOf(X.q) >= 0 && X.has) add('desc', 'Evitar descongestionante oral (vasoconstritor) em quem tem hipertensão.');
     if (ANTIH.indexOf(X.q) >= 0 && X.idoso) add('anti', 'Evitar anti-histamínicos de primeira geração em pessoa idosa (sedação, confusão e quedas).');
     if ([2, 3, 44, 45].indexOf(X.q) >= 0 && X.dm) add('acucar', 'Preferir xarope ou pastilha sem açúcar (diabetes).');
@@ -216,7 +188,7 @@
     if (X.q === 17 && X.usa(/metformina|hidroclorotiazida|clortalidona|enalapril|captopril|lisinopril|losartana|valsartana|dapagliflozina|empagliflozina/)) add('sick', 'Na desidratação, metformina, diuréticos, IECA, BRA e inibidores de SGLT2 costumam ser suspensos temporariamente.');
     return L;
   }
-  var CUIDADOS_TODOS = [['gest', 'Gestação: priorizar medidas não farmacológicas.'], ['sangra', 'Evitar AAS e anti-inflamatórios (sangramento).'], ['aine', 'Evitar anti-inflamatórios (coração, rim, alergia ou associação de risco).'],
+  var CUIDADOS_TODOS = [['gest', 'Gestação: priorizar medidas não farmacológicas.'], ['sangra', 'Evitar AAS e anti-inflamatórios (sangramento).'], ['aine', 'Evitar anti-inflamatórios (coração, rim, alergia, anticoagulante, lítio ou associação de risco).'],
     ['desc', 'Evitar descongestionante oral (hipertensão).'], ['anti', 'Evitar anti-histamínico de 1ª geração (pessoa idosa).'], ['acucar', 'Preferir apresentação sem açúcar (diabetes).'],
     ['para', 'Não indicar paracetamol (alergia).'], ['beta', 'Informar alergia a betalactâmicos.'], ['asma', 'Cautela com anti-inflamatórios (asma).'], ['sick', 'Suspender temporariamente medicamentos de risco na desidratação.']];
 
@@ -225,11 +197,12 @@
     var X = contexto(c), ex = X.pt.exames + ' ' + X.pt.infos.join(' '), L = [], m;
     function num(s) { return parseFloat(String(s).replace(',', '.')); }
     function add(id, rot, val, meta, cls, exp) { L.push({ id: id, rot: rot, val: val, meta: meta, cls: cls, exp: exp }); }
-    if ((m = /PA[^:]{0,30}:\s*(\d{2,3})\/(\d{2,3})/.exec(ex))) {
-      var s = +m[1], d = +m[2], alvo = X.cv ? [130, 80] : [140, 90];
-      var cl = (s < 100 || d < 60) ? 'abaixo' : ((s >= alvo[0] || d >= alvo[1]) ? 'acima' : 'meta');
-      add('pa', 'Pressão arterial (consultório)', s + '/' + d + ' mmHg', 'Meta: abaixo de ' + alvo.join('/') + ' mmHg' + (X.cv ? ' (diabetes ou doença cardiovascular)' : ''), cl,
-        cl === 'abaixo' ? 'Pressão baixa, com risco de tontura e queda.' : (cl === 'acima' ? 'Acima da meta da Diretriz Brasileira de Hipertensão (2020).' : 'Dentro da meta.'));
+    var F = window.GP_MOTOR ? GP_MOTOR.fatos(c) : null, fm = window.GP_MOTOR ? GP_MOTOR.fmt : String, LB = F ? F.labs : {};
+    if (F && LB.pas != null) {
+      var mpa = (F.fragil || F.idade >= 80) ? [140, 90] : [130, 80], s1 = LB.pas, d1 = LB.pad;
+      var cl = (s1 < 100 || d1 < 60) ? 'abaixo' : ((s1 >= mpa[0] || d1 >= mpa[1]) ? 'acima' : 'meta');
+      add('pa', 'Pressão arterial (consultório)', s1 + '/' + d1 + ' mmHg', 'Meta: ' + F.meta_pa, cl,
+        cl === 'abaixo' ? 'Pressão baixa, com risco de tontura e queda.' : (cl === 'acima' ? 'A Diretriz Brasileira de Hipertensão 2025 adota meta abaixo de 130/80 mmHg para todos os hipertensos, individualizada em pessoas frágeis ou com 80 anos ou mais.' : 'Dentro da meta.'));
     }
     if ((m = /Glicemia (?:capilar )?(?:de )?jejum(?: capilar)?:\s*(\d+)/i.exec(ex))) {
       var g = +m[1], c1 = g < 70 ? 'abaixo' : (X.dm ? (g > 130 ? 'acima' : 'meta') : (g >= 100 ? 'acima' : 'meta'));
@@ -243,15 +216,27 @@
       var gc = +m[1], c3 = gc < 70 ? 'abaixo' : (gc >= (X.dm ? 180 : 140) ? 'acima' : 'meta');
       add('gc', 'Glicemia casual', gc + ' mg/dL', X.dm ? 'Esperado no diabetes: até 180 mg/dL' : 'Esperado: abaixo de 140 mg/dL', c3, gc >= 300 ? 'Hiperglicemia importante.' : '');
     }
-    if ((m = /HbA1c:\s*([\d,]+)/i.exec(ex))) { var h = num(m[1]); add('hba1c', 'Hemoglobina glicada', String(m[1]) + '%', 'Meta: abaixo de 7%', h >= 7 ? 'acima' : 'meta', 'Meta da Sociedade Brasileira de Diabetes para a maioria dos adultos.'); }
-    if ((m = /LDL:\s*(\d+)/.exec(ex))) {
-      var l = +m[1], ml = /Infarto/.test(X.s.cron.join()) ? 55 : (X.dm ? 100 : 130);
-      add('ldl', 'LDL-colesterol', l + ' mg/dL', 'Meta: abaixo de ' + ml + ' mg/dL' + (ml === 55 ? ' (após infarto)' : (ml === 100 ? ' (diabetes; abaixo de 70 se alto risco)' : '')), l >= ml ? 'acima' : 'meta', 'A meta depende do risco cardiovascular.');
-    }
+    if (F && LB.hba1c != null) { var h = LB.hba1c; add('hba1c', 'Hemoglobina glicada', fm(h) + '%', 'Meta: ' + F.meta_hba1c, h >= F.meta_hba1c_v ? 'acima' : (F.supertrat ? 'abaixo' : 'meta'), 'A meta é individual (SBD 2025): abaixo de 7% no adulto, 7,5% na pessoa idosa robusta e 8% na frágil.' + (F.supertrat ? ' Valor muito baixo para quem usa medicamento que causa hipoglicemia.' : '')); }
+    if (F && LB.ldl != null) { var l = LB.ldl; add('ldl', 'LDL-colesterol', l + ' mg/dL', 'Meta: ' + F.meta_ldl + ' (risco ' + F.risco_cv + ')', l >= F.meta_ldl_v ? 'acima' : 'meta', 'Diretriz de Dislipidemias 2025: baixo < 115, intermediário < 100, alto < 70, muito alto < 50 e extremo < 40 mg/dL.'); }
     if ((m = /CT(?: \(teste rápido\))?:\s*(\d+)/.exec(ex))) { var ct = +m[1]; add('ct', 'Colesterol total', ct + ' mg/dL', 'Desejável: abaixo de 190 mg/dL', ct >= 190 ? 'acima' : 'meta', ''); }
     if ((m = /HDL:\s*(\d+)/.exec(ex))) { var hd = +m[1]; add('hdl', 'HDL-colesterol', hd + ' mg/dL', 'Desejável: acima de 40 mg/dL', hd <= 40 ? 'abaixo' : 'meta', ''); }
     if ((m = /TG:?\s*(\d+)/.exec(ex))) { var tg = +m[1]; add('tg', 'Triglicerídeos', tg + ' mg/dL', 'Desejável: abaixo de 150 mg/dL', tg >= 150 ? 'acima' : 'meta', ''); }
-    if ((m = /RNI:\s*([\d,]+)/.exec(ex))) { var rn = num(m[1]); add('rni', 'RNI', m[1], 'Prótese valvar mecânica: em geral 2,5 a 3,5', rn < 2.5 ? 'abaixo' : (rn > 3.5 ? 'acima' : 'meta'), 'RNI baixo aumenta o risco de trombose da prótese.'); }
+    if (F && LB.rni != null) { var rn = LB.rni, prot = F.fatos.protese, fx = prot ? [2.5, 3.5] : [2, 3]; add('rni', 'RNI', fm(rn), (prot ? 'Prótese valvar mecânica' : 'Fibrilação atrial e outras indicações') + ': ' + fm(fx[0]) + ' a ' + fm(fx[1]), rn < fx[0] ? 'abaixo' : (rn > fx[1] ? 'acima' : 'meta'), rn < fx[0] ? 'RNI baixo aumenta o risco de trombose.' : (rn > fx[1] ? 'RNI alto aumenta o risco de sangramento.' : '')); }
+    if (F && LB.creat != null && F.tfg != null) {
+      var tf = Math.round(F.tfg), G = tf >= 90 ? 'G1' : tf >= 60 ? 'G2' : tf >= 45 ? 'G3a' : tf >= 30 ? 'G3b' : tf >= 15 ? 'G4' : 'G5';
+      add('tfg', 'Função renal (TFG estimada)', tf + ' mL/min/1,73 m² (' + G + ')', 'Normal: 60 ou mais', tf < 60 ? 'abaixo' : 'meta',
+        'Creatinina de ' + fm(LB.creat) + ' mg/dL' + (F.origem['lab:creat'] === 'Outras informações' ? ' (exame trazido pelo paciente)' : '') + ', com idade e sexo do paciente, pela equação CKD-EPI 2021.' + (F.clcr ? ' Depuração de creatinina (Cockcroft-Gault, com o peso): ' + Math.round(F.clcr) + ' mL/min.' : '') + ' A TFG decide a dose de vários medicamentos.');
+    } else if (F && LB.tfg != null) add('tfg', 'Função renal (TFG do laboratório)', fm(LB.tfg) + ' mL/min/1,73 m²', 'Normal: 60 ou mais', LB.tfg < 60 ? 'abaixo' : 'meta', 'A TFG decide a dose de vários medicamentos.');
+    if (F && LB.k != null) add('k', 'Potássio', fm(LB.k) + ' mEq/L', 'Normal: 3,5 a 5,0 mEq/L', LB.k < 3.5 ? 'abaixo' : (LB.k > 5 ? 'acima' : 'meta'), LB.k > 5 ? 'Atenção a IECA, BRA, espironolactona e suplementos de potássio.' : (LB.k < 3.5 ? 'Atenção a diuréticos e à digoxina.' : ''));
+    if (F && LB.na != null) add('na', 'Sódio', fm(LB.na) + ' mEq/L', 'Normal: 135 a 145 mEq/L', LB.na < 135 ? 'abaixo' : (LB.na > 145 ? 'acima' : 'meta'), LB.na < 135 ? 'Tiazídicos, ISRS e carbamazepina causam hiponatremia, sobretudo em pessoas idosas.' : '');
+    if (F && LB.rac != null) add('rac', 'Albuminúria (RAC)', LB.rac + ' mg/g', 'Normal: abaixo de 30 mg/g', LB.rac >= 30 ? 'acima' : 'meta', 'Albuminúria indica lesão renal e risco cardiovascular: pede IECA ou BRA e, no diabetes, iSGLT2.');
+    if (F && LB.tsh != null) add('tsh', 'TSH', fm(LB.tsh) + ' mUI/L', 'Referência: 0,4 a 4,5 mUI/L', LB.tsh < 0.4 ? 'abaixo' : (LB.tsh > 4.5 ? 'acima' : 'meta'), '');
+    if (F && LB.litemia != null) add('lit', 'Litemia', fm(LB.litemia) + ' mEq/L', 'Manutenção: 0,6 a 1,2 mEq/L', LB.litemia < 0.6 ? 'abaixo' : (LB.litemia > 1.2 ? 'acima' : 'meta'), 'Acima de 1,2 aumenta o risco de intoxicação.');
+    if (F && LB.acido_urico != null) add('au', 'Ácido úrico', fm(LB.acido_urico) + ' mg/dL', F.cond.gota ? 'Meta na gota: abaixo de 6 mg/dL' : 'Referência: até 7 mg/dL', LB.acido_urico >= (F.cond.gota ? 6 : 7) ? 'acima' : 'meta', '');
+    if (F && LB.fe != null) add('fe', 'Fração de ejeção', LB.fe + '%', 'Normal: 50% ou mais', LB.fe < 50 ? 'abaixo' : 'meta', LB.fe <= 40 ? 'IC com fração de ejeção reduzida: indicação dos 4 pilares (betabloqueador, IECA/BRA/sacubitril-valsartana, espironolactona e iSGLT2).' : '');
+    if (F && LB.fc != null) add('fc', 'Frequência cardíaca', LB.fc + ' bpm', 'Esperado em repouso: 55 a 100 bpm', LB.fc < 55 ? 'abaixo' : (LB.fc > 100 ? 'acima' : 'meta'), LB.fc < 55 ? 'Bradicardia: revisar betabloqueador, digoxina, amiodarona e donepezila.' : '');
+    if (F && LB.act != null) add('act', 'Controle da asma (ACT)', String(LB.act), 'Controlada: 20 ou mais', LB.act < 20 ? 'abaixo' : 'meta', 'Abaixo de 20, a asma não está controlada.');
+    if (F && LB.hb != null) add('hb', 'Hemoglobina', fm(LB.hb) + ' g/dL', 'Referência: 12 g/dL ou mais (mulher), 13 (homem)', LB.hb < (F.sexo === 'F' ? 12 : 13) ? 'abaixo' : 'meta', '');
     if ((m = /Digoxina:\s*([\d,]+)/.exec(ex))) { var dg = num(m[1]); add('dig', 'Digoxina sérica', m[1] + ' ng/mL', 'Insuficiência cardíaca: 0,5 a 0,9 ng/mL', dg > 0.9 ? 'acima' : (dg < 0.5 ? 'abaixo' : 'meta'), 'Níveis mais altos aumentam o risco de toxicidade sem benefício adicional.'); }
     if ((m = /PHQ-9:\s*(\d+)/.exec(ex))) { var ph = +m[1]; add('phq', 'PHQ-9 (depressão)', String(ph), 'Remissão: abaixo de 5', ph >= 5 ? 'acima' : 'meta', 'De 10 a 14: moderada; de 15 a 19: moderadamente grave; 20 ou mais: grave.'); }
     if ((m = /BAI:\s*(\d+)/.exec(ex))) { var ba = +m[1]; add('bai', 'BAI (ansiedade)', String(ba), 'Mínima: até 10', ba > 10 ? 'acima' : 'meta', 'De 11 a 19: leve; de 20 a 30: moderada; 31 ou mais: grave.'); }
@@ -616,7 +601,7 @@
       CS.gab.forEach(function (g) {
         var d = el('div', 'gab-it ' + (CS.marcados[g.c] ? 'achou' : (g.ess ? 'faltou' : 'extra')));
         var h = el('p', 'gab-h'); h.appendChild(el('span', 'tag', g.ess ? 'essencial' : 'aceito')); h.appendChild(document.createTextNode(NOME_PF[g.c] + ' · ' + g.alvo)); d.appendChild(h);
-        d.appendChild(el('p', null, g.e)); d.appendChild(el('p', 'origem', 'Onde está no caso: ' + g.origem)); res.appendChild(d);
+        d.appendChild(el('p', null, g.e)); d.appendChild(el('p', 'origem', g.por && g.por.length ? 'Disparado por: ' + g.por.join(' + ') : 'Onde está no caso: ' + g.origem)); res.appendChild(d);
       });
       a.insertBefore(r, b.parentNode); a.insertBefore(res, b.parentNode);
       if (CS.gab.some(function (g) { return /^cm/.test(g.c) && CS.marcados[g.c]; })) conquista('concilia');
@@ -828,7 +813,7 @@
     var gb = $('gerGab'); gb.textContent = '';
     var gab = gabarito(c), cd = conduta(c), cu = cuidados(c);
     gb.appendChild(el('p', 'muted', 'Proposta didática para discussão em aula. Casos reais podem ter outras respostas corretas.'));
-    var ul = el('ul'); gab.forEach(function (g) { var li = el('li'); li.appendChild(el('strong', null, (g.ess ? '' : '(aceito) ') + NOME_PF[g.c] + ' · ' + g.alvo + ': ')); li.appendChild(document.createTextNode(g.e)); ul.appendChild(li); }); gb.appendChild(ul);
+    var ul = el('ul'); gab.forEach(function (g) { var li = el('li'); li.appendChild(el('strong', null, (g.ess ? '' : '(aceito) ') + NOME_PF[g.c] + ' · ' + g.alvo + ': ')); li.appendChild(document.createTextNode(g.e)); if (g.por && g.por.length) li.appendChild(el('span', 'por', ' Disparado por: ' + g.por.join(' + ') + '.')); ul.appendChild(li); }); gb.appendChild(ul);
     gb.appendChild(el('p', null, 'Conduta para a queixa: ' + { f: 'manejo na farmácia', e: 'encaminhar', u: 'encaminhar com urgência' }[cd.cod] + '. ' + cd.motivo + (cu.length ? ' Cuidados: ' + cu.map(function (x) { return x.t; }).join(' ') : '')));
     $('gerCaso').hidden = false;
     history.replaceState(null, '', '#gerador/caso=' + codigo(c));

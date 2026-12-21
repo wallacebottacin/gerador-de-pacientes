@@ -1,7 +1,7 @@
 """Gabarito didático dos problemas da farmacoterapia (PF) do Gerador de Pacientes.
 
-Cada trecho dos blocos traz os PF que ele mesmo evidencia. As regras cruzadas (entre blocos) ficam em
-assets/js/consultorio.js, na função gabarito(). Este script gera assets/js/gabarito.js e docs/gabarito.md.
+Cada trecho dos blocos traz os PF que ele mesmo evidencia. As regras cruzadas (entre blocos) ficam no motor de regras
+(tools/conhecimento.py, assets/js/motor.js). Este script gera assets/js/gabarito.js e docs/gabarito.md.
 
 Classificação: ficha "Problemas da farmacoterapia", desenvolvida pela Profa. Dra. Thaís Teles de Souza (UFPB)
 e adaptada pelo Prof. Dr. Wallace Entringer Bottacin (UFPE).
@@ -9,6 +9,8 @@ e adaptada pelo Prof. Dr. Wallace Entringer Bottacin (UFPE).
 Cada anotação: (código, alvo, explicação, essencial). Essencial = conta para a nota; não essencial = aceito,
 vale pontos extras e não é cobrado.
 """
+import sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import json, os
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -366,6 +368,14 @@ QUEIXA = {
 def main():
     s = open(os.path.join(RAIZ, 'assets/js/dados.js'), encoding='utf-8').read()
     D = json.loads(s[s.index('{'):s.rindex('}') + 1])
+    import blocos_novos as BN
+    n_sit = len(D['situacao']) - len(BN.NOVAS_SITUACOES); n_out = len(D['outros']) - len(BN.NOVOS_OUTROS); n_per = len(D['perfil']) - len(BN.NOVOS_PERFIS)
+    for j, its in enumerate(BN.NOVAS_SITUACOES_GAB):
+        if its: SITUACAO[n_sit + j] = (D['situacao'][n_sit + j]['t'][:20], its)
+    for j, its in enumerate(BN.NOVOS_OUTROS_GAB):
+        if its: OUTROS[n_out + j] = its
+    for j, x in enumerate(BN.NOVOS_PERFIS):
+        for tg in x.get('tags', []): PERFIL_TAGS.setdefault(tg, []).append(n_per + j)
     sit = {}
     for i, (chave, itens) in SITUACAO.items():
         assert chave in D['situacao'][i]['t'], (i, chave)
@@ -392,7 +402,7 @@ def main():
         '/* Gerado por tools/gen_gabarito.py. Não edite à mão. */\nwindow.GP_GAB = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
     nome = {c: t for _, _, its in GRUPOS for c, t in its}
     L = ['# Gabarito didático dos problemas da farmacoterapia', '', out['fonte'], '',
-         'Gerado por `tools/gen_gabarito.py`. **E** = essencial (conta para a nota); **A** = aceito (vale pontos extras). As regras que cruzam blocos (gestação, idade, álcool, alergias, função renal, formas de liberação prolongada, reações adversas sugeridas pela queixa) estão em `assets/js/consultorio.js`.', '']
+         'Gerado por `tools/gen_gabarito.py`. **E** = essencial (conta para a nota); **A** = aceito (vale pontos extras). Estas são as anotações próprias de cada trecho. As regras que cruzam blocos (função renal, idade, sexo, gestação, peso, álcool, alergias, interações, metas e reações adversas sugeridas pela queixa) são do motor de regras e estão documentadas em `docs/matriz-de-cruzamentos.md`.', '']
     for tit, bloco, campo in (('Situação clínica', sit, 'situacao'), ('Experiência com a medicação', EXPERIENCIA, 'experiencia'), ('Outras informações', OUTROS, 'outros')):
         L += [f'## {tit}', '', '| Trecho | PF | Alvo | Justificativa | Peso |', '|---|---|---|---|---|']
         for i, its in sorted(bloco.items()):

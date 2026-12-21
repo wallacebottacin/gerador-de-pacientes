@@ -1,5 +1,16 @@
 # Histórico de versões
 
+## [3.2.0] · 2026-12-21
+- Motor de regras: cada bloco do caso publica fatos e cada medicamento traz contratos que só disparam quando outro bloco fornece o fato que os ativa (função renal, idade, sexo, idade fértil, gestação, peso, álcool, tabagismo, fragilidade, quedas, alergias, sintomas da queixa, exames trazidos pelo paciente, fitoterápicos e automedicação).
+- Formulário com 104 medicamentos e 378 regras, 56 interações entre medicamentos ou classes e 39 regras por condição clínica, com a fonte de cada uma.
+- Fatos derivados: TFG pela CKD-EPI 2021, depuração de creatinina por Cockcroft-Gault, risco cardiovascular pelos critérios da Diretriz de Dislipidemias 2025, CHA₂DS₂-VA, carga anticolinérgica, número de sedativos e de medicamentos que prolongam o QT.
+- Metas atualizadas: PA abaixo de 130/80 mmHg para todos os hipertensos (Diretriz de Hipertensão 2025), HbA1c individualizada (SBD 2025), LDL pela categoria de risco (Dislipidemias 2025).
+- Parâmetros novos na etapa 2: TFG estimada com estágio, potássio, sódio, albuminúria, TSH, litemia, ácido úrico, fração de ejeção, frequência cardíaca, controle da asma e hemoglobina.
+- 18 situações clínicas novas da atenção primária (doença renal crônica, fibrilação atrial, DPOC, hipotireoidismo, gota, epilepsia, idoso com psicotrópicos, osteoartrite, asma só com broncodilatador, pós-infarto, IC com fração reduzida, demência com cascata de prescrição, hiperplasia prostática, tuberculose, lítio, AVC, anemia, contracepção com anticonvulsivante), 24 outras informações e 9 perfis; exames de função renal nas situações originais.
+- O gabarito mostra o que disparou cada problema ("Disparado por: Perfil (idade e sexo) + Situação (creatinina)").
+- O sorteio respeita compatibilidades (sexo, idade, gestação).
+- Matriz de cruzamentos para validação clínica em `docs/matriz-de-cruzamentos.md` e 26 testes automáticos do motor.
+
 ## [3.1.2] · 2026-12-20
 - A caixa "Próximo paciente" não extravasa mais; fecha ao chamar o paciente, ao clicar fora ou com Esc.
 - Ao chegar no resultado, a consulta aparece como concluída: todas as etapas marcadas e o placar em verde.

@@ -7,6 +7,8 @@ O script limpa o texto, corrige erros de digitação conhecidos, remove repetiç
 trecho com as informações usadas nos filtros (sexo, faixa etária, condições crônicas e queixa).
 """
 import csv, json, pathlib, re, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import blocos_novos as BN
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 BLOCOS = ['perfil', 'situacao', 'queixa', 'experiencia', 'outros']
@@ -36,6 +38,10 @@ CRONICAS = [  # (rótulo, padrão no HMP)
     ('Insuficiência cardíaca', r'\bICC\b'), ('Infarto prévio', r'\bIAM\b|infarto'), ('Osteoporose', r'osteopor'),
     ('Fibromialgia', r'fibromialg'), ('Insônia', r'ins[ôo]nia'), ('Câncer em remissão', r'c[âa]ncer'),
     ('Prótese valvar (anticoagulação)', r'v[áa]lvula'),
+    ('Doença renal crônica', r'renal cr[ôo]nica'), ('Fibrilação atrial', r'fibrila[çc][ãa]o atrial'), ('DPOC', r'\bDPOC\b'),
+    ('Hipotireoidismo', r'hipotireoid'), ('Gota', r'\bgota\b'), ('Epilepsia', r'epileps'), ('Demência', r'alzheimer|dem[êe]ncia'),
+    ('Hiperplasia prostática', r'pr[óo]stat'), ('Tuberculose', r'tubercul'), ('Transtorno bipolar', r'bipolar'), ('AVC prévio', r'\bAVC\b'),
+    ('Anemia', r'anemia'), ('Osteoartrite', r'osteoartrite'), ('Enxaqueca', r'enxaqueca'),
 ]
 
 QUEIXAS = [  # (rótulo, padrão) avaliados em ordem
@@ -88,8 +94,27 @@ def main():
                 vistos.add(chave)
                 dados[b].append({'t': t})
 
+    # exames complementares das situações originais e blocos novos (sempre no fim das listas)
+    for i, ex in BN.SUPLEMENTOS_EXAMES.items():
+        t = dados['situacao'][i]['t']
+        if 'Exames: Sem exames' in t:
+            continue
+        m = re.search(r'(Exames:[^\n]*?)(\.?)(\n|$)', t)
+        dados['situacao'][i]['t'] = t[:m.end(1)] + ', ' + ex + '.' + t[m.end(0) - len(m.group(3)):] if m else t
+    for i, x in BN.SITUACAO_FATOS.items():
+        dados['situacao'][i].update({k: v for k, v in x.items()})
+    n_orig = {b: len(dados[b]) for b in BLOCOS}
+    for x in BN.NOVAS_SITUACOES:
+        dados['situacao'].append(dict(x, novo=1))
+    for x in BN.NOVOS_OUTROS:
+        dados['outros'].append(dict(x, novo=1))
+    for x in BN.NOVOS_PERFIS:
+        dados['perfil'].append({k: v for k, v in x.items() if k != 'tags'} | {'novo': 1})
+
     for p in dados['perfil']:
         t = p['t']
+        if p.get('novo'):
+            continue
         p['sexo'] = 'F' if re.match(r'(Sra|Srta|Dona)\b', t) else ('M' if re.match(r'(Sr|Seu)\b', t) else '')
         if not p['sexo']:  # perfis sem pronome de tratamento: pelo primeiro nome
             nome = re.match(r'([A-ZÀ-Ú][a-zà-ú]+)', t)
@@ -99,7 +124,8 @@ def main():
     for s in dados['situacao']:
         m = re.search(r'HMP:(.*)', s['t'])
         hmp = m.group(1) if m else s['t']
-        s['cron'] = [r for r, pad in CRONICAS if re.search(pad, hmp, re.I)]
+        cr = [r for r, pad in CRONICAS if re.search(pad, hmp, re.I)]
+        s['cron'] = list(dict.fromkeys((s.get('cron') or []) + cr))
     for q in dados['queixa']:
         q['tipo'] = next((r for r, pad in QUEIXAS if re.search(pad, q['t'], re.I)), 'Outras queixas')
 

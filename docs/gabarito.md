@@ -2,7 +2,7 @@
 
 Ficha "Problemas da farmacoterapia": desenvolvida pela Profa. Dra. Thaís Teles de Souza (UFPB) e adaptada pelo Prof. Dr. Wallace Entringer Bottacin (UFPE).
 
-Gerado por `tools/gen_gabarito.py`. **E** = essencial (conta para a nota); **A** = aceito (vale pontos extras). As regras que cruzam blocos (gestação, idade, álcool, alergias, função renal, formas de liberação prolongada, reações adversas sugeridas pela queixa) estão em `assets/js/consultorio.js`.
+Gerado por `tools/gen_gabarito.py`. **E** = essencial (conta para a nota); **A** = aceito (vale pontos extras). Estas são as anotações próprias de cada trecho. As regras que cruzam blocos (função renal, idade, sexo, gestação, peso, álcool, alergias, interações, metas e reações adversas sugeridas pela queixa) são do motor de regras e estão documentadas em `docs/matriz-de-cruzamentos.md`.
 
 ## Situação clínica
 
@@ -133,6 +133,15 @@ Gerado por `tools/gen_gabarito.py`. **E** = essencial (conta para a nota); **A**
 | 23: HMP: HAS | re1 · Tratamento não efetivo por problema no processo de uso | Hipertensão | PA 155/109 mmHg com omissão de doses. | E |
 | 23: HMP: HAS | mo1 · Necessidade de exame laboratorial | Glicemia | Glicemia casual de 197 mg/dL sem diagnóstico de diabetes: investigar. | E |
 | 23: HMP: HAS | sp16 · Alternativa terapêutica mais segura | Alfametildopa | Fora da gestação, não é anti-hipertensivo de primeira linha. | A |
+| 26: HMP: DPOC, HAS | ad13 · Automedicação indevida | Prednisona | Corticoide oral por conta própria nas crises: precisa de avaliação médica e de plano de ação por escrito. | E |
+| 28: HMP: Gota, HAS, obesidade | ad10 · Omissão de doses | Alopurinol | Alopurinol só nas crises: é tratamento contínuo; iniciar ou interromper na crise piora o quadro. | E |
+| 29: HMP: Epilepsia generalizada | ad10 · Omissão de doses | Ácido valproico | Omite a dose da noite: na epilepsia, a falha de doses é a principal causa de crise. Organizar horários e lembretes. | E |
+| 30: HMP: Depressão, insônia, HAS | sp8 · Duração do tratamento incorreta (prescrição) | Diazepam | Benzodiazepínico há 8 anos para insônia: uso prolongado causa dependência e tolerância; planejar desmame gradual e terapia cognitivo-comportamental para insônia. | E |
+| 31: HMP: Osteoartrite de joelhos, HAS, doença do refluxo gastroe | sp12 · Duplicidade terapêutica na mesma prescrição | Paracetamol e diclofenaco | Dois analgésicos de uso diário: com dor de 6/10, revisar o plano de analgesia (paracetamol regular, AINE tópico, exercício). | A |
+| 32: HMP: Asma | re2 · Tratamento não efetivo sem causa definida | Asma | Asma não controlada (ACT 14, sintomas noturnos e uso frequente de broncodilatador de alívio). | E |
+| 34: HMP: Insuficiência cardíaca com fração de ejeção reduzida, H | mo2 · Necessidade de monitoramento não laboratorial | Insuficiência cardíaca | Ganho de 2 kg em 3 dias e edema: sinal de congestão. Encaminhar para ajuste do diurético. | E |
+| 35: HMP: Doença de Alzheimer, HAS, incontinência urinária | sp11 · Medicamento sem indicação clínica | Oxibutinina | Cascata de prescrição: a incontinência apareceu depois da donepezila e foi tratada com um anticolinérgico. | E |
+| 36: HMP: Hiperplasia prostática benigna, HAS | cm3 · Duplicidade terapêutica entre prescrições | Doxazosina e tansulosina | Duas prescrições (clínico e urologista) com alfabloqueadores: conciliar. | E |
 
 ## Experiência com a medicação
 
@@ -204,6 +213,10 @@ Gerado por `tools/gen_gabarito.py`. **E** = essencial (conta para a nota); **A**
 | 57: Armazena os medicamentos dentro da geladeira, pois diz que a | ql3 · Armazenamento incorreto | Armazenamento | Medicamentos na geladeira sem indicação. | E |
 | 58: Para facilitar, já tira todos os comprimidos das embalagens  | ql3 · Armazenamento incorreto | Armazenamento | Comprimidos fora da embalagem, em frasco sobre a mesa. | E |
 | 58: Para facilitar, já tira todos os comprimidos das embalagens  | ad1 · Toma um medicamento incorreto | Identificação | Sem embalagem, há risco de trocar os medicamentos. | A |
+| 67: Toma omeprazol por conta própria há 3 anos, sem receita, "pa | ad13 · Automedicação indevida | Omeprazol | Automedicação prolongada com omeprazol. | A |
+| 68: Usa diclofenaco por conta própria quase todos os dias para d | ad13 · Automedicação indevida | Diclofenaco | Automedicação contínua com anti-inflamatório. | E |
+| 74: Esquece de tomar os medicamentos com frequência, principalme | ad10 · Omissão de doses | Adesão | Esquece doses com frequência: organizar horários, usar lembretes e simplificar o esquema. | E |
+| 77: Toma um suplemento de potássio indicado por um amigo. | ad13 · Automedicação indevida | Potássio | Suplemento de potássio sem indicação. | E |
 
 ## Queixas
 
