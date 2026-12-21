@@ -659,7 +659,7 @@
     if (!CS.fechado) {
       CS.fechado = true;
       if (!document.body.classList.contains('proj')) { E.consultas++; if (est === 3) E.tres++; salvar(); ganhaXp(tot); }
-      SOM.fim(); conquista('primeira'); if (est === 3) { conquista('estrelas'); confete(); } if (CS.conf >= 90) conquista('vinculo'); humor(est >= 2 ? 'feliz' : 'neutro'); if (E.consultas >= 10) conquista('plantao');
+      if (window.lcEvento) lcEvento('gerador-consulta-concluida', 'Gerador: consulta concluída'); SOM.fim(); conquista('primeira'); if (est === 3) { conquista('estrelas'); confete(); } if (CS.conf >= 90) conquista('vinculo'); humor(est >= 2 ? 'feliz' : 'neutro'); if (E.consultas >= 10) conquista('plantao');
     }
     titulo(a, 'Consulta concluída', '');
     var r = el('div', 'resultado');
@@ -756,7 +756,7 @@
   }
   function flutua(ref, t) { if (calmo) return; var f = el('span', 'flutua', t); ref.parentNode.style.position = 'relative'; ref.parentNode.appendChild(f); setTimeout(function () { f.remove(); }, 1300); }
   function fimPlantao() {
-    paraTempo(); PL.fim = true; var area = $('trArea'); area.textContent = '';
+    paraTempo(); PL.fim = true; if (window.lcEvento) lcEvento('gerador-plantao-concluido', 'Gerador: plantão de treino concluído');  var area = $('trArea'); area.textContent = '';
     var perf = PL.erros === 0 && PL.n >= 10;
     E.quiz.recorde = Math.max(E.quiz.recorde || 0, PL.pts); var rec = E.quiz.recorde === PL.pts && PL.pts > 0; salvar();
     if (perf) { conquista('plantaoPerfeito'); confete(); } SOM.fim();
@@ -811,6 +811,7 @@
       hd.appendChild(bt); sec.appendChild(hd); sec.appendChild(renderTexto(x.t)); box.appendChild(sec);
     });
     var gb = $('gerGab'); gb.textContent = '';
+    if (window.lcEvento) lcEvento('gerador-caso-gerado', 'Gerador: caso gerado'); 
     var gab = gabarito(c), cd = conduta(c), cu = cuidados(c);
     gb.appendChild(el('p', 'muted', 'Proposta didática para discussão em aula. Casos reais podem ter outras respostas corretas.'));
     var ul = el('ul'); gab.forEach(function (g) { var li = el('li'); li.appendChild(el('strong', null, (g.ess ? '' : '(aceito) ') + NOME_PF[g.c] + ' · ' + g.alvo + ': ')); li.appendChild(document.createTextNode(g.e)); if (g.por && g.por.length) li.appendChild(el('span', 'por', ' Disparado por: ' + g.por.join(' + ') + '.')); ul.appendChild(li); }); gb.appendChild(ul);
@@ -851,6 +852,7 @@
   $('btLink').addEventListener('click', function () { copiar(location.origin + location.pathname + '#caso=' + codigo(GER.caso), 'Link copiado. Quem abrir verá este mesmo paciente.'); });
   $('btImprimir').addEventListener('click', function () { window.print(); });
   window.addEventListener('beforeprint', function () {
+    if (window.lcEvento) lcEvento('gerador-impressao', 'Gerador: caso impresso ou salvo em PDF'); 
     var c = (location.hash.match(/caso=([\w-]+)/) || location.hash.match(/consulta=([\w-]+)/) || [])[1] || (CS && CS.caso ? codigo(CS.caso) : (GER.caso ? codigo(GER.caso) : ''));
     $('impCod').textContent = c || '-';
     $('impData').textContent = new Date().toLocaleDateString('pt-BR');

@@ -67,6 +67,7 @@ def main():
         kw = {'executable_path': os.environ['CHROME']} if os.environ.get('CHROME') else {}
         b = p.chromium.launch(**kw)
         ctx = b.new_context(viewport={'width': 1280, 'height': 900})
+        ctx.route(re.compile(r'gc\.zgo\.at|goatcounter\.com'), lambda r: r.fulfill(status=200, content_type='text/javascript', body=''))
         ctx.grant_permissions(['clipboard-read', 'clipboard-write'], origin=f'http://127.0.0.1:{PORT}')
         pg = ctx.new_page()
         pg.on('pageerror', lambda e: errors.append(str(e)))
@@ -215,7 +216,7 @@ def main():
         check('ficha com 7 grupos de problemas', pg.locator('#fichaLista details').count() == 7)
 
         for w, h in [(375, 760), (820, 1180)]:
-            m = b.new_page(viewport={'width': w, 'height': h})
+            m = b.new_page(viewport={'width': w, 'height': h}); m.route(re.compile(r'gc\.zgo\.at|goatcounter\.com'), lambda r: r.fulfill(status=200, content_type='text/javascript', body=''))
             for hsh in ['', '#consulta=0-0-0-0-0', '#treino', '#gerador']:
                 m.goto(base + hsh); m.reload(); m.wait_for_timeout(200)
                 if m.evaluate('document.documentElement.scrollWidth > innerWidth'):

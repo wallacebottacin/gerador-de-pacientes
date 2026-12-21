@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## [3.2.2] · 2026-12-21
+- Estatísticas de uso agregadas e anônimas com o GoatCounter (sem cookies, sem identificar pessoas), para medir o alcance do projeto. Política de privacidade atualizada com o que é contado e a base legal.
+
 ## [3.2.1] · 2026-12-21
 - Sem rolagem dentro dos blocos na consulta: conversa, prontuário e etapa crescem com a página. No computador, a cena do paciente acompanha a rolagem.
 - "Para professores" passa a se chamar "Gerador de casos", aberto a professores e estudantes.
