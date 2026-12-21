@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## [3.1.1] · 2026-12-20
+- Corrige o balão de fala do paciente, que se sobrepunha ao nome em falas longas, e deixa a tela de consulta rolar normalmente em janelas baixas.
+
 ## [3.1.0] · 2026-12-20
 - Consultório imersivo: a consulta ocupa a tela inteira, com cena do consultório, chamada do paciente por senha, paciente que responde em balão de fala e muda de expressão, barra de confiança do paciente, placar animado, dica de semiologia em cada etapa e confete na consulta com 3 estrelas.
 - Treino virou plantão: 10 casos, 3 vidas, cronômetro de 30 segundos (pode ser desligado; desligado no modo projeção), bônus de tempo, recorde e tela de resultado. No computador, caso e alternativas cabem numa só tela.

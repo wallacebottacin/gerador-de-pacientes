@@ -302,7 +302,7 @@ body.em-jogo main{max-width:1560px}
 .cf-caixa .btn{margin-top:8px}
 
 .jogo-grid{display:grid;grid-template-columns:290px minmax(0,1fr) 320px;gap:14px;align-items:stretch}
-@media (min-width:1100px){
+@media (min-width:1100px) and (min-height:700px){
   .jogo-grid{height:calc(100vh - 150px);min-height:540px}
   .jogo-grid>*{min-height:0;overflow:auto}
   .pront{position:static}.pront details{max-height:none;height:100%;overflow:auto}
@@ -418,3 +418,7 @@ body.proj .balao{font-size:1.1rem}body.proj .cena-sala{height:270px}
 @media (max-width:1099px){.dica{display:none}}
 .cena .pac-vazio{color:var(--muted);font-size:.9rem;padding:12px 2px}
 @media (max-width:620px){.tr-tit p{display:none}.tr-placar{display:grid;grid-template-columns:auto repeat(4,1fr);overflow:visible}.pl-st{min-width:0;padding:5px 8px}.pl-st span{font-size:.62rem;letter-spacing:0}.pl-cron{grid-column:1/-1;border-top:1px solid var(--linha)}.pl-vidas{padding:6px 8px}.pl-vidas .ico-s{width:18px;height:18px}}
+/* 3.1.1: balão não pode encolher dentro da coluna da cena */
+.cena>*,.cena .balao,.cena .pac,.cena .dica,.cena .confianca{flex-shrink:0}
+@media (min-width:1100px) and (min-height:700px){.cena{overflow-y:auto;overflow-x:hidden}}
+.balao{overflow-wrap:anywhere}
