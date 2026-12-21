@@ -76,7 +76,7 @@
   var SOM = { ok: function () { tom([660, 880], 0.09); vibra(25); }, erro: function () { tom([300, 220], 0.13); vibra([50, 40, 50]); }, fim: function () { tom([523, 659, 784, 1047], 0.11); vibra([40, 30, 40, 30, 120]); }, campainha: function () { tom([784, 622], 0.32); vibra(30); }, moeda: function () { tom([988, 1319], 0.07); }, tique: function () { tom([1200], 0.03); }, clique: function () { tom([740], 0.05); } };
 
   var toasts = el('div', 'toasts'); toasts.setAttribute('role', 'status'); toasts.setAttribute('aria-live', 'polite'); document.body.appendChild(toasts);
-  function toast(ic, t, x) { var b = el('div', 'toast'), ti = el('span', 'toast-i'); if (ICO[ic]) ti.appendChild(ico(ic)); else ti.textContent = ic; b.appendChild(ti); var d = el('div'); d.appendChild(el('strong', null, t)); if (x) d.appendChild(el('p', null, x)); b.appendChild(d); toasts.appendChild(b); setTimeout(function () { b.classList.add('sai'); setTimeout(function () { b.remove(); }, 400); }, 3800); }
+  function toast(ic, t, x) { var ja = [].slice.call(document.querySelectorAll('.toast')).some(function (o) { return o.dataset.t === t; }); if (ja) return; var b = el('div', 'toast'), ti = el('span', 'toast-i'); b.dataset.t = t; if (ICO[ic]) ti.appendChild(ico(ic)); else ti.textContent = ic; b.appendChild(ti); var d = el('div'); d.appendChild(el('strong', null, t)); if (x) d.appendChild(el('p', null, x)); b.appendChild(d); toasts.appendChild(b); setTimeout(function () { b.classList.add('sai'); setTimeout(function () { b.remove(); }, 400); }, 3800); }
   function conquista(id) { if (E.conq.indexOf(id) >= 0 || document.body.classList.contains('proj')) return; E.conq.push(id); salvar(); var c = CONQ[id]; toast(c[0], 'Conquista: ' + c[1], c[2]); }
   function ganhaXp(n) {
     if (document.body.classList.contains('proj')) return;
@@ -372,7 +372,8 @@
   function anota(t, linhas) { if (!CS.achados.some(function (a) { return a.t === t; })) CS.achados.push({ t: t, linhas: linhas }); prontuario(); }
   function stepper() {
     var b = $('csPassos'); b.textContent = '';
-    PASSOS.forEach(function (p, i) { var li = el('li', i < CS.passo ? 'feito' : (i === CS.passo ? 'atual' : '')); var nn = el('span', 'n', i < CS.passo ? '' : String(i + 1)); if (i < CS.passo) nn.appendChild(ico('check')); li.appendChild(nn); li.appendChild(el('span', 't', p[1])); if (i === CS.passo) li.setAttribute('aria-current', 'step'); b.appendChild(li); });
+    var fimC = CS.chamado && CS.passo >= PASSOS.length - 1; b.classList.toggle('concluida', fimC); var pv = document.querySelector('#v-consulta .placar-vivo'); if (pv) pv.classList.toggle('final', fimC);
+    PASSOS.forEach(function (p, i) { var ok = i < CS.passo || fimC; var li = el('li', ok ? 'feito' : (i === CS.passo ? 'atual' : '')); var nn = el('span', 'n', ok ? '' : String(i + 1)); if (ok) nn.appendChild(ico('check')); li.appendChild(nn); li.appendChild(el('span', 't', p[1])); if (i === CS.passo) li.setAttribute('aria-current', 'step'); b.appendChild(li); });
     var tot = Object.keys(CS.pts).reduce(function (n, k) { return n + CS.pts[k]; }, 0);
     contaAte(tot);
   }
@@ -857,7 +858,9 @@
     $('fichaFonte').textContent = G.fonte;
   })();
 
-  $('btNovaConsulta').addEventListener('click', function () { iniciaConsulta(null); });
+  $('btNovaConsulta').addEventListener('click', function () { document.querySelector('.cs-filtros').open = false; iniciaConsulta(null); });
+  document.addEventListener('click', function (e) { var d = document.querySelector('.cs-filtros'); if (d && d.open && !d.contains(e.target)) d.open = false; });
+  document.addEventListener('keydown', function (e) { var d = document.querySelector('.cs-filtros'); if (e.key === 'Escape' && d && d.open) { d.open = false; d.querySelector('summary').focus(); } });
   $('btGerar').addEventListener('click', function () { var c = novoCaso(filtrosGer()); if (!c) { $('status').textContent = 'Nenhum trecho combina com esses filtros. Tente outra combinação.'; return; } $('status').textContent = ''; GER.caso = c; desenhaGerador(); });
   $('btCopiar').addEventListener('click', function () { copiar(textoCaso(), 'Caso copiado.'); });
   $('btLink').addEventListener('click', function () { copiar(location.origin + location.pathname + '#caso=' + codigo(GER.caso), 'Link copiado. Quem abrir verá este mesmo paciente.'); });

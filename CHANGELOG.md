@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## [3.1.2] · 2026-12-20
+- A caixa "Próximo paciente" não extravasa mais; fecha ao chamar o paciente, ao clicar fora ou com Esc.
+- Ao chegar no resultado, a consulta aparece como concluída: todas as etapas marcadas e o placar em verde.
+- Avisos repetidos não se empilham mais.
+
 ## [3.1.1] · 2026-12-20
 - Corrige o balão de fala do paciente, que se sobrepunha ao nome em falas longas, e deixa a tela de consulta rolar normalmente em janelas baixas.
 

@@ -422,3 +422,11 @@ body.proj .balao{font-size:1.1rem}body.proj .cena-sala{height:270px}
 .cena>*,.cena .balao,.cena .pac,.cena .dica,.cena .confianca{flex-shrink:0}
 @media (min-width:1100px) and (min-height:700px){.cena{overflow-y:auto;overflow-x:hidden}}
 .balao{overflow-wrap:anywhere}
+
+/* 3.1.2 */
+.cf-caixa{grid-template-columns:minmax(0,1fr);width:min(280px,calc(100vw - 32px))}
+.cf-caixa label{min-width:0}.cf-caixa select{width:100%;max-width:100%;min-width:0;text-overflow:ellipsis}
+.passos.concluida li.feito{color:var(--verde)}
+.passos.concluida{border-color:var(--verde);background:var(--verde-c);box-shadow:inset 0 -3px 0 var(--verde)}
+.passos.concluida li .n{background:var(--verde);border-color:var(--verde);color:#fff}
+.placar-vivo.final{background:var(--verde)}.placar-vivo.final .pv-rot,.placar-vivo.final .pv-de{color:#cfe9df}
