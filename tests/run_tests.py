@@ -4,8 +4,10 @@ Uso:  python tests/run_tests.py            (usa o Chromium do Playwright)
       CHROME=/caminho/chrome python tests/run_tests.py
 Sai com código 1 se algum teste falhar.
 """
-import functools, http.server, json, os, re, socketserver, subprocess, sys, threading
+import pathlib, functools, http.server, json, os, re, socketserver, subprocess, sys, threading
 from playwright.sync_api import sync_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import comum
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = int(os.environ.get('PORT', '8797'))
@@ -255,6 +257,26 @@ def main():
             m.close()
         for pag in ['privacidade/', 'termos/']:
             pg.goto(base + pag); check(f'página {pag} com rodapé', 'BR512022003359-3' in pg.locator('footer').inner_text())
+        # Obesidade só com IMC de 30 ou mais, no sorteio e no botão Trocar (relato de 21/12/2026: 78 de 99 casos errados)
+        pg.goto(base); pg.wait_for_timeout(200)
+        o = pg.evaluate('''() => { const A = GP_APP, D = GP_DADOS, imc = c => { const p = GP_CON.blocos.perfil[c.perfil]; return p.peso && p.altura ? p.peso / (p.altura * p.altura) : 0; };
+          const ob = c => /obesidade/i.test(D.situacao[c.situacao].t); let n = 0, ruim = 0, inc = 0;
+          for (let i = 0; i < 6000; i++) { const c = A.novoCaso({}); if (!GP_MOTOR.compativel(c, D)) inc++; if (ob(c)) { n++; if (imc(c) < 30) ruim++; } }
+          for (const f of [{cron:'Gota'},{cron:'Infarto prévio'},{cron:'Gota',sexo:'M',idade:'idoso'},{sexo:'M'},{sexo:'F',idade:'idoso'}]) for (let i = 0; i < 300; i++) { const c = A.novoCaso(f); if (c && (!GP_MOTOR.compativel(c, D) || (ob(c) && imc(c) < 30))) ruim++; }
+          return [n, ruim, inc]; }''')
+        check('6.000 sorteios: obesidade só com IMC de 30 ou mais', o[0] > 50 and o[1] == 0 and o[2] == 0, str(o))
+        pg.goto(base + '#gerador'); pg.reload(); pg.wait_for_timeout(200)
+        ruins = pg.evaluate('''async () => { let r = 0; for (let i = 0; i < 400; i++) { const b = document.querySelectorAll('#blocos .bloco .btn'); b[[0, 1, 4][i % 3]].click();
+          const c = GP_APP.lerCodigo(location.hash.split('caso=')[1]); if (!GP_MOTOR.compativel(c, GP_DADOS)) r++; } return r; }''')
+        check('400 cliques em Trocar sem caso incompatível', ruins == 0, str(ruins))
+        # Um número só de combinações
+        raiz = pathlib.Path(__file__).resolve().parent.parent; tot = f"{pg.evaluate('GP_MOTOR.total(GP_DADOS)'):,}".replace(',', '.')
+        for f in ['index.html', 'README.md']:
+            t = (raiz / f).read_text(encoding='utf-8'); nums = set(re.findall(r'\d{1,3}(?:\.\d{3}){2,}(?=(?:</\w+>)? combina)', t))
+            check(f'{f}: total de combinações único e igual ao do motor ({tot})', nums == {tot} and not re.search(r'(milh|bilh)ões (de )?combina|</\w+> de combinações|\d de combinações', t), str(nums))
+        check('dados estruturados com o mesmo total', f'"{tot} combinações de casos"' in (raiz / 'index.html').read_text(encoding='utf-8'))
+        comum.identidade(pathlib.Path(__file__).resolve().parent.parent, check)
+        comum.toque(b, base, ['', '#consulta=0-0-0-0-0', '#treino', '#gerador', '#ficha', 'casos-clinicos/', 'casos-clinicos/fibrilacao-atrial-varfarina-idosa/', 'problemas-da-farmacoterapia/', 'privacidade/', 'termos/'], check)
         check('sem erros no console', not errors, '; '.join(errors[:3]))
         b.close()
     srv.shutdown()

@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## [4.0.1] · 2026-12-21
+- Correção: situações com obesidade saíam com pacientes de IMC abaixo de 30 kg/m². O sorteio e o botão Trocar agora só combinam obesidade com IMC conhecido de 30 ou mais, e o botão Trocar passou a respeitar também as restrições de sexo, idade e gestação.
+- Correção: com filtros apertados, o sorteio podia devolver um caso incompatível depois de 60 tentativas; agora escolhe a situação e só então um perfil que combine com ela.
+- Total de combinações recalculado e igual em todos os textos: 1.981.364.004 (só contam as combinações aceitas pelo sorteio).
+- Dados estruturados com a mesma identidade do autor usada em wallacebottacin.com.br e labcoral.org.
+- Botões e links com pelo menos 24 px de altura no celular.
+
 ## [4.0.0] · 2026-12-21
 - Personagens cartunizados, com aparência derivada do perfil, expressões, gestos, olhar que acompanha o ponteiro e sinais discretos da queixa. Consultório com o céu e o relógio da hora real.
 - Personagem do estudante, personalizável, com crachá e acessórios que mudam com o nível.

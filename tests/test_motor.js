@@ -1,7 +1,7 @@
 /* Testes do motor de regras (node tests/test_motor.js). */
 global.window = {}; const fs = require('fs'), path = require('path');
 for (const f of ['dados', 'gabarito', 'conhecimento', 'motor']) eval(fs.readFileSync(path.join(__dirname, '../assets/js/' + f + '.js'), 'utf8'));
-const M = window.GP_MOTOR, D = window.GP_DADOS;
+const K = window.GP_CON, M = window.GP_MOTOR, D = window.GP_DADOS;
 let ok = 0, falhas = [];
 function caso(p, s, o, q, x) { return { perfil: p, situacao: s, queixa: q == null ? 20 : q, experiencia: x == null ? 3 : x, outros: o == null ? 28 : o }; }
 function tem(c, cod, alvo, ess) { return M.problemas(c).some(a => a.c === cod && (!alvo || a.alvo.indexOf(alvo) >= 0) && (ess == null || a.ess === ess)); }
@@ -45,6 +45,15 @@ check('quedas (outras informações) + benzodiazepínico', tem(caso(jovemM, 14, 
 // Compatibilidade do sorteio
 check('situação exclusiva de mulher não combina com homem', !M.compativel(caso(jovemM, 41), D));
 check('"tentando engravidar" não combina com gestante', !M.compativel(caso(nP + 7, 0, nO + 3), D));
+{
+  const imc = i => { const p = K.blocos.perfil[i]; return p.peso && p.altura ? p.peso / (p.altura * p.altura) : null; };
+  const ob = K.blocos.situacao.map((s, i) => (s.cond || []).includes('obesidade') ? i : -1).filter(i => i >= 0);
+  check('há situações com obesidade', ob.length >= 2);
+  check('situação que cita obesidade no texto declara a condição', D.situacao.every((s, i) => !/obesidade/i.test(s.t) || ob.includes(i)));
+  check('obesidade só combina com IMC de 30 ou mais', ob.every(s => D.perfil.every((p, i) => M.compativel({ perfil: i, situacao: s, queixa: 0, experiencia: 0, outros: 0 }, D) === (imc(i) >= 30))));
+  let n = 0; D.perfil.forEach((p, i) => D.situacao.forEach((s, j) => D.outros.forEach((o, k) => { if (M.compativel({ perfil: i, situacao: j, outros: k }, D)) n++; })));
+  check('total de combinações confere com a contagem uma a uma', M.total(D) === n * D.queixa.length * D.experiencia.length);
+}
 // Varredura: nenhum texto com marcador sem valor
 let ruins = 0, contra = 0;
 for (let i = 0; i < 6000; i++) {

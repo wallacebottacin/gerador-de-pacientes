@@ -7,7 +7,7 @@
 [![Código: GPL v3](https://img.shields.io/badge/c%C3%B3digo-GPL--3.0-blue)](LICENSE)
 [![Conteúdo: CC BY 4.0](https://img.shields.io/badge/conte%C3%BAdo-CC%20BY%204.0-lightgrey)](NOTICE.md)
 
-Cada clique monta um paciente fictício juntando cinco blocos: **perfil do paciente**, **situação clínica** (doenças crônicas, farmacoterapia e exames), **queixa** (problemas de saúde autolimitados), **experiência com a medicação** e **outras informações** (história familiar, alergias, armazenamento). São mais de 867 milhões de combinações.
+Cada clique monta um paciente fictício juntando cinco blocos: **perfil do paciente**, **situação clínica** (doenças crônicas, farmacoterapia e exames), **queixa** (problemas de saúde autolimitados), **experiência com a medicação** e **outras informações** (história familiar, alergias, armazenamento). São 1.981.364.004 combinações possíveis (só contam as que o sorteio aceita: obesidade, por exemplo, exige IMC de 30 kg/m² ou mais).
 
 **Use agora:** https://wallacebottacin.github.io/gerador-de-pacientes/
 
@@ -56,7 +56,7 @@ Os pacientes são fictícios. O Gerador é um recurso educacional e não deve se
 
 ## Como citar
 
-> BOTTACIN, Wallace Entringer; BOTTACIN, Wadham Entringer. **Gerador de Pacientes**: software gerador de casos clínicos para ensino, treinamento e avaliação de profissionais de saúde nos campos da farmacoterapia, prescrição e terapêutica. Versão 4.0.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. DOI: 10.5281/zenodo.25461202. Disponível em: https://wallacebottacin.github.io/gerador-de-pacientes/.
+> BOTTACIN, Wallace Entringer; BOTTACIN, Wadham Entringer. **Gerador de Pacientes**: software gerador de casos clínicos para ensino, treinamento e avaliação de profissionais de saúde nos campos da farmacoterapia, prescrição e terapêutica. Versão 4.0.1. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. DOI: 10.5281/zenodo.25461202. Disponível em: https://wallacebottacin.github.io/gerador-de-pacientes/.
 
 O DOI 10.5281/zenodo.25461202 (Zenodo) aponta sempre para a versão mais recente; cada versão também tem DOI próprio no Zenodo. O arquivo [`CITATION.cff`](CITATION.cff) permite gerar a citação em APA e BibTeX pelo botão "Cite this repository" do GitHub.
 

@@ -249,20 +249,24 @@
     return out.filter(function (a) { return !(a.c === 'sp13' && !a.ess && out.some(function (b) { return b !== a && b.c === a.c && b.ess && b.alvo === a.alvo; })); });
   }
 
-  function compativel(c, D) {
-    var P = D.perfil[c.perfil], ok = true;
-    ['situacao', 'outros'].forEach(function (b) {
-      var r = (K.requer[b] || {})[c[b]]; if (!r) return;
+  /* Um trecho de situação ou de outras informações combina com o perfil i? */
+  function combina(D, i, b, j) {
+      var P = D.perfil[i], po = K.blocos.perfil[i] || {}, ok = true, bl = K.blocos[b][j] || {}, r = (K.requer[b] || {})[j] || {};
+      /* obesidade só com IMC conhecido e de 30 kg/m² ou mais */
+      if (arr(bl.cond).indexOf('obesidade') >= 0 && !(po.peso && po.altura && po.peso / (po.altura * po.altura) >= 30)) ok = false;
       if (r.sexo && P.sexo !== r.sexo) ok = false;
       if (r.idade_min != null && !(P.idade >= r.idade_min)) ok = false;
       if (r.idade_max != null && !(P.idade <= r.idade_max)) ok = false;
-      var gest = !!(K.blocos.perfil[c.perfil] || {}).gestante;
-      if (r.gestante === false && gest) ok = false;
-    });
-    var po = K.blocos.perfil[c.perfil] || {}, oo = K.blocos.outros[c.outros] || {};
-    if (po.contracepcao != null && oo.contracepcao != null && po.contracepcao !== oo.contracepcao) ok = false;
-    return ok;
+      if (r.gestante === false && po.gestante) ok = false;
+      if (b === 'outros' && po.contracepcao != null && bl.contracepcao != null && po.contracepcao !== bl.contracepcao) ok = false;
+      return ok;
+  }
+  function compativel(c, D) { return combina(D, c.perfil, 'situacao', c.situacao) && combina(D, c.perfil, 'outros', c.outros); }
+  /* Total de casos possíveis: só conta as combinações que o sorteio aceita */
+  function total(D) {
+    function n(i, b) { return D[b].reduce(function (s, x, j) { return s + (combina(D, i, b, j) ? 1 : 0); }, 0); }
+    return D.perfil.reduce(function (s, x, i) { return s + n(i, 'situacao') * n(i, 'outros'); }, 0) * D.queixa.length * D.experiencia.length;
   }
 
-  window.GP_MOTOR = { fatos: fatos, problemas: problemas, avalia: avalia, compativel: compativel, ckdEpi: ckdEpi, fmt: fmt };
+  window.GP_MOTOR = { fatos: fatos, problemas: problemas, avalia: avalia, compativel: compativel, combina: combina, total: total, ckdEpi: ckdEpi, fmt: fmt };
 })();

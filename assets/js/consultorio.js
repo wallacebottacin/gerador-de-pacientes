@@ -131,13 +131,26 @@
     });
     return idx;
   }
-  function sortear(k, f, evitar) { var c = candidatos(k, f || {}); if (c.length > 1 && evitar != null) c = c.filter(function (i) { return i !== evitar; }); return c.length ? sorteia(c) : -1; }
+  /* Trechos que combinam com o resto do caso (perfil x situação x outras informações) */
+  function candComp(k, f, c) {
+    var M = window.GP_MOTOR, l = candidatos(k, f || {}); if (!M || !c) return l;
+    if (k === 'perfil') return l.filter(function (i) { return M.combina(D, i, 'situacao', c.situacao) && (c.outros == null || M.combina(D, i, 'outros', c.outros)); });
+    if (k === 'situacao' || k === 'outros') return l.filter(function (i) { return M.combina(D, c.perfil, k, i); });
+    return l;
+  }
+  function sortear(k, f, evitar, c) { var l = candComp(k, f, c); if (l.length > 1 && evitar != null) l = l.filter(function (i) { return i !== evitar; }); return l.length ? sorteia(l) : -1; }
   function novoCaso(f) {
-    for (var t = 0; t < 60; t++) {
-      var c = {}; for (var i = 0; i < BLOCOS.length; i++) { var j = sortear(BLOCOS[i].k, f); if (j < 0) return null; c[BLOCOS[i].k] = j; }
-      if (!window.GP_MOTOR || GP_MOTOR.compativel(c, D)) return c;
+    /* Sorteia a situação e só depois um perfil que combine com ela: nunca devolve caso incompatível */
+    var sits = candidatos('situacao', f || {});
+    while (sits.length) {
+      var s = sorteia(sits), c = { situacao: s }, p = sortear('perfil', f, null, c);
+      if (p >= 0) {
+        c = { perfil: p, situacao: s }; c.queixa = sortear('queixa', f); c.experiencia = sortear('experiencia', f); c.outros = sortear('outros', f, null, c);
+        return c.queixa < 0 || c.experiencia < 0 || c.outros < 0 ? null : c;
+      }
+      sits = sits.filter(function (i) { return i !== s; });
     }
-    return c;
+    return null;
   }
 
   function perfilDe(c) {
@@ -859,7 +872,7 @@
       var x = D[b.k][c[b.k]], sec = el('section', 'bloco b-' + b.k), hd = el('div', 'bloco-hd');
       hd.appendChild(el('h3', null, b.nome));
       var bt = el('button', 'btn small', 'Trocar'); bt.type = 'button'; bt.setAttribute('aria-label', 'Trocar ' + b.nome.toLowerCase());
-      bt.addEventListener('click', function () { var j = sortear(b.k, filtrosGer(), c[b.k]); if (j < 0 || j === c[b.k]) { $('status').textContent = 'Não há outro trecho de ' + b.nome.toLowerCase() + ' com esses filtros.'; return; } c[b.k] = j; $('status').textContent = ''; desenhaGerador(); });
+      bt.addEventListener('click', function () { var j = sortear(b.k, filtrosGer(), c[b.k], c); if (j < 0 || j === c[b.k]) { $('status').textContent = 'Não há outro trecho de ' + b.nome.toLowerCase() + ' que combine com este caso e com esses filtros.'; return; } c[b.k] = j; $('status').textContent = ''; desenhaGerador(); });
       hd.appendChild(bt); sec.appendChild(hd); sec.appendChild(renderTexto(x.t)); box.appendChild(sec);
     });
     var gb = $('gerGab'); gb.textContent = '';
@@ -885,7 +898,7 @@
   var cl = Object.keys(crons).sort(function (a, b) { return crons[b] - crons[a] || a.localeCompare(b); });
   ['fCron', 'cfCron'].forEach(function (id) { if ($(id)) preencher($(id), cl); });
   var tipos = {}; D.queixa.forEach(function (q) { tipos[q.tipo] = 1; }); preencher($('fQueixa'), Object.keys(tipos).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); }));
-  var total = BLOCOS.reduce(function (n, b) { return n * D[b.k].length; }, 1);
+  var total = window.GP_MOTOR ? GP_MOTOR.total(D) : BLOCOS.reduce(function (n, b) { return n * D[b.k].length; }, 1);
   document.querySelectorAll('.nComb').forEach(function (x) { x.textContent = total.toLocaleString('pt-BR'); });
   document.querySelectorAll('.nProb').forEach(function (x) { x.textContent = String(Object.keys(NOME_PF).length); });
 
