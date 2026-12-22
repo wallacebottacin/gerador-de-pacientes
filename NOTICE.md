@@ -31,3 +31,7 @@ Programa de computador registrado no Instituto Nacional da Propriedade Industria
 ## Ficha de problemas da farmacoterapia
 
 A classificação usada no gabarito vem da ficha "Problemas da farmacoterapia", desenvolvida pela Profa. Dra. Thaís Teles de Souza (UFPB) e adaptada pelo Prof. Dr. Wallace Entringer Bottacin (UFPE). Versões modificadas devem manter este crédito.
+
+## Componentes de terceiros
+
+- `assets/js/vendor/qrcode.js`: qrcode-generator 2.0.4, Kazuhiko Arase, licença MIT.

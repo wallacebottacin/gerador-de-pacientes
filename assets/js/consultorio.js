@@ -15,7 +15,7 @@
   function sorteia(a) { return a[Math.floor(Math.random() * a.length)]; }
   function embaralha(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var NS = 'http://www.w3.org/2000/svg';
+  var NS = 'http://www.w3.org/2000/svg', ARTE = window.GP_ARTE;
   var ICO = {
     estetoscopio: '<path d="M5 3v5a5 5 0 0 0 10 0V3"/><path d="M10 13v3a4 4 0 0 0 8 0v-3"/><circle cx="18" cy="11" r="2"/>',
     ouvido: '<path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0"/><path d="M10 10a2 2 0 0 1 4 0"/>',
@@ -38,6 +38,14 @@
     seta: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     alvo: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/>',
     nivel: '<path d="M4 20V14M10 20V9M16 20V5M22 20H2"/>',
+    celular: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+    cheia: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+    calendario: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/>',
+    pessoa: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/>',
+    globo: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 5 4 13 0 18M12 3c-4 5-4 13 0 18"/>',
+    sol: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
+    meiodia: '<path d="M5 3v8a3 3 0 0 0 6 0V3M8 11v10M17 3c-3 2-3 8 0 9v9"/>',
+    lua: '<path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/>',
     vinculo: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/><path d="M9 11h6M12 8v6"/>'
   };
   function ico(n, cls) { var v = document.createElementNS(NS, 'svg'); v.setAttribute('viewBox', '0 0 24 24'); v.setAttribute('class', 'ico-s' + (cls ? ' ' + cls : '')); v.setAttribute('aria-hidden', 'true'); v.innerHTML = ICO[n] || ''; return v; }
@@ -55,18 +63,31 @@
   var CONQ = {
     primeira: ['estetoscopio', 'Primeiro atendimento', 'Concluiu a primeira consulta.'],
     escuta: ['ouvido', 'Escuta ativa', 'Abriu a anamnese com uma pergunta aberta e não deixou nada de fora.'],
-    estrelas: ['estrela', 'Consulta exemplar', 'Fez uma consulta com 3 estrelas.'],
-    olho: ['lupa', 'Olho clínico', 'Encontrou todos os problemas essenciais de um caso.'],
+    estrelas: ['estrela', 'Consulta exemplar', 'Fez uma consulta com 3 estrelas.', 'prata'],
+    olho: ['lupa', 'Olho clínico', 'Encontrou todos os problemas essenciais de um caso.', 'prata'],
     alarme: ['sirene', 'Sinal de alarme', 'Reconheceu uma queixa que exigia encaminhamento urgente.'],
     concilia: ['pecas', 'Conciliador', 'Achou uma discrepância entre prescrições.'],
     ram: ['capsula', 'Farmacovigilante', 'Identificou uma reação adversa.'],
     armario: ['casa', 'Guardião do armário', 'Percebeu um problema de armazenamento.'],
     calculo: ['calculadora', 'Conta certa', 'Calculou e classificou o IMC corretamente.'],
-    plantao: ['hospital', 'Plantão completo', 'Concluiu 10 consultas.'],
-    ficha: ['prancheta', 'Ficha na ponta da língua', 'Acertou 20 questões no treino dos problemas.'],
-    seq10: ['chama', 'Dez seguidas', 'Acertou 10 questões seguidas no treino.'],
-    vinculo: ['vinculo', 'Vínculo', 'Terminou uma consulta com a confiança do paciente acima de 90.'],
-    plantaoPerfeito: ['trofeu', 'Plantão perfeito', 'Fechou um plantão de treino sem perder nenhuma vida.']
+    plantao: ['hospital', 'Plantão completo', 'Concluiu 10 consultas.', 'prata'],
+    ficha: ['prancheta', 'Ficha na ponta da língua', 'Acertou 20 questões no treino dos problemas.', 'prata'],
+    seq10: ['chama', 'Dez seguidas', 'Acertou 10 questões seguidas no treino.', 'ouro'],
+    vinculo: ['vinculo', 'Vínculo', 'Terminou uma consulta com a confiança do paciente acima de 90.', 'prata'],
+    plantaoPerfeito: ['trofeu', 'Plantão perfeito', 'Fechou um plantão de treino sem perder nenhuma vida.', 'ouro'],
+    identidade: ['pessoa', 'Identidade profissional', 'Montou o seu personagem.'],
+    missao: ['alvo', 'Dia completo', 'Cumpriu as três missões do dia.'],
+    dias3: ['calendario', 'Constância', 'Estudou em 3 dias diferentes.'],
+    dias10: ['calendario', 'Hábito de estudo', 'Estudou em 10 dias diferentes.', 'prata'],
+    passa5: ['globo', 'Passaporte aberto', 'Ganhou 5 carimbos no passaporte clínico.'],
+    passa15: ['globo', 'Clínica ampliada', 'Ganhou 15 carimbos no passaporte clínico.', 'prata'],
+    passaTudo: ['globo', 'Volta completa', 'Carimbou todas as condições do passaporte.', 'ouro'],
+    gestante: ['coracao', 'Cuidado em dobro', 'Atendeu uma gestante.'],
+    longevo: ['coracao', 'Longevidade', 'Atendeu uma pessoa com 80 anos ou mais.'],
+    retorno: ['calendario', 'Alta satisfação', 'Resolveu todos os problemas essenciais e o paciente voltou para agradecer.', 'prata'],
+    semana: ['trofeu', 'Caso da semana', 'Fez 65 pontos ou mais no desafio da semana.', 'prata'],
+    ouro: ['nivel', 'Domínio', 'Conquistou selo ouro em uma competência.', 'ouro'],
+    equilibrio: ['nivel', 'Clínico completo', 'Tem selo prata ou ouro nas cinco competências.', 'ouro']
   };
 
   /* Som e vibração */
@@ -76,8 +97,8 @@
   var SOM = { ok: function () { tom([660, 880], 0.09); vibra(25); }, erro: function () { tom([300, 220], 0.13); vibra([50, 40, 50]); }, fim: function () { tom([523, 659, 784, 1047], 0.11); vibra([40, 30, 40, 30, 120]); }, campainha: function () { tom([784, 622], 0.32); vibra(30); }, moeda: function () { tom([988, 1319], 0.07); }, tique: function () { tom([1200], 0.03); }, clique: function () { tom([740], 0.05); } };
 
   var toasts = el('div', 'toasts'); toasts.setAttribute('role', 'status'); toasts.setAttribute('aria-live', 'polite'); document.body.appendChild(toasts);
-  function toast(ic, t, x) { var ja = [].slice.call(document.querySelectorAll('.toast')).some(function (o) { return o.dataset.t === t; }); if (ja) return; var b = el('div', 'toast'), ti = el('span', 'toast-i'); b.dataset.t = t; if (ICO[ic]) ti.appendChild(ico(ic)); else ti.textContent = ic; b.appendChild(ti); var d = el('div'); d.appendChild(el('strong', null, t)); if (x) d.appendChild(el('p', null, x)); b.appendChild(d); toasts.appendChild(b); setTimeout(function () { b.classList.add('sai'); setTimeout(function () { b.remove(); }, 400); }, 3800); }
-  function conquista(id) { if (E.conq.indexOf(id) >= 0 || document.body.classList.contains('proj')) return; E.conq.push(id); salvar(); var c = CONQ[id]; toast(c[0], 'Conquista: ' + c[1], c[2]); }
+  function toast(ic, t, x, conq) { var ja = [].slice.call(document.querySelectorAll('.toast')).some(function (o) { return o.dataset.t === t; }); if (ja) return; var b = el('div', 'toast'), ti = el('span', 'toast-i'); b.dataset.t = t; if (conq) { b.classList.add('t-conq'); ti.appendChild(ARTE.medalha(CONQ[conq][3] || 'bronze', ICO[ic], true)); } else if (ICO[ic]) ti.appendChild(ico(ic)); else ti.textContent = ic; b.appendChild(ti); var d = el('div'); d.appendChild(el('strong', null, t)); if (x) d.appendChild(el('p', null, x)); b.appendChild(d); toasts.appendChild(b); setTimeout(function () { b.classList.add('sai'); setTimeout(function () { b.remove(); }, 400); }, 3800); }
+  function conquista(id) { if (E.conq.indexOf(id) >= 0 || document.body.classList.contains('proj')) return; E.conq.push(id); salvar(); var c = CONQ[id]; toast(c[0], 'Conquista: ' + c[1], c[2], id); }
   function ganhaXp(n) {
     if (document.body.classList.contains('proj')) return;
     var a = nivel(E.xp); E.xp += n; salvar(); hud();
@@ -254,34 +275,28 @@
   }
 
   /* ---------- Avatar do paciente ---------- */
-  var BOCA = { neutro: 'M53 71c4 3 10 3 14 0', feliz: 'M50 68c5 7 15 7 20 0', triste: 'M53 75c4-4 10-4 14 0' };
-  var SOBR = { neutro: 'M46 51h9M65 51h9', feliz: 'M46 51q4.5-4 9 0M65 51q4.5-4 9 0', triste: 'M46 52l9-3M65 49l9 3' };
   var humorT = null;
+  function pers() { return document.querySelector('#csAvatar svg'); }
+  function gesto(id, g, ms) { var v = document.querySelector('#' + id + ' svg'); if (!v || calmo) return; v.classList.remove(g); void v.getBoundingClientRect(); v.classList.add(g); setTimeout(function () { v.classList.remove(g); }, ms || 1500); }
   function humor(h, dur) {
-    var v = document.querySelector('#csAvatar svg'); if (!v) return;
-    v.querySelector('.boca').setAttribute('d', BOCA[h]); v.querySelector('.sobr').setAttribute('d', SOBR[h]);
+    var v = pers(); if (!v) return; ARTE.expressao(v, h);
     var w = $('csAvatar'); w.classList.remove('pula', 'treme'); void w.offsetWidth; if (h === 'feliz') w.classList.add('pula'); if (h === 'triste') w.classList.add('treme');
-    clearTimeout(humorT); if (dur) humorT = setTimeout(function () { humor('neutro'); }, dur);
+    clearTimeout(humorT); if (dur) humorT = setTimeout(function () { ARTE.expressao(pers(), 'neutro'); }, dur);
   }
-  function avatar(c, tam) {
-    var p = perfilDe(c), i = c.perfil, pele = ['#f6d3b3', '#e8b98f', '#c98b5c', '#a0663d', '#7a4a2a', '#5a3720'][(i * 7) % 6];
-    var cab = p.idade >= 60 ? ['#d9d9d9', '#bdbdbd', '#efefef'][i % 3] : ['#2b1d14', '#4a3020', '#6b4a2b', '#1a1a1a', '#8a5a2b'][i % 5];
-    var roupa = ['#0f5c4c', '#2f5d8a', '#c4452f', '#6b5b3e', '#a8650f', '#1b2433'][(i * 3) % 6];
-    var f = p.sexo === 'F', ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('viewBox', '0 0 120 120'); svg.setAttribute('width', tam || 96); svg.setAttribute('height', tam || 96); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('class', 'avatar');
-    function s(tag, at) { var e = document.createElementNS(ns, tag); for (var k in at) e.setAttribute(k, at[k]); svg.appendChild(e); return e; }
-    s('circle', { cx: 60, cy: 60, r: 60, fill: '#f3f0e8' });
-    if (f) s('path', { d: 'M28 62c0-24 14-38 32-38s32 14 32 38v26H28z', fill: cab });
-    s('path', { d: 'M22 120c2-22 18-34 38-34s36 12 38 34z', fill: roupa });
-    s('rect', { x: 52, y: 72, width: 16, height: 16, rx: 6, fill: pele });
-    s('ellipse', { cx: 60, cy: 58, rx: 22, ry: 25, fill: pele });
-    if (f) s('path', { d: 'M38 52c2-14 10-22 22-22s20 8 22 22c-8-6-16-10-22-16-6 6-14 10-22 16z', fill: cab });
-    else s('path', { d: p.idade >= 70 ? 'M38 50c0-10 10-18 22-18s22 8 22 18c-4-4-8-6-10-6-6 0-8 4-12 4s-6-4-12-4c-2 0-6 2-10 6z' : 'M37 52c0-15 10-23 23-23s23 8 23 23c-6-6-14-9-23-9s-17 3-23 9z', fill: cab });
-    s('circle', { cx: 51, cy: 59, r: 2.6, fill: '#2b2b2b' }); s('circle', { cx: 69, cy: 59, r: 2.6, fill: '#2b2b2b' });
-    s('path', { d: 'M46 51h9M65 51h9', stroke: '#3a2a20', 'stroke-width': 2, fill: 'none', 'stroke-linecap': 'round', 'class': 'sobr' });
-    s('path', { d: BOCA.neutro, stroke: '#7a3e30', 'stroke-width': 2.4, fill: 'none', 'stroke-linecap': 'round', 'class': 'boca' });
-    if (p.idade >= 68 || G.perfil.visao.indexOf(i) >= 0) { s('circle', { cx: 51, cy: 59, r: 7, fill: 'none', stroke: '#1b2433', 'stroke-width': 2 }); s('circle', { cx: 69, cy: 59, r: 7, fill: 'none', stroke: '#1b2433', 'stroke-width': 2 }); s('path', { d: 'M58 59h4', stroke: '#1b2433', 'stroke-width': 2 }); }
-    return svg;
+  function retrato(c, rosto) { var p = D.perfil[c.perfil], tg = {}; ['gestante', 'visao'].forEach(function (k) { tg[k] = (G.perfil[k] || []).indexOf(c.perfil) >= 0; }); return ARTE.personagem(ARTE.doPaciente(c.perfil, p, p.t, tg), rosto ? 'avatar' : '', rosto); }
+  /* os olhos acompanham o ponteiro */
+  if (window.matchMedia && matchMedia('(hover:hover)').matches && !calmo) document.addEventListener('pointermove', function (e) { ['csAvatar', 'csEu', 'inCena'].forEach(function (id) { var b = $(id); if (!b || !b.offsetParent) return; b.querySelectorAll('svg.pers').forEach(function (v) { var r = v.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height * 0.4, d = Math.hypot(x, y) || 1, k = Math.min(1, d / 160), i = v.querySelector('.iris'); if (i) i.style.transform = 'translate(' + (2.6 * k * x / d).toFixed(1) + 'px,' + (2.2 * k * y / d).toFixed(1) + 'px)'; }); }); }, { passive: true });
+
+  /* sacola de medicamentos: prescrito e tomado lado a lado, sem apontar o erro */
+  function sacola(c) {
+    var X = partes(c), w = el('div', 'sacola'), cores = ['#1f8a6f', '#3b7bbd', '#e0634a', '#8b6bbf', '#d99a1e', '#d1668f'];
+    X.meds.forEach(function (m, i) {
+      var b = el('div', 'cx'); b.style.setProperty('--cx', cores[i % 6]); var pos = /\b(\d(?:-\d){2})\b/.exec(m), toma = /toma\s+(\d(?:-\d){2})/.exec(m), nome = m.split(/\s+\d(?:-\d){2,3}|,\s*(?:toma|usa|prescrit)/)[0].replace(/[\s,]+$/, '');
+      b.appendChild(el('strong', null, nome));
+      function linha(rot, p) { var l = el('div', 'cx-l'); l.appendChild(el('span', 'cx-r', rot)); p.split('-').forEach(function (n, j) { var h = el('span', 'cx-h' + (+n ? ' on' : '')); h.appendChild(ico(['sol', 'meiodia', 'lua'][j])); h.appendChild(document.createTextNode(n)); h.title = ['Manhã', 'Almoço', 'Noite'][j] + ': ' + n; l.appendChild(h); }); b.appendChild(l); }
+      if (pos && toma) { linha('Prescrito', pos[1]); linha('Toma', toma[1]); } var resto = m.slice(nome.length).replace(/^[\s,]+/, ''); if (pos && toma) resto = resto.replace(pos[1], '').replace(/(?:o\s+)?(?:paciente\s+)?toma\s+\d(?:-\d){2}/, '').replace(/^[\s,.;]+|[\s,;]+$/g, '').replace(/,\s*,/g, ','); if (resto) b.appendChild(el('span', 'cx-t', resto)); w.appendChild(b);
+    });
+    return X.meds.length ? w : null;
   }
 
   /* ---------- Navegação entre telas ---------- */
@@ -315,11 +330,25 @@
     nb.appendChild(tx); var br = el('div', 'nb-b'), fi = el('span'); fi.style.width = (prox ? 100 * (E.xp - NIVEIS[nv][0]) / (prox[0] - NIVEIS[nv][0]) : 100) + '%'; br.appendChild(fi); nb.appendChild(br);
     nb.appendChild(el('p', 'nb-c', E.conq.length + ' de ' + Object.keys(CONQ).length + ' conquistas'));
     var cq = $('conquistas'); cq.textContent = '';
-    Object.keys(CONQ).forEach(function (id) { var c = CONQ[id], ok = E.conq.indexOf(id) >= 0, d = el('div', 'conq' + (ok ? ' tem' : '')); d.title = c[2]; var ci = el('span', 'conq-i'); ci.appendChild(ico(ok ? c[0] : 'cadeado')); d.appendChild(ci); d.appendChild(el('span', null, c[1])); cq.appendChild(d); });
+    Object.keys(CONQ).forEach(function (id) { var c = CONQ[id], ok = E.conq.indexOf(id) >= 0, d = el('div', 'conq' + (ok ? ' tem' : '')); d.tabIndex = 0; var ci = el('span', 'conq-i'); ci.appendChild(ARTE.medalha(c[3] || 'bronze', ICO[ok ? c[0] : 'cadeado'], ok)); d.appendChild(ci); d.appendChild(el('strong', null, c[1])); d.appendChild(el('small', null, c[2])); cq.appendChild(d); });
+    var mais = $('btMedalhas'); if (!mais) { mais = el('button', 'btn small'); mais.type = 'button'; mais.id = 'btMedalhas'; mais.addEventListener('click', function () { var t = cq.classList.toggle('todas'); mais.textContent = t ? 'Mostrar menos' : 'Ver todas as medalhas'; mais.setAttribute('aria-expanded', String(t)); }); cq.insertAdjacentElement('afterend', mais); mais.textContent = 'Ver todas as medalhas'; mais.setAttribute('aria-expanded', 'false'); }
+    [].slice.call(cq.querySelectorAll('.tem')).reverse().forEach(function (x) { cq.insertBefore(x, cq.firstChild); });
+    J.painel(); cenaInicio();
+  }
+
+  /* cena da página inicial: a farmácia-escola com quem está esperando */
+  function cenaInicio() {
+    var b = $('inCena'); if (!b) return; b.textContent = ''; b.insertAdjacentHTML('beforeend', ARTE.sala());
+    var L = el('div', 'in-gente'), a = el('div', 'in-p eu'); a.appendChild(J.meu('acena')); L.appendChild(a);
+    embaralha([0, 199, 201, 203, 206, 207, 202, 4, 14]).slice(0, 2).forEach(function (i, k) { var x = el('div', 'in-p p' + k); x.appendChild(retrato({ perfil: i })); L.appendChild(x); }); b.appendChild(L); b.insertAdjacentHTML('beforeend', ARTE.mesa());
+    var bl = el('p', 'in-balao', E.consultas ? 'Que bom ver você de novo. Quem vamos atender hoje?' : 'Oi! Eu sou o seu personagem. Vamos atender o primeiro paciente?'); b.appendChild(bl);
   }
 
   /* ---------- Consulta guiada ---------- */
   var CS = null;
+  var API = { E: function () { return E; }, el: el, ico: ico, SOM: SOM, salvar: salvar, ganhaXp: ganhaXp, conquista: conquista, toast: toast, NIVEIS: NIVEIS, nivel: nivel, NOME_PF: NOME_PF, codigo: codigo, gabarito: gabarito, contexto: contexto, confete: confete,
+    novaConsulta: function () { iniciaConsulta(null); }, atualiza: function () { painel(); if (CS && $('csEu').firstChild) monta(); }, linkCaso: function () { var c = !$('v-gerador').hidden && GER.caso ? GER.caso : (CS ? CS.caso : novoCaso({})); return location.origin + location.pathname + '#consulta=' + codigo(c); } };
+  var J = GP_JORNADA(API), TU = GP_TURMA(API);
   var PASSOS = [['anamnese', 'Anamnese'], ['parametros', 'Parâmetros'], ['queixa', 'Queixa'], ['problemas', 'Problemas'], ['plano', 'Plano'], ['fim', 'Resultado']];
   var PERG = [
     { id: 'q', t: 'O que traz você aqui hoje?', tipo: 'aberta', dica: 'Pergunta aberta: deixa o paciente contar a queixa principal com as próprias palavras.' },
@@ -343,12 +372,13 @@
   function cabecalhoPaciente() {
     var X = contexto(CS.caso), box = $('csPac'); box.textContent = '';
     var av = $('csAvatar');
-    if (CS.avatarDe !== CS) { CS.avatarDe = CS; av.textContent = ''; av.appendChild(avatar(CS.caso, 150)); av.classList.remove('entra', 'pula', 'treme'); void av.offsetWidth; av.classList.add('entra'); confia(0); }
+    if (CS.avatarDe !== CS) { CS.avatarDe = CS; av.textContent = ''; av.appendChild(retrato(CS.caso)); monta(); av.classList.remove('entra', 'pula', 'treme'); void av.offsetWidth; av.classList.add('entra'); confia(0); }
     var d = el('div'); d.appendChild(el('p', 'pac-nome', X.p.nome)); d.appendChild(el('p', 'pac-sub', (X.p.idade ? X.p.idade + ' anos · ' : '') + (X.p.sexo === 'F' ? 'feminino' : (X.p.sexo === 'M' ? 'masculino' : ''))));
     var cod = el('p', 'pac-cod'); cod.appendChild(document.createTextNode('Caso ' + codigo(CS.caso) + ' · ')); var lk = el('button', 'link', 'copiar link para a turma'); lk.type = 'button';
     lk.addEventListener('click', function () { copiar(location.origin + location.pathname + '#consulta=' + codigo(CS.caso), 'Link copiado. Quem abrir atende o mesmo paciente.'); });
     cod.appendChild(lk); d.appendChild(cod); box.appendChild(d);
   }
+  function monta() { var s = $('csSala'), e = $('csEu'); if (!s.firstChild) { s.innerHTML = ARTE.sala(); $('csMesa').innerHTML = ARTE.mesa(); } e.textContent = ''; e.appendChild(J.meu()); }
   function prontuario() {
     var b = $('csPront'); b.textContent = '';
     if (!CS.achados.length) { b.appendChild(el('p', 'muted', 'As informações que você coletar aparecem aqui.')); return; }
@@ -364,8 +394,9 @@
   }
   var SENHA = 1 + Math.floor(Math.random() * 40);
   function chamada(a) {
-    var X = contexto(CS.caso), av = $('csAvatar'); av.textContent = ''; CS.avatarDe = null; $('csFala').textContent = ''; $('csPac').textContent = ''; if ($('csDica')) $('csDica').textContent = ''; $('csPac').appendChild(el('p', 'pac-vazio', 'Sala de espera: 1 paciente aguardando atendimento.'));
+    var X = contexto(CS.caso), av = $('csAvatar'); monta(); cena(); av.textContent = ''; CS.avatarDe = null; $('csFala').textContent = ''; $('csPac').textContent = ''; if ($('csDica')) $('csDica').textContent = ''; $('csPac').appendChild(el('p', 'pac-vazio', 'Sala de espera: 1 paciente aguardando atendimento.'));
     var c = el('div', 'chamada');
+    var fl = el('div', 'espera'), pq = el('div', 'esp-p um'); pq.appendChild(retrato(CS.caso)); fl.appendChild(pq); embaralha([1, 9, 21, 33, 55, 200, 204]).slice(0, 2).forEach(function (i) { var x = el('div', 'esp-p'); x.appendChild(retrato({ perfil: i })); fl.appendChild(x); }); c.appendChild(fl);
     var pn = el('div', 'painel-senha'); pn.appendChild(el('span', 'ps-rot', 'Senha')); pn.appendChild(el('strong', 'ps-num', 'F' + String(SENHA).padStart(3, '0'))); pn.appendChild(el('span', 'ps-rot', 'Consultório farmacêutico')); c.appendChild(pn);
     c.appendChild(el('h2', 'cs-h', 'Próximo paciente na sala de espera'));
     c.appendChild(el('p', 'cs-sub', X.p.nome + (X.p.idade ? ', ' + X.p.idade + ' anos' : '') + '. Você vai conduzir a consulta em 5 etapas: anamnese, parâmetros, queixa, problemas da farmacoterapia e plano de cuidado. A confiança do paciente sobe com escuta ativa e boas decisões.'));
@@ -374,6 +405,8 @@
     var w = el('div', 'acoes'); w.appendChild(b); c.appendChild(w); a.appendChild(c);
     setTimeout(function () { b.focus({ preventScroll: true }); }, 50);
   }
+  function cena() { var c = document.querySelector('.cena'); c.dataset.passo = CS.chamado ? CS.passo : 'espera'; c.classList.toggle('conversa', CS.passo === 0 && CS.perg.length > 0); }
+  function mostraFx(on) { ARTE.mostraSintoma(pers(), on ? ARTE.sintoma(D.queixa[CS.caso.queixa].t) : ''); }
   var FALA = {
     1: 'Trouxe meus exames e as medidas que fiz. Está tudo bem com eles?',
     3: 'Tem alguma coisa errada com os meus remédios?',
@@ -386,9 +419,11 @@
     'Cada problema essencial precisa de ao menos uma intervenção. Pense em quem deve agir: o paciente, o prescritor ou você.',
     'O registro SOAP é o que fica no prontuário. Revise antes de copiar.'];
   function dica() { var d = $('csDica'); if (!d) return; d.textContent = ''; if (!CS.chamado) return; d.appendChild(el('strong', null, 'Dica de semiologia')); d.appendChild(document.createTextNode(DICA[CS.passo])); }
+  function saudacao() { var h = new Date().getHours(); return h < 12 ? 'Bom dia' : (h < 18 ? 'Boa tarde' : 'Boa noite'); }
   function falaEtapa() {
+    cena(); mostraFx(CS.passo === 2 || (CS.passo === 0 && CS.perg.indexOf('q') >= 0)); if (CS.passo === 0 && !CS.perg.length) { gesto('csEu', 'acena', 2200); gesto('csAvatar', 'acena', 2200); }
     var X = contexto(CS.caso), t = FALA[CS.passo];
-    if (CS.passo === 0 && !CS.perg.length) t = 'Bom dia! Pode me chamar de ' + X.p.primeiro + '.';
+    if (CS.passo === 0 && !CS.perg.length) t = saudacao() + '! Pode me chamar de ' + X.p.primeiro + '.';
     if (CS.passo === 2) t = curto(D.queixa[CS.caso.queixa].t);
     if (CS.passo === 5) t = CS.conf >= 75 ? 'Muito obrigado! Agora entendi direitinho como cuidar dos meus remédios.' : (CS.conf >= 45 ? 'Obrigado. Vou tentar seguir o que combinamos.' : 'Hum... ainda fiquei com algumas dúvidas.');
     if (t) fala(t);
@@ -400,7 +435,8 @@
     b.appendChild(el('span', 'quem', contexto(CS.caso).p.primeiro)); var p = el('p'); b.appendChild(p);
     b.classList.remove('entra'); void b.offsetWidth; b.classList.add('entra');
     if (calmo || document.body.classList.contains('proj')) { p.textContent = t; return; }
-    var i = 0; falaT = setInterval(function () { i += 2; p.textContent = t.slice(0, i); if (i % 8 === 0) SOM.tique(); if (i >= t.length) { p.textContent = t; clearInterval(falaT); } }, 22);
+    var fv = pers(); if (fv) fv.classList.add('falando');
+    var i = 0; falaT = setInterval(function () { i += 2; p.textContent = t.slice(0, i); if (i % 8 === 0) SOM.tique(); if (i >= t.length) { p.textContent = t; clearInterval(falaT); if (fv) fv.classList.remove('falando'); } }, 22);
   }
   function confia(d) {
     if (!CS) return; CS.conf = Math.max(0, Math.min(100, (CS.conf == null ? 50 : CS.conf) + d));
@@ -408,7 +444,7 @@
     if (d) { humor(d > 0 ? 'feliz' : 'triste', 1800); var f = el('span', 'conf-delta ' + (d > 0 ? 'mais' : 'menos'), (d > 0 ? '+' : '') + d); v.parentNode.parentNode.appendChild(f); setTimeout(function () { f.remove(); }, 1400); }
   }
   var REACAO = { ok: ['Que bom, agora ficou claro.', 'Nossa, ninguém tinha me explicado isso.', 'Entendi! Faz sentido.'], nao: ['Hum... será que é isso mesmo?', 'Não entendi muito bem.', 'Fiquei na dúvida agora.'] };
-  function reage(ok) { confia(ok ? 8 : -6); var L = REACAO[ok ? 'ok' : 'nao']; setTimeout(function () { fala(L[Math.floor(Math.random() * L.length)]); }, 250); }
+  function reage(ok) { gesto('csEu', 'assente'); if (ok) gesto('csAvatar', 'assente'); TU.premia($('csArea')); confia(ok ? 8 : -6); var L = REACAO[ok ? 'ok' : 'nao']; setTimeout(function () { fala(L[Math.floor(Math.random() * L.length)]); }, 250); }
   var ptsMostrado = 0, ptsT = null;
   function contaAte(n) {
     var o = $('csPts'); if (!o) return; var de = ptsMostrado; ptsMostrado = n; clearInterval(ptsT);
@@ -453,7 +489,7 @@
     var X = contexto(CS.caso);
     titulo(a, 'Etapa 1 · Anamnese', 'Converse com ' + X.p.primeiro + '. Escolha as perguntas na ordem que faria em um atendimento real. Abrir com uma pergunta aberta sobre a queixa vale bônus.');
     var chat = el('div', 'chat'); chat.setAttribute('aria-live', 'polite'); a.appendChild(chat);
-    var bv = el('div', 'msg paciente'); bv.appendChild(el('span', 'quem', X.p.primeiro)); bv.appendChild(el('p', null, 'Bom dia! Pode me chamar de ' + X.p.primeiro + '.')); chat.appendChild(bv);
+    var bv = el('div', 'msg paciente'); bv.appendChild(el('span', 'quem', X.p.primeiro)); bv.appendChild(el('p', null, saudacao() + '! Pode me chamar de ' + X.p.primeiro + '.')); chat.appendChild(bv);
     var g = el('div', 'perguntas'); a.appendChild(g);
     var fim;
     function pergunta(q, bt) {
@@ -461,9 +497,9 @@
       var me = el('div', 'msg far'); me.appendChild(el('span', 'quem', 'Farmacêutico(a)')); me.appendChild(el('p', null, q.t)); chat.appendChild(me);
       var re = el('div', 'msg paciente'), fs = falas(q.id), ul = null; re.appendChild(el('span', 'quem', X.p.primeiro));
       fs.forEach(function (f) { if (f.lista) { if (!ul) { ul = el('ul'); re.appendChild(ul); } ul.appendChild(el('li', null, f.t)); } else { ul = null; re.appendChild(el('p', null, f.t)); } });
-      chat.appendChild(re);
+      chat.appendChild(re); gesto('csEu', 'falando', 900); gesto('csAvatar', 'assente', 1400); if (q.id === 'm') { var sc = sacola(CS.caso); if (sc) { re.querySelectorAll('ul').forEach(function (u) { u.remove(); }); re.appendChild(sc); } } if (q.id === 'q') mostraFx(true); cena();
       if (q.tipo === 'indutora') { var n = el('div', 'nota alerta'); n.textContent = 'Atenção: ' + q.dica; chat.appendChild(n); SOM.erro(); confia(-12); fala('Ah... tomo sim, claro.'); }
-      else { anota(ROT_ACHADO[q.id], fs); confia(q.id === 'q' && CS.perg.length === 1 ? 8 : 3); fala(curto(fs.map(function (f) { return f.t; }).join(' '))); }
+      else { anota(ROT_ACHADO[q.id], fs); confia(q.id === 'q' && CS.perg.length === 1 ? 8 : 3); fala(q.id === 'm' && sacola(CS.caso) ? 'Trouxe tudo na sacola, olha só.' : curto(fs.map(function (f) { return f.t; }).join(' '))); }
       re.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'nearest' });
       if (PERG.filter(function (x) { return x.tipo === 'aberta'; }).every(function (x) { return CS.perg.indexOf(x.id) >= 0; })) fim.textContent = 'Encerrar a anamnese →';
     }
@@ -475,6 +511,7 @@
       var faltou = abertas.filter(function (x) { return CS.perg.indexOf(x.id) < 0; });
       faltou.forEach(function (q) { anota(ROT_ACHADO[q.id] + ' (não perguntado)', falas(q.id)); });
       if (feitas.length === abertas.length && CS.perg[0] === 'q') conquista('escuta');
+      if (CS.perg[0] === 'q') J.evento('abertura');
       a.textContent = ''; titulo(a, 'Etapa 1 · Anamnese concluída', '');
       var r = el('div', 'veredito ' + (faltou.length ? 'meio' : 'ok'));
       r.appendChild(el('strong', null, CS.pts.anamnese + ' de 20 pontos'));
@@ -501,7 +538,7 @@
     var lista = el('div', 'params'); a.appendChild(lista);
     var itens = [];
     if (im) {
-      var c = el('div', 'param'); c.appendChild(el('p', 'param-t', 'Índice de massa corporal'));
+      var c = el('div', 'param com-med'); c.appendChild(ARTE.medidor('imc', String(X.p.peso).replace('.', ',') + ' kg')); c.appendChild(el('p', 'param-t', 'Índice de massa corporal'));
       c.appendChild(el('p', 'param-v', 'Peso ' + String(X.p.peso).replace('.', ',') + ' kg · altura ' + String(X.p.altura).replace('.', ',') + ' m'));
       var lab = el('label', 'calc'); lab.appendChild(el('span', null, 'Calcule o IMC (kg/m²): '));
       var inp = el('input'); inp.type = 'text'; inp.inputMode = 'decimal'; inp.placeholder = 'ex.: 24,5'; inp.setAttribute('aria-label', 'Valor do IMC'); lab.appendChild(inp); c.appendChild(lab);
@@ -509,7 +546,7 @@
       itens.push({ tipo: 'imc', c: c, g: g, inp: inp });
     }
     L.forEach(function (p) {
-      var c = el('div', 'param'); c.appendChild(el('p', 'param-t', p.rot)); c.appendChild(el('p', 'param-v', p.val));
+      var c = el('div', 'param com-med'); c.appendChild(ARTE.medidor(p.id, p.id === 'cv' ? '-' : p.val)); c.appendChild(el('p', 'param-t', p.rot)); c.appendChild(el('p', 'param-v', p.val));
       var g = opcoesGrupo(p.rot, [['abaixo', 'Abaixo do esperado'], ['meta', 'Na meta'], ['acima', 'Acima da meta']], function (v) { resp[p.id] = v; });
       c.appendChild(g); lista.appendChild(c); itens.push({ tipo: 'p', p: p, c: c, g: g });
     });
@@ -527,6 +564,7 @@
           var certo = resp[it.p.id] === it.p.cls; ok += certo ? 1 : 0; marca(it.g, it.p.cls, resp[it.p.id]);
           fb.textContent = it.p.meta + '. ' + (it.p.exp || ''); fb.insertBefore(ico(certo ? 'check' : 'xis'), fb.firstChild); fb.classList.add(certo ? 'ok' : 'nao');
         }
+        if (it.tipo !== 'imc') { var rg = el('div', 'regua ' + it.p.cls); rg.setAttribute('aria-hidden', 'true'); ['Abaixo', 'Meta', 'Acima'].forEach(function (z) { rg.appendChild(el('span', null, z)); }); rg.appendChild(el('i')); it.c.appendChild(rg); }
         it.c.appendChild(fb);
       });
       CS.pts.parametros = Math.round(CS.max.parametros * ok / itens.length);
@@ -534,6 +572,7 @@
       (ok / itens.length >= 0.7 ? SOM.ok : SOM.erro)(); reage(ok / itens.length >= 0.7); stepper();
       b.textContent = 'Próxima etapa →'; b.onclick = null; var nb = b.cloneNode(true); b.parentNode.replaceChild(nb, b); nb.addEventListener('click', avancar);
     });
+    TU.umPorVez(lista, 'Medida');
     revelar(a, function () { itens.forEach(function (it) { if (it.tipo === 'imc') { marca(it.g, im.cl); it.inp.value = im.v.toFixed(1).replace('.', ','); } else marca(it.g, it.p.cls); }); });
   }
 
@@ -573,6 +612,7 @@
   function passoProblemas(a) {
     var X = contexto(CS.caso), esp = codigosEsperados(CS.gab);
     titulo(a, 'Etapa 4 · Problemas da farmacoterapia', 'Percorra a ficha e marque todos os problemas que encontrou no caso de ' + X.p.primeiro + '. Use o prontuário ao lado.');
+    var sc = sacola(CS.caso); if (sc) { var sd = el('details', 'sac-d'); sd.open = !TU.ativo(); sd.appendChild(el('summary', null, 'Sacola de medicamentos')); sd.appendChild(sc); a.appendChild(sd); }
     var fichas = el('div', 'ficha'); a.appendChild(fichas);
     var abertos = 0;
     G.grupos.forEach(function (gr) {
@@ -595,7 +635,7 @@
       var r = el('div', 'veredito ' + (essA === essT ? 'ok' : 'meio'));
       r.appendChild(el('strong', null, CS.pts.problemas + ' de 30 pontos'));
       r.appendChild(el('p', null, 'Você encontrou ' + essA + ' de ' + essT + ' problemas essenciais' + (ext ? ', mais ' + ext + ' aceito' + (ext > 1 ? 's' : '') + ' como extra' : '') + (fp ? ' e marcou ' + fp + ' não esperado' + (fp > 1 ? 's' : '') + ' neste caso' : '') + '.'));
-      if (essT && essA === essT) conquista('olho');
+      if (essT && essA === essT) { conquista('olho'); J.evento('essenciais'); }
       res.appendChild(el('h3', 'cs-h3', 'Gabarito proposto'));
       var leg = el('p', 'muted', 'Verde: você marcou. Laranja: essencial que faltou. Azul: aceito, não obrigatório. Vermelho: não esperado neste caso.'); res.appendChild(leg);
       CS.gab.forEach(function (g) {
@@ -611,6 +651,7 @@
       (essA === essT ? SOM.ok : SOM.erro)(); reage(essA === essT); stepper();
       var nb = el('button', 'btn prim grande', 'Próxima etapa: plano de cuidado →'); nb.type = 'button'; nb.addEventListener('click', avancar); b.parentNode.replaceChild(nb, b);
     });
+    TU.umPorVez(fichas, 'Grupo');
     revelar(a, function () { b.click(); });
   }
 
@@ -639,6 +680,7 @@
       (ok / lista.length >= 0.7 ? SOM.ok : SOM.erro)(); reage(ok / lista.length >= 0.7); stepper();
       var nb = el('button', 'btn prim grande', 'Ver o resultado da consulta →'); nb.type = 'button'; nb.addEventListener('click', avancar); b.parentNode.replaceChild(nb, b);
     });
+    TU.umPorVez(box, 'Problema');
     revelar(a, function () { lista.forEach(function (g) { var acc = G.aceitas[g.c] || ['i1']; Array.prototype.forEach.call(g._ops.querySelectorAll('input'), function (inp) { if (acc.indexOf(inp.value) >= 0) inp.parentNode.classList.add('faltou'); }); }); });
   }
 
@@ -657,7 +699,7 @@
   function passoFim(a) {
     var tot = Object.keys(CS.pts).reduce(function (n, k) { return n + CS.pts[k]; }, 0), est = tot >= 85 ? 3 : (tot >= 65 ? 2 : (tot >= 40 ? 1 : 0));
     if (!CS.fechado) {
-      CS.fechado = true;
+      CS.fechado = true; CS.reg = J.registra(CS, contexto(CS.caso), tot);
       if (!document.body.classList.contains('proj')) { E.consultas++; if (est === 3) E.tres++; salvar(); ganhaXp(tot); }
       if (window.lcEvento) lcEvento('gerador-consulta-concluida', 'Gerador: consulta concluída'); SOM.fim(); conquista('primeira'); if (est === 3) { conquista('estrelas'); confete(); } if (CS.conf >= 90) conquista('vinculo'); humor(est >= 2 ? 'feliz' : 'neutro'); if (E.consultas >= 10) conquista('plantao');
     }
@@ -670,7 +712,9 @@
     [['anamnese', 'Anamnese (semiologia)'], ['parametros', 'Parâmetros (propedêutica)'], ['queixa', 'Conduta da queixa'], ['problemas', 'Problemas da farmacoterapia'], ['plano', 'Plano de cuidado']].forEach(function (x) {
       var d = el('div', 'barra-l'); d.appendChild(el('span', null, x[1])); var bb = el('span', 'barra'), f = el('span'); f.style.width = (100 * CS.pts[x[0]] / CS.max[x[0]]) + '%'; bb.appendChild(f); d.appendChild(bb); d.appendChild(el('span', 'v', CS.pts[x[0]] + '/' + CS.max[x[0]])); tb.appendChild(d);
     });
-    r.appendChild(tb); a.appendChild(r);
+    r.appendChild(tb);
+    var gn = el('div', 'ganhos'); if (!document.body.classList.contains('proj')) { [['estrela', '+' + tot + ' XP']].concat((CS.reg.novos || []).map(function (x) { return ['globo', 'Carimbo novo: ' + x]; }), (CS.reg.sobe || []).map(function (x) { return ['nivel', x]; })).forEach(function (x) { var g = el('span'); g.appendChild(ico(x[0])); g.appendChild(document.createTextNode(x[1])); gn.appendChild(g); }); r.appendChild(gn); }
+    a.appendChild(r); a.appendChild(J.retorno(CS, contexto(CS.caso), tot));
     var ac = el('div', 'acoes lado');
     [['Copiar o registro SOAP', function () { copiar(textoSoap(), 'Registro copiado.'); }], ['Imprimir', function () { window.print(); }], ['Refazer este caso', function () { iniciaConsulta(CS.caso); }], ['Próximo paciente', function () { iniciaConsulta(null); }]]
       .forEach(function (x, i) { var b = el('button', i === 3 ? 'btn prim grande' : 'btn', x[0]); b.type = 'button'; b.addEventListener('click', x[1]); ac.appendChild(b); });
@@ -695,7 +739,7 @@
     return b;
   })();
   var PL = null, TEMPO = 30, tmr = null;
-  function novoPlantao() { PL = { n: 0, vidas: 3, pts: 0, certos: 0, erros: 0, fim: false }; novaQuestao(); }
+  function novoPlantao() { PL = { ajuda: { corta: 1, dica: 1 }, fila: embaralha(D.perfil.map(function (x, i) { return i; })).slice(0, 14), n: 0, vidas: 3, pts: 0, certos: 0, erros: 0, fim: false }; novaQuestao(); }
   function cronOn() { return E.cron !== false && !document.body.classList.contains('proj'); }
   function paraTempo() { clearInterval(tmr); tmr = null; }
   function correTempo(onFim) {
@@ -721,7 +765,7 @@
     var dist = embaralha(mesmos.filter(function (c) { return c !== certo; })).slice(0, 2).concat(outros.filter(function (c) { return mesmos.indexOf(c) < 0; }).slice(0, 1));
     var ops = embaralha([certo].concat(dist));
     TR.q = it;
-    var esq = el('div', 'tr-card tr-caso-col');
+    var esq = el('div', 'tr-card tr-caso-col'); balcao(esq);
     var kk = el('p', 'kicker'); kk.appendChild(el('span', 'tr-num', 'Caso ' + PL.n + ' de 10')); kk.appendChild(document.createTextNode(' · Que problema da farmacoterapia aparece aqui?')); esq.appendChild(kk);
     if (it.sit != null) {
       var X = partes({ situacao: it.sit }), q = el('div', 'tr-caso');
@@ -732,18 +776,19 @@
     var dir = el('div', 'tr-resp-col');
     var g = el('div', 'opcoes col');
     function responde(c) {
-      if (g.dataset.fim) return; paraTempo(); var ok = c === certo; marca(g, certo, c);
+      if (g.dataset.fim) return; paraTempo(); var ok = c === certo, naTurma = TU.ativo(); marca(g, certo, c); var fv = area.querySelector('.balcao svg.pers'); if (fv && !naTurma) { ARTE.expressao(fv, ok ? 'feliz' : 'triste'); fv.classList.add(ok ? 'acena' : 'x'); } aj.remove();
       var bonus = 0;
-      E.quiz.feitos++;
-      if (ok) { E.quiz.acertos++; E.quiz.seq++; E.quiz.melhor = Math.max(E.quiz.melhor, E.quiz.seq); PL.certos++; bonus = cronOn() && TR.resta ? Math.round(TR.resta() / 3) : 0; var ganho = 10 + Math.min(E.quiz.seq, 5) * 2 + bonus; PL.pts += ganho; SOM.ok(); ganhaXp(5 + Math.min(E.quiz.seq, 5)); flutua(g, '+' + ganho); }
+      if (!naTurma) E.quiz.feitos++;
+      if (ok && !naTurma) { J.evento('acerto'); if (E.quiz.seq === 2) J.evento('seq3'); E.quiz.acertos++; E.quiz.seq++; E.quiz.melhor = Math.max(E.quiz.melhor, E.quiz.seq); PL.certos++; bonus = cronOn() && TR.resta ? Math.round(TR.resta() / 3) : 0; var ganho = 10 + Math.min(E.quiz.seq, 5) * 2 + bonus; PL.pts += ganho; SOM.ok(); ganhaXp(5 + Math.min(E.quiz.seq, 5)); flutua(g, '+' + ganho); }
+      else if (naTurma) { SOM.ok(); PL.certos++; }
       else { E.quiz.seq = 0; PL.vidas--; PL.erros++; SOM.erro(); $('trPlacar').classList.remove('treme'); void $('trPlacar').offsetWidth; $('trPlacar').classList.add('treme'); }
       salvar(); placarTreino();
       if (E.quiz.acertos >= 20) conquista('ficha'); if (E.quiz.seq >= 10) conquista('seq10');
       var fb = el('div', 'veredito ' + (ok ? 'ok' : 'meio'));
-      var h = el('strong'); h.appendChild(ico(ok ? 'check' : 'xis')); h.appendChild(document.createTextNode(ok ? (E.quiz.seq >= 3 ? 'Certo! ' + E.quiz.seq + ' seguidas' : 'Certo!') + (bonus ? ' Bônus de tempo +' + bonus : '') : (c ? 'Resposta: ' : 'Tempo esgotado. Resposta: ') + NOME_PF[certo])); fb.appendChild(h);
+      var h = el('strong'); h.appendChild(ico(ok ? 'check' : 'xis')); h.appendChild(document.createTextNode(ok ? (E.quiz.seq >= 3 ? 'Certo! ' + E.quiz.seq + ' seguidas' : 'Certo!') + (bonus ? ' Bônus de tempo +' + bonus : '') : (c || naTurma ? 'Resposta: ' : 'Tempo esgotado. Resposta: ') + NOME_PF[certo])); fb.appendChild(h);
       fb.appendChild(el('p', null, it.alvo + ': ' + it.e));
       var ult = PL.n >= 10 || PL.vidas <= 0, nx = el('button', 'btn prim', ult ? 'Ver o resultado do plantão' : 'Próximo caso'); nx.type = 'button'; nx.appendChild(ico('seta')); nx.addEventListener('click', novaQuestao); fb.appendChild(nx);
-      dir.appendChild(fb); nx.focus({ preventScroll: true });
+      dir.appendChild(fb); TU.premia(dir); nx.focus({ preventScroll: true });
     }
     ops.forEach(function (c, j) {
       var bt = el('button', 'opc'); bt.type = 'button'; bt.dataset.v = c; bt.appendChild(el('span', 'tecla', String(j + 1))); bt.appendChild(el('span', null, NOME_PF[c])); bt.appendChild(el('small', null, GRUPO_PF[c]));
@@ -751,12 +796,19 @@
       bt.addEventListener('click', function () { responde(c); });
       g.appendChild(bt);
     });
-    dir.appendChild(g); area.appendChild(esq); area.appendChild(dir); placarTreino();
+    dir.appendChild(g);
+    var aj = el('div', 'ajudas');
+    if (TU.ativo()) { var rv = el('button', 'btn prim', 'Revelar resposta'); rv.type = 'button'; rv.addEventListener('click', function () { responde(null); }); aj.appendChild(rv); }
+    else [['corta', 'lupa', 'Eliminar duas'], ['dica', 'pessoa', 'Perguntar à preceptora']].forEach(function (h) { var b = el('button', 'ajuda'); b.type = 'button'; b.appendChild(ico(h[1])); b.appendChild(document.createTextNode(h[2])); b.disabled = !PL.ajuda[h[0]]; b.addEventListener('click', function () { if (g.dataset.fim) return; PL.ajuda[h[0]] = 0; b.disabled = true; SOM.clique(); if (h[0] === 'corta') { embaralha([].slice.call(g.children).filter(function (x) { return x.dataset.v !== certo; })).slice(0, 2).forEach(function (x) { x.disabled = true; x.classList.add('fora'); }); } else { var n = el('div', 'nota prec'); n.appendChild(ARTE.personagem(ARTE.doFarmaceutico({ pele: 3, cabelo: 'coque', cor: 7, roupa: 3, oculos: 1, acess: 'esteto' }, 5), 'mini falando', true)); n.appendChild(el('p', null, 'Olhe para o grupo "' + GRUPO_PF[certo] + '" da ficha. O que está fora do lugar em ' + it.alvo + '?')); aj.insertAdjacentElement('afterend', n); } }); aj.appendChild(b); });
+    dir.appendChild(aj); area.appendChild(esq); area.appendChild(dir); placarTreino();
     correTempo(function () { responde(null); });
+  }
+  function balcao(onde) {
+    var b = el('div', 'balcao'); b.setAttribute('aria-hidden', 'true'); for (var i = 0; i < 4 && PL.n + i <= 10; i++) { var w = el('div', 'bl-p' + (i ? '' : ' um')); w.style.setProperty('--i', i); w.appendChild(retrato({ perfil: PL.fila[PL.n - 1 + i] })); b.appendChild(w); } b.appendChild(el('span', 'bl-m')); onde.appendChild(b);
   }
   function flutua(ref, t) { if (calmo) return; var f = el('span', 'flutua', t); ref.parentNode.style.position = 'relative'; ref.parentNode.appendChild(f); setTimeout(function () { f.remove(); }, 1300); }
   function fimPlantao() {
-    paraTempo(); PL.fim = true; if (window.lcEvento) lcEvento('gerador-plantao-concluido', 'Gerador: plantão de treino concluído');  var area = $('trArea'); area.textContent = '';
+    paraTempo(); PL.fim = true; if (PL.n >= 10) J.evento('plantao'); if (window.lcEvento) lcEvento('gerador-plantao-concluido', 'Gerador: plantão de treino concluído');  var area = $('trArea'); area.textContent = '';
     var perf = PL.erros === 0 && PL.n >= 10;
     E.quiz.recorde = Math.max(E.quiz.recorde || 0, PL.pts); var rec = E.quiz.recorde === PL.pts && PL.pts > 0; salvar();
     if (perf) { conquista('plantaoPerfeito'); confete(); } SOM.fim();
@@ -802,7 +854,7 @@
   function desenhaGerador() {
     var c = GER.caso, box = $('blocos'); if (!c) { $('status').textContent = 'Nenhum trecho combina com esses filtros.'; return; }
     box.textContent = '';
-    var topo = el('div', 'ger-pac'); topo.appendChild(avatar(c, 72)); var X = contexto(c); var tt = el('div'); tt.appendChild(el('p', 'pac-nome', X.p.nome)); tt.appendChild(el('p', 'pac-sub', 'Caso ' + codigo(c) + ' · paciente fictício')); topo.appendChild(tt); box.appendChild(topo);
+    var topo = el('div', 'ger-pac'); topo.appendChild(retrato(c, true)); var X = contexto(c); var tt = el('div'); tt.appendChild(el('p', 'pac-nome', X.p.nome)); tt.appendChild(el('p', 'pac-sub', 'Caso ' + codigo(c) + ' · paciente fictício')); topo.appendChild(tt); box.appendChild(topo);
     BLOCOS.forEach(function (b) {
       var x = D[b.k][c[b.k]], sec = el('section', 'bloco b-' + b.k), hd = el('div', 'bloco-hd');
       hd.appendChild(el('h3', null, b.nome));
@@ -862,12 +914,13 @@
   $('btAtender').addEventListener('click', function () { var c = {}; for (var k in GER.caso) c[k] = GER.caso[k]; location.hash = 'consulta=' + codigo(c); });
   $('btGab').addEventListener('click', function () { var g = $('gerGab'); g.hidden = !g.hidden; this.setAttribute('aria-expanded', String(!g.hidden)); this.textContent = g.hidden ? 'Mostrar gabarito proposto' : 'Esconder gabarito'; });
   $('btCitar').addEventListener('click', function () { var M = ['jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'], d = new Date(); copiar($('citacao').textContent.trim() + ' Acesso em: ' + d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear() + '.', 'Referência copiada.'); });
-  $('btProj').addEventListener('click', function () { var on = document.body.classList.toggle('proj'); this.setAttribute('aria-pressed', String(on)); try { sessionStorage.setItem('gp_proj', on ? '1' : ''); } catch (e) { } toast('estrela', on ? 'Modo projeção ligado' : 'Modo projeção desligado', on ? 'Letras maiores e botão "Revelar resposta" em cada etapa. O progresso não é salvo neste modo.' : ''); if (CS && !$('v-consulta').hidden) desenhaConsulta(); });
+  $('btProj').addEventListener('click', function () { var on = document.body.classList.toggle('proj'); this.setAttribute('aria-pressed', String(on)); try { sessionStorage.setItem('gp_proj', on ? '1' : ''); } catch (e) { } toast('estrela', on ? 'Modo turma ligado' : 'Modo turma desligado', on ? 'O progresso individual não é salvo neste modo.' : ''); TU.liga(); if (CS && !$('v-consulta').hidden) desenhaConsulta(); if (!$('v-treino').hidden) novoPlantao(); });
   try { if (sessionStorage.getItem('gp_proj')) { document.body.classList.add('proj'); $('btProj').setAttribute('aria-pressed', 'true'); } } catch (e) { }
   $('btSom').addEventListener('click', function () { E.som = !E.som; salvar(); this.textContent = E.som ? 'Som: ligado' : 'Som: desligado'; this.setAttribute('aria-pressed', String(E.som)); });
   $('btSom').textContent = E.som ? 'Som: ligado' : 'Som: desligado';
-  $('btZerar').addEventListener('click', function () { if (this.dataset.c) { E = { xp: 0, consultas: 0, tres: 0, conq: [], quiz: { feitos: 0, acertos: 0, seq: 0, melhor: 0 }, som: E.som }; salvar(); hud(); painel(); this.textContent = 'Zerar meu progresso'; delete this.dataset.c; } else { this.dataset.c = '1'; this.textContent = 'Toque de novo para confirmar'; } });
-  hud(); rota();
+  $('btZerar').addEventListener('click', function () { if (this.dataset.c) { E = { xp: 0, consultas: 0, tres: 0, conq: [], quiz: { feitos: 0, acertos: 0, seq: 0, melhor: 0 }, som: E.som, eu: E.eu }; salvar(); hud(); painel(); this.textContent = 'Zerar meu progresso'; delete this.dataset.c; } else { this.dataset.c = '1'; this.textContent = 'Toque de novo para confirmar'; } });
+  $('btEu').addEventListener('click', function () { J.personaliza(); });
+  hud(); TU.barra(); rota();
   window.GP_APP = { gabarito: gabarito, parametros: parametros, conduta: conduta, cuidados: cuidados, imc: imcDe, perfil: perfilDe, codigo: codigo, lerCodigo: lerCodigo, novoCaso: novoCaso, estado: function () { return E; }, consulta: function () { return CS; } };
 
   if ('serviceWorker' in navigator && location.protocol === 'https:') window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { }); });

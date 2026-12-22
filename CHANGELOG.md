@@ -1,5 +1,17 @@
 # Histórico de versões
 
+## [4.0.0] · 2026-12-21
+- Personagens cartunizados, com aparência derivada do perfil, expressões, gestos, olhar que acompanha o ponteiro e sinais discretos da queixa. Consultório com o céu e o relógio da hora real.
+- Personagem do estudante, personalizável, com crachá e acessórios que mudam com o nível.
+- Instrumentos animados na etapa de parâmetros (esfigmomanômetro, glicosímetro, balança, tubos e outros) e régua da meta depois da correção.
+- Sacola de medicamentos, com o prescrito e o tomado lado a lado.
+- "Um mês depois": o paciente volta e mostra o que foi resolvido e o que ficou pendente.
+- Jornada em seis níveis, três missões por dia, desafio da semana igual para todos, mapa de cinco competências, passaporte clínico com 28 condições e 27 medalhas em bronze, prata e ouro.
+- Plantão com fila de pacientes no balcão e duas ajudas (eliminar duas alternativas e perguntar à preceptora).
+- Modo turma para datashow: até 6 equipes, placar, sorteio, cronômetro, um item por vez, revelar resposta, pódio e QR do caso.
+- Correção: sem internet, a página inicial podia abrir no lugar errado depois da visita a uma página de leitura.
+- O código QR usa a biblioteca qrcode-generator, de Kazuhiko Arase (licença MIT).
+
 ## [3.3.0] · 2026-12-21
 - Motor de regras: sal light com medicamentos que retêm potássio ou na doença renal crônica; ácido fólico para quem planeja engravidar; o mesmo medicamento não aparece mais como contraindicado e com dose a ajustar; prevenção de osteoporose só com corticoide de uso contínuo; doses abaixo de 1 mg sem arredondamento; fontes corrigidas em contracepção e DPOC.
 - Novas páginas: problemas da farmacoterapia, com exemplo e intervenção para os 68 tipos, e sete casos clínicos resolvidos, com gabarito comentado e fontes.

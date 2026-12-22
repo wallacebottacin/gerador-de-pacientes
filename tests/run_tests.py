@@ -194,7 +194,7 @@ def main():
         pg.set_viewport_size({'width': 1440, 'height': 860}); pg.wait_for_timeout(100)
         check('treino cabe numa tela no desktop', pg.evaluate("document.querySelector('#trArea .opcoes').getBoundingClientRect().bottom <= innerHeight"))
         pg.goto(base + '#inicio'); pg.wait_for_timeout(100)
-        check('conquistas com ícones e barra de nível', pg.locator('#conquistas .conq-i svg').count() == pg.locator('#conquistas .conq').count() and pg.locator('#nivelBarra .nb-b span').count() == 1)
+        check('conquistas com ícones e barra de nível', pg.locator('#conquistas .conq-i > svg').count() == pg.locator('#conquistas .conq').count() and pg.locator('#nivelBarra .nb-b span').count() == 1)
         txt = pg.evaluate('document.body.innerText')
         check('sem emojis ou símbolos no lugar de ícones', not any(ch in txt for ch in '✓✗★↻▣▢⭐🎉🏆'))
 
@@ -213,11 +213,25 @@ def main():
         pg.click('#btAtender'); pg.wait_for_timeout(200)
         check('atender o caso do gerador', pg.locator('#v-consulta').is_visible() and pg.url.endswith('#consulta=1-2-3-4-5'))
 
+        # 4.0: personagens, jornada e retorno
+        pg.goto(base + '#inicio'); pg.reload(); pg.wait_for_timeout(200)
+        check('jornada: 6 níveis, 3 missões, desafio, radar e 28 condições', pg.locator('.tn').count() == 6 and pg.locator('.miss li').count() == 3 and pg.locator('.desaf .btn').count() == 1 and pg.locator('.radar').count() == 1 and pg.locator('.carimbos li').count() == 28)
+        check('competências registradas depois da consulta', pg.evaluate("Object.keys(GP_APP.estado().comp).length") == 5)
+        pg.click('#btEu'); pg.locator('.eu-o', has_text='black power').click(); pg.locator('#dlgEu .btn.prim').click()
+        check('personagem personalizado e salvo', pg.evaluate("JSON.parse(localStorage.getItem('gp_jogo_v1')).eu.cabelo") == 'black')
+        pers = pg.evaluate("(() => { let e = 0; GP_DADOS.perfil.forEach((p, i) => { const s = GP_ARTE.personagem(GP_ARTE.doPaciente(i, p, p.t, {})); if (!s.querySelector('.boca') || /undefined|NaN/.test(s.innerHTML)) e++; }); return e; })()")
+        check('todos os perfis têm personagem desenhado', pers == 0, str(pers))
+
         # Projeção
         pg.goto(base + '#consulta=0-0-0-0-0'); pg.reload(); pg.wait_for_timeout(200)
         xp0 = pg.evaluate('GP_APP.estado().xp')
-        pg.click('#btProj'); pg.wait_for_timeout(100); pg.click('#btChamar')
+        pg.click('#btProj'); pg.wait_for_timeout(100)
+        check('modo turma pede as equipes', pg.locator('.eq-l input').count() == 3); pg.locator('.dlg-eq .btn.prim').click(); check('placar das equipes na barra', pg.locator('.turma .eq').count() == 3)
+        pg.locator('.turma .eq button').first.click(); check('equipe ganha 10 pontos', pg.locator('.turma .eq strong').first.inner_text() == '10')
+        pg.locator('.turma .tb', has_text='QR do caso').click(); pg.wait_for_timeout(500); check('QR do caso gerado', pg.locator('.qr-s').count() == 1); pg.locator('.dlg-qr .btn').click()
+        pg.click('#btChamar')
         pg.locator('#csArea .acoes .btn').click(); pg.locator('#csArea .acoes .btn').click()
+        check('projeção mostra uma medida por vez', pg.locator('.params.uv > .uv-on').count() == 1 and pg.locator('.params.uv > .param:visible').count() == 1)
         check('projeção: botão revelar resposta', pg.locator('#csArea .btn.ghost').count() == 1)
         pg.click('#btProj')
         pg.set_viewport_size({'width': 1440, 'height': 860}); pg.goto(base + '#consulta=0-0-0-0-0'); pg.reload(); pg.wait_for_timeout(200)

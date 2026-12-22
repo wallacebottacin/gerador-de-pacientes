@@ -8,6 +8,7 @@
 - [Treino](https://wallacebottacin.github.io/gerador-de-pacientes/#treino): questões sobre os problemas da farmacoterapia.
 - [Gabarito para revisão docente](https://github.com/wallacebottacin/gerador-de-pacientes/blob/main/docs/gabarito.md)
 - [Matriz de cruzamentos do motor de regras (validação clínica)](https://github.com/wallacebottacin/gerador-de-pacientes/blob/main/docs/matriz-de-cruzamentos.md)
+- Modo turma: projeção para datashow com até 6 equipes, sorteio, cronômetro, placar, pódio e QR do caso (botão Projetar).
 - [Gerador livre](https://wallacebottacin.github.io/gerador-de-pacientes/#gerador): gerar paciente, filtrar por sexo, faixa etária, condição crônica e queixa, compartilhar o mesmo caso por link e imprimir.
 - [Código-fonte e conteúdo](https://github.com/wallacebottacin/gerador-de-pacientes): código sob GPL-3.0 com termo de atribuição; trechos dos casos em dados/conteudo.csv, sob CC BY 4.0.
 
