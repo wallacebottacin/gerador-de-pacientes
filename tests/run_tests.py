@@ -203,7 +203,7 @@ def main():
         # Gerador livre e links antigos
         pg.goto(base + '#gerador'); pg.wait_for_timeout(200)
         check('gerador livre mostra 5 blocos', pg.locator('#blocos .bloco').count() == 5)
-        pg.click('#btGab'); check('gabarito do professor aparece', pg.locator('#gerGab').is_visible() and 'Conduta para a queixa' in pg.locator('#gerGab').inner_text())
+        pg.click('#btGab'); check('gabarito do professor aparece', pg.locator('#gerGab').is_visible() and 'Conduta:' in pg.locator('#gerGab').inner_text())
         pg.select_option('#fSexo', 'F'); pg.select_option('#fIdade', 'idoso')
         okf = True
         for _ in range(15):
@@ -265,6 +265,19 @@ def main():
           for (const f of [{cron:'Gota'},{cron:'Infarto prévio'},{cron:'Gota',sexo:'M',idade:'idoso'},{sexo:'M'},{sexo:'F',idade:'idoso'}]) for (let i = 0; i < 300; i++) { const c = A.novoCaso(f); if (c && (!GP_MOTOR.compativel(c, D) || (ob(c) && imc(c) < 30))) ruim++; }
           return [n, ruim, inc]; }''')
         check('6.000 sorteios: obesidade só com IMC de 30 ou mais', o[0] > 50 and o[1] == 0 and o[2] == 0, str(o))
+        # PA muito alta: vale a conduta mais grave entre a queixa e a pressão (Diretriz Brasileira de HA 2025)
+        pa = pg.evaluate('''() => { const A = GP_APP, D = GP_DADOS, cd = (p, s, q, o) => A.conduta({ perfil: p, situacao: s, queixa: q, experiencia: 0, outros: o || 0 });
+          const n = D.queixa.map((x, q) => cd(1, 22, q)), n0 = D.queixa.map((x, q) => GP_GAB.queixa[String(q)][0]), P = 'feu';
+          return { tont: cd(1, 22, 1), alarme: cd(1, 22, 22).cod, menor: n.filter((x, q) => P.indexOf(x.cod) < Math.max(1, P.indexOf(n0[q]))).length, sem: cd(1, 9, 1), cef: cd(1, 9, 21), neg: cd(1, 9, 46),
+            gest: cd(206, 22, 1), gest160: cd(206, 16, 1).cod, n160: cd(1, 16, 1), baixa: cd(1, 0, 1), g: A.gabarito({ perfil: 1, situacao: 22, queixa: 1, experiencia: 0, outros: 0 }).map(x => x.e).join(' ') }; }''')
+        check('PA 167/124 com tontura e queixa simples: encaminhar no mesmo dia, com o manejo da queixa', pa['tont']['cod'] == 'e' and 'mesmo dia' in pa['tont']['motivo'] and 'manejo na farmácia' in pa['tont']['motivo'], pa['tont'])
+        check('PA 167/124 com cefaleia súbita intensa: urgência', pa['alarme'] == 'u')
+        check('PA muito alta nunca abranda a conduta da queixa', pa['menor'] == 0, str(pa['menor']))
+        check('PA 162/112 sem sintoma: encaminhar, consulta em 1 a 7 dias', pa['sem']['cod'] == 'e' and '1 a 7 dias' in pa['sem']['motivo'] and '1 a 7 dias' in pa['neg']['motivo'], pa['sem'])
+        check('PA 162/112 com dor de cabeça: mesmo dia', 'mesmo dia' in pa['cef']['motivo'], pa['cef'])
+        check('gestante com PA de 160 ou mais: urgência', pa['gest']['cod'] == 'u' and pa['gest160'] == 'u')
+        check('PA 160/109 fora da gestação e PA comum não mudam a conduta', pa['n160']['cod'] == 'f' and not pa['n160']['pa'] and not pa['baixa']['pa'])
+        check('termo "urgência hipertensiva" não aparece', 'urgência hipertensiva' not in pa['g'])
         pg.goto(base + '#gerador'); pg.reload(); pg.wait_for_timeout(200)
         ruins = pg.evaluate('''async () => { let r = 0; for (let i = 0; i < 400; i++) { const b = document.querySelectorAll('#blocos .bloco .btn'); b[[0, 1, 4][i % 3]].click();
           const c = GP_APP.lerCodigo(location.hash.split('caso=')[1]); if (!GP_MOTOR.compativel(c, GP_DADOS)) r++; } return r; }''')

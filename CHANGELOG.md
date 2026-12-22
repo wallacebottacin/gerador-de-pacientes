@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## [4.1.0] · 2026-12-21
+- A conduta considera a pressão além da queixa: vale a mais grave das duas, e o manejo da queixa continua no texto. Pressão sistólica de 180 mmHg ou mais, ou diastólica de 110 ou mais: com sinal de alarme, encaminhar com urgência; com tontura, cefaleia ou fraqueza, avaliação médica no mesmo dia; sem sintomas, consulta em 1 a 7 dias. Na gestação, 160/110 mmHg ou mais é urgência.
+- "Urgência hipertensiva" trocada por "elevação importante da PA", termo da Diretriz Brasileira de Hipertensão Arterial 2025.
+
 ## [4.0.1] · 2026-12-21
 - Correção: situações com obesidade saíam com pacientes de IMC abaixo de 30 kg/m². O sorteio e o botão Trocar agora só combinam obesidade com IMC conhecido de 30 ou mais, e o botão Trocar passou a respeitar também as restrições de sexo, idade e gestação.
 - Correção: com filtros apertados, o sorteio podia devolver um caso incompatível depois de 60 tentativas; agora escolhe a situação e só então um perfil que combine com ela.

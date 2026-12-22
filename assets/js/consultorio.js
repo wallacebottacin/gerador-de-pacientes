@@ -196,13 +196,35 @@
   }
   function codigosEsperados(L) { var m = {}; L.forEach(function (a) { m[a.c] = m[a.c] || { c: a.c, ess: false, itens: [] }; m[a.c].ess = m[a.c].ess || a.ess; m[a.c].itens.push(a); }); return m; }
 
+  /* Pressão muito alta: vale a conduta mais grave entre a queixa e a pressão.
+     Diretriz Brasileira de Hipertensão Arterial 2025, seções 10 (gestação) e 11 (crise hipertensiva):
+     PA de 180/110 mmHg ou mais sem lesão aguda de órgão-alvo é "elevação importante da PA" (o termo
+     "urgência hipertensiva" saiu), com reavaliação ambulatorial em 1 a 7 dias. Tontura e cefaleia constam
+     entre os sintomas a investigar, por isso aqui pedem avaliação no mesmo dia. Na gestação, 160/110 já é grave. */
+  var PA_ALARME = /dor no peito|dor tor[áa]cica|falta de ar|vis[ãa]o (emba[çc]ada|dupla|turva)|perda de vis[ãa]o|confus[ãa]o|desmai|convuls|dificuldade para falar de repente|formigamento|dor de cabe[çc]a "muito forte/i;
+  var PA_SINTOMA = /tontura|dor de cabe[çc]a|cefaleia|fraqueza/i;
+  function condutaPA(c, X) {
+    var L = window.GP_MOTOR ? GP_MOTOR.fatos(c).labs : {}; if (L.pas == null) return null;
+    var pa = L.pas + '/' + L.pad + ' mmHg', gest = X.tg.gestante;
+    if (gest && (L.pas >= 160 || L.pad >= 110)) return { cod: 'u', t: 'PA de ' + pa + ' na gestação é hipertensão grave: repetir a medida em 15 minutos e encaminhar com urgência ao serviço obstétrico.' };
+    if (L.pas < 180 && L.pad < 110) return null;
+    var tx = [D.situacao[c.situacao].t, D.queixa[c.queixa].t, D.outros[c.outros].t].join(' ').replace(/(^|[.\n]\s*)(não apresenta|nega)[^.\n]*/gi, '$1');
+    if (PA_ALARME.test(tx)) return { cod: 'u', t: 'PA de ' + pa + ' com sinal de alarme: suspeita de emergência hipertensiva, encaminhar com urgência.' };
+    if (PA_SINTOMA.test(tx)) return { cod: 'e', t: 'PA de ' + pa + ' é elevação importante da pressão. Repetir a medida após repouso em ambiente calmo e, se confirmada, encaminhar para avaliação médica no mesmo dia, porque há sintoma que pode indicar lesão aguda de órgão-alvo.' };
+    return { cod: 'e', t: 'PA de ' + pa + ' é elevação importante da pressão, sem sintoma de lesão aguda de órgão-alvo. Repetir a medida após repouso em ambiente calmo e, se confirmada, encaminhar para consulta médica em 1 a 7 dias, com orientação sobre os sinais de alarme.' };
+  }
+
   /* Queixa: conduta esperada e cuidados na escolha do tratamento */
   function conduta(c) {
     var X = contexto(c), g = G.queixa[String(c.queixa)], cod = g[0], motivo = g[1], cuidado = g[2];
     if (c.queixa === 45 && (X.p.idade >= 60 || X.tg.gestante || X.s.cron.length)) { cod = 'e'; motivo += ' Este paciente tem fator de risco: encaminhar.'; }
     if (c.queixa === 49 && X.p.idade >= 50) { cod = 'e'; motivo += ' Com ' + X.p.idade + ' anos, o sangramento retal precisa de avaliação médica.'; }
-    if (c.queixa === 19 && cod === 'e') { }
-    return { cod: cod, motivo: motivo, cuidado: cuidado };
+    var pa = condutaPA(c, X);
+    if (pa) {
+      motivo = pa.t + ' ' + (cod === 'f' ? 'Para a queixa, manejo na farmácia: ' : 'Para a queixa: ') + motivo;
+      if ('feu'.indexOf(pa.cod) > 'feu'.indexOf(cod)) cod = pa.cod;
+    }
+    return { cod: cod, pa: pa ? pa.cod : null, motivo: motivo, cuidado: cuidado };
   }
   var DOR = [20, 21, 23, 24, 25, 27, 30, 31, 34, 44, 45, 52], CONGEST = [9, 10, 44, 45, 46], ANTIH = [0, 2, 35, 39, 44, 46];
   function cuidados(c) {
@@ -591,7 +613,7 @@
 
   function passoQueixa(a) {
     var X = contexto(CS.caso), cd = conduta(CS.caso), cu = cuidados(CS.caso), esc = null, marcados = {};
-    titulo(a, 'Etapa 3 · Queixa principal', 'Decida a conduta para a queixa de ' + X.p.primeiro + ' e marque os cuidados que o restante do caso exige.');
+    titulo(a, 'Etapa 3 · Queixa principal', 'Decida a conduta para ' + X.p.primeiro + ', considerando a queixa e os parâmetros já avaliados, e marque os cuidados que o restante do caso exige.');
     var qx = el('blockquote', 'queixa'); qx.textContent = D.queixa[CS.caso.queixa].t; a.appendChild(qx);
     a.appendChild(el('h3', 'cs-h3', 'Conduta'));
     var g = opcoesGrupo('Conduta', [['f', 'Manejar na farmácia'], ['e', 'Encaminhar'], ['u', 'Encaminhar com urgência']], function (v) { esc = v; }); a.appendChild(g);
@@ -615,7 +637,7 @@
       if (cu.length) r.appendChild(el('p', null, 'Cuidados para este paciente: ' + cu.map(function (x) { return x.t; }).join(' ')));
       a.insertBefore(r, b.parentNode);
       if (cd.cod === 'u' && esc === 'u') conquista('alarme');
-      anota('Conduta para a queixa', [{ t: { f: 'Manejo na farmácia', e: 'Encaminhamento', u: 'Encaminhamento urgente' }[cd.cod] + '. ' + cd.motivo }]);
+      anota('Conduta', [{ t: { f: 'Manejo na farmácia', e: 'Encaminhamento', u: 'Encaminhamento urgente' }[cd.cod] + '. ' + cd.motivo }]);
       (CS.pts.queixa >= 12 ? SOM.ok : SOM.erro)(); reage(CS.pts.queixa >= 12); stepper();
       var nb = el('button', 'btn prim grande', 'Próxima etapa →'); nb.type = 'button'; nb.addEventListener('click', avancar); b.parentNode.replaceChild(nb, b);
     });
@@ -704,7 +726,7 @@
     L.push('S (subjetivo)', '- Queixa: ' + D.queixa[CS.caso.queixa].t, '- Experiência com a medicação: ' + D.experiencia[CS.caso.experiencia].t, '');
     L.push('O (objetivo)', '- Problemas de saúde: ' + X.pt.hmp, '- Medicamentos: ' + X.pt.meds.join('; '), '- Exames: ' + (X.pt.exames || 'sem exames'), '');
     L.push('A (avaliação: problemas da farmacoterapia)'); CS.gab.filter(function (g) { return g.ess || CS.marcados[g.c]; }).forEach(function (g) { L.push('- ' + NOME_PF[g.c] + ' (' + g.alvo + '): ' + g.e); });
-    L.push('', 'P (plano)'); var cd = conduta(CS.caso); L.push('- Queixa: ' + { f: 'manejo na farmácia', e: 'encaminhar', u: 'encaminhar com urgência' }[cd.cod] + '. ' + cd.motivo);
+    L.push('', 'P (plano)'); var cd = conduta(CS.caso); L.push('- Conduta: ' + { f: 'manejo na farmácia', e: 'encaminhar', u: 'encaminhar com urgência' }[cd.cod] + '. ' + cd.motivo);
     CS.gab.filter(function (g) { return g.ess; }).forEach(function (g, i) { var e = CS.plano[i] || []; L.push('- ' + g.alvo + ': ' + (e.length ? e.map(function (k) { return NOME_IV[k]; }).join('; ') : 'a definir')); });
     L.push('', 'Gerado no Gerador de Pacientes (Lab Coral · UFPE): ' + location.origin + location.pathname + '#consulta=' + codigo(CS.caso));
     return L.join('\n');
@@ -880,7 +902,7 @@
     var gab = gabarito(c), cd = conduta(c), cu = cuidados(c);
     gb.appendChild(el('p', 'muted', 'Proposta didática para discussão em aula. Casos reais podem ter outras respostas corretas.'));
     var ul = el('ul'); gab.forEach(function (g) { var li = el('li'); li.appendChild(el('strong', null, (g.ess ? '' : '(aceito) ') + NOME_PF[g.c] + ' · ' + g.alvo + ': ')); li.appendChild(document.createTextNode(g.e)); if (g.por && g.por.length) li.appendChild(el('span', 'por', ' Disparado por: ' + g.por.join(' + ') + '.')); ul.appendChild(li); }); gb.appendChild(ul);
-    gb.appendChild(el('p', null, 'Conduta para a queixa: ' + { f: 'manejo na farmácia', e: 'encaminhar', u: 'encaminhar com urgência' }[cd.cod] + '. ' + cd.motivo + (cu.length ? ' Cuidados: ' + cu.map(function (x) { return x.t; }).join(' ') : '')));
+    gb.appendChild(el('p', null, 'Conduta: ' + { f: 'manejo na farmácia', e: 'encaminhar', u: 'encaminhar com urgência' }[cd.cod] + '. ' + cd.motivo + (cu.length ? ' Cuidados: ' + cu.map(function (x) { return x.t; }).join(' ') : '')));
     $('gerCaso').hidden = false;
     history.replaceState(null, '', '#gerador/caso=' + codigo(c));
   }

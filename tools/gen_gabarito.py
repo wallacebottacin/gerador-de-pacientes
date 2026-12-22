@@ -225,7 +225,7 @@ SITUACAO = {
         ('mo3', 'Glicemia', 'Automonitoramento da glicemia capilar.', A),
         ('mo1', 'HbA1c', 'Pedir hemoglobina glicada.', A)]),
     22: ('PA aferida no consultório: 167/124', [
-        ('re2', 'Hipertensão', 'PA 167/124 mmHg com tontura: avaliar urgência hipertensiva.', E),
+        ('re2', 'Hipertensão', 'PA 167/124 mmHg com tontura: elevação importante da PA. Repetir a medida e encaminhar para avaliação médica no mesmo dia, para afastar lesão aguda de órgão-alvo.', E),
         ('sp2', 'Hipertensão', 'Precisa de outro anti-hipertensivo.', E)]),
     23: ('Alfametildopa', [
         ('ad10', 'Alfametildopa', 'Prescrita 1-1-1, tomada 1-0-1.', E),

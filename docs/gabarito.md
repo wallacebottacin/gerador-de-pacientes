@@ -127,7 +127,7 @@ Gerado por `tools/gen_gabarito.py`. **E** = essencial (conta para a nota); **A**
 | 21: HMP: DM2 | sp2 · Necessidade de medicamento adicional | Diabetes | Glicemia muito elevada: pode precisar de insulina. | A |
 | 21: HMP: DM2 | mo3 · Necessidade de automonitoramento | Glicemia | Automonitoramento da glicemia capilar. | A |
 | 21: HMP: DM2 | mo1 · Necessidade de exame laboratorial | HbA1c | Pedir hemoglobina glicada. | A |
-| 22: HMP: HAS | re2 · Tratamento não efetivo sem causa definida | Hipertensão | PA 167/124 mmHg com tontura: avaliar urgência hipertensiva. | E |
+| 22: HMP: HAS | re2 · Tratamento não efetivo sem causa definida | Hipertensão | PA 167/124 mmHg com tontura: elevação importante da PA. Repetir a medida e encaminhar para avaliação médica no mesmo dia, para afastar lesão aguda de órgão-alvo. | E |
 | 22: HMP: HAS | sp2 · Necessidade de medicamento adicional | Hipertensão | Precisa de outro anti-hipertensivo. | E |
 | 23: HMP: HAS | ad10 · Omissão de doses | Alfametildopa | Prescrita 1-1-1, tomada 1-0-1. | E |
 | 23: HMP: HAS | re1 · Tratamento não efetivo por problema no processo de uso | Hipertensão | PA 155/109 mmHg com omissão de doses. | E |
