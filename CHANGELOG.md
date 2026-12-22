@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## [3.3.0] · 2026-12-21
+- Motor de regras: sal light com medicamentos que retêm potássio ou na doença renal crônica; ácido fólico para quem planeja engravidar; o mesmo medicamento não aparece mais como contraindicado e com dose a ajustar; prevenção de osteoporose só com corticoide de uso contínuo; doses abaixo de 1 mg sem arredondamento; fontes corrigidas em contracepção e DPOC.
+- Novas páginas: problemas da farmacoterapia, com exemplo e intervenção para os 68 tipos, e sete casos clínicos resolvidos, com gabarito comentado e fontes.
+- Celular: menu inteiro visível, etapas da consulta sem sobreposição e botão "Chamar paciente" na primeira tela.
+- Resumo do produto na página inicial, contraste e leitores de tela.
+
 ## [3.2.2] · 2026-12-21
 - Estatísticas de uso agregadas e anônimas com o GoatCounter (sem cookies, sem identificar pessoas), para medir o alcance do projeto. Política de privacidade atualizada com o que é contado e a base legal.
 

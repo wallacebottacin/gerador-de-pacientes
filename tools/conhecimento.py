@@ -37,6 +37,9 @@ REFS = {
     'STOPP': 'Critérios STOPP/START, versão 3 (2023)',
     'GINA': 'GINA 2025 (asma)',
     'GOLD': 'GOLD 2025 (DPOC)',
+    'GINA_GOLD': 'GINA 2025 (asma) e GOLD 2025 (DPOC)',
+    'OMS_CME': 'Critérios médicos de elegibilidade para uso de contraceptivos (OMS)',
+    'FEBRASGO': 'Recomendações da FEBRASGO e do Ministério da Saúde para o planejamento da gravidez',
     'IC': 'Diretriz Brasileira de Insuficiência Cardíaca e atualizações da SBC',
     'FA': 'Diretrizes de fibrilação atrial (SBC e ESC 2024)',
     'TB': 'Manual de Recomendações para o Controle da Tuberculose no Brasil (Ministério da Saúde)',
@@ -205,7 +208,7 @@ FORMULARIO = {
         R({'lab<': ['fc', 55]}, 're3', True, 'Frequência cardíaca de {fc} bpm com {med}: bradicardia.', 'BULA'),
         ram('tontura', 'Tontura ao levantar pode ser hipotensão ortostática pelo {med} (bloqueio alfa).')]),
     'propranolol': M('Propranolol', r'propranolol', ['bb_ns'], regras=[
-        R({'cond': ['asma', 'dpoc']}, 'sp9', True, '{med} é betabloqueador não seletivo: contraindicado na asma e evitado na DPOC.', 'GINA'),
+        R({'cond': ['asma', 'dpoc']}, 'sp9', True, '{med} é betabloqueador não seletivo: contraindicado na asma e evitado na DPOC.', 'GINA_GOLD'),
         R({'cond': ['dm1', 'dm2'], 'classe': 'insulina'}, 'sp16', True, '{med} mascara os sinais de hipoglicemia em quem usa insulina.', 'SBD2025'),
         R({'cond': ['has'], 'sem_cond': ['dac', 'fa']}, 'sp15', False, '{med} não é primeira linha na hipertensão.', 'HAS2025')]),
     'metoprolol': M('Succinato de metoprolol', r'metoprolol', ['bb'], xr=True, regras=[
@@ -335,7 +338,7 @@ FORMULARIO = {
         R({'fato': 'glaucoma_fechado'}, 'sp16', False, '{med} pode piorar glaucoma de ângulo fechado.', 'BULA')]),
     'prednisona': M('Prednisona', r'prednisona', ['corticoide'], regras=[
         R({'cond': ['dm2', 'dm1'], 'ativo': True}, 'mo3', True, '{med} eleva a glicemia: intensificar o automonitoramento no diabetes.', 'SBD2025'),
-        R({'dose>': 7.5, 'sem_classe': ['bisfosfonato', 'calcio']}, 'sp3', False, '{med} acima de 7,5 mg/dia por mais de 3 meses: prevenir osteoporose (cálcio, vitamina D e avaliar bisfosfonato).', 'OSTEO')]),
+        R({'dose>': 7.5, 'sn': False, 'sem_classe': ['bisfosfonato', 'calcio']}, 'sp3', False, '{med} acima de 7,5 mg/dia por mais de 3 meses: prevenir osteoporose (cálcio, vitamina D e avaliar bisfosfonato).', 'OSTEO')]),
     'loratadina': M('Loratadina', r'loratadina', ['antihist2'], regras=[]),
     'dexclorfeniramina': M('Dexclorfeniramina', r'dexclorfeniramina|clorfeniramina|prometazina|hidroxizina|difenidramina', ['antihist1'], acb=3, regras=[
         beers('anti-histamínico de primeira geração, fortemente anticolinérgico (confusão, constipação, retenção urinária, quedas)', True),
@@ -433,9 +436,9 @@ FORMULARIO = {
         ram('constipacao', 'Constipação e fezes escuras são efeitos do {med}.')]),
     'acido_folico': M('Ácido fólico', r'[áa]cido f[óo]lico', ['folato'], regras=[]),
     'contraceptivo_oral': M('Contraceptivo oral combinado', r'etinilestradiol|levonorgestrel|anticoncepcional', ['contraceptivo'], regras=[
-        R({'fumante': True, 'idade>=': 35}, 'sp9', True, '{med} em fumante com 35 anos ou mais: risco alto de trombose e infarto (critério 4 da OMS).', 'GEST'),
-        R({'fato': 'enxaqueca_aura'}, 'sp9', True, '{med} com enxaqueca com aura: risco de AVC.', 'GEST'),
-        R({'lab>': ['pas', 159]}, 'sp9', True, '{med} com PA de {pas} mmHg ou mais: contraindicado.', 'GEST')]),
+        R({'fumante': True, 'idade>=': 35}, 'sp9', True, '{med} em fumante com 35 anos ou mais: risco alto de trombose e infarto (critério 4 da OMS).', 'OMS_CME'),
+        R({'fato': 'enxaqueca_aura'}, 'sp9', True, '{med} com enxaqueca com aura: risco de AVC.', 'OMS_CME'),
+        R({'lab>': ['pas', 159]}, 'sp9', True, '{med} com PA de {pas} mmHg ou mais: contraindicado.', 'OMS_CME')]),
 
     # ---------------- Gastro
     'omeprazol': M('Omeprazol', r'omeprazol(?!.*esom)', ['ibp'], regras=[
@@ -578,6 +581,9 @@ def C(q, c, e, alvo, t, r):
     return {'q': q, 'c': c, 'e': e, 'alvo': alvo, 't': t, 'r': r}
 
 CONDICOES = [
+    C({'fato': 'sal_light', 'classe': 'sraa'}, 'sp14', True, 'Sal light', 'O sal light é rico em cloreto de potássio: com IECA, BRA ou outro medicamento que retém potássio, há risco de hiperpotassemia. Trocar por redução de sal e temperos naturais.', 'INTERACAO'),
+    C({'fato': 'sal_light', 'cond': ['drc'], 'sem_classe': 'sraa'}, 'sp14', True, 'Sal light', 'O sal light é rico em cloreto de potássio: evitar na doença renal crônica pelo risco de hiperpotassemia.', 'KDIGO'),
+    C({'fato': 'deseja_gestar', 'sem_classe': 'folato'}, 'sp3', True, 'Planejamento da gravidez', 'Quer engravidar e não usa ácido fólico: começar antes da concepção para prevenir defeitos do tubo neural, com dose definida pelo médico (maior em quem usa anticonvulsivante).', 'FEBRASGO'),
     C({'cond': ['has'], 'pa_fora': True}, 're2', True, 'Hipertensão', 'PA {pas}/{pad} mmHg acima da meta ({meta_pa}).', 'HAS2025'),
     C({'cond': ['has'], 'lab<': ['pas', 100]}, 're3', True, 'Hipotensão', 'PA {pas}/{pad} mmHg: hipotensão; rever os anti-hipertensivos.', 'HAS2025'),
     C({'cond': ['has'], 'sem_lab': 'pas'}, 'mo2', False, 'Hipertensão', 'Hipertensão sem PA aferida recentemente.', 'HAS2025'),

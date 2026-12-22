@@ -1,7 +1,9 @@
 # Gerador de Pacientes
 
-> Consultório farmacêutico virtual, gratuito e em português, com pacientes fictícios para treinar anamnese, interpretação de parâmetros, conduta para queixas, problemas da farmacoterapia e plano de cuidado, com gamificação. Também gera casos clínicos fictícios para ensino, treinamento e avaliação em farmácia clínica, farmacoterapia e cuidado farmacêutico. Combina perfil do paciente, situação clínica (doenças crônicas e farmacoterapia), queixa (problemas de saúde autolimitados), experiência com a medicação e outras informações, com centenas de milhões de combinações.
+> Consultório farmacêutico virtual, gratuito e em português, com pacientes fictícios para treinar anamnese, interpretação de parâmetros, conduta para queixas, problemas da farmacoterapia e plano de cuidado, com gamificação. Também gera casos clínicos fictícios para ensino, treinamento e avaliação em farmácia clínica, farmacoterapia e cuidado farmacêutico. Combina perfil do paciente, situação clínica (doenças crônicas e farmacoterapia), queixa (problemas de saúde autolimitados), experiência com a medicação e outras informações, com 2.231.820.864 combinações possíveis.
 
+- [Casos clínicos resolvidos](https://wallacebottacin.github.io/gerador-de-pacientes/casos-clinicos/): sete casos com gabarito comentado e fontes.
+- [Problemas da farmacoterapia](https://wallacebottacin.github.io/gerador-de-pacientes/problemas-da-farmacoterapia/): 68 tipos com exemplo e intervenção.
 - [Atender um paciente](https://wallacebottacin.github.io/gerador-de-pacientes/#consulta): consulta guiada em cinco etapas, com pontuação e registro SOAP.
 - [Treino](https://wallacebottacin.github.io/gerador-de-pacientes/#treino): questões sobre os problemas da farmacoterapia.
 - [Gabarito para revisão docente](https://github.com/wallacebottacin/gerador-de-pacientes/blob/main/docs/gabarito.md)

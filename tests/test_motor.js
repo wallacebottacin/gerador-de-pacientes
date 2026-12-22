@@ -31,6 +31,10 @@ check('sinvastatina (situação) + claritromicina (outras informações)', tem(c
 check('tripla ameaça renal', tem(caso(jovemM, 31), 'sp13', 'Diclofenaco', true));
 check('espironolactona + sal light', tem(caso(jovemM, 11, nO + 7), 'sp14', 'Espironolactona', true));
 check('carbamazepina + contraceptivo', tem(caso(nP + 2, 41), 'sp13', 'Carbamazepina', true));
+check('losartana + sal light', tem(caso(nP + 8, 24, nO + 7), 'sp14', 'Sal light', true));
+check('quem planeja engravidar sem ácido fólico', tem(caso(nP + 2, 29, nO + 3), 'sp3', 'Planejamento', true));
+check('corticoide só quando falta ar não pede prevenção de osteoporose', !tem(caso(nP + 1, 26), 'sp3', 'Prednisona'));
+check('dose menor que 1 mg sem arredondar', M.problemas(caso(nP + 0, 25)).some(a => /0,25 mg/.test(a.e)));
 // Metas individualizadas
 check('PA 139/85 fora da meta em adulto (HAS 2025)', tem(caso(jovemM, 14), 're2', 'Hipertensão', true));
 check('PA 139/85 aceitável em pessoa frágil de 84 anos', !tem(caso(nP + 0, 14), 're2', 'Hipertensão'));
@@ -42,11 +46,13 @@ check('quedas (outras informações) + benzodiazepínico', tem(caso(jovemM, 14, 
 check('situação exclusiva de mulher não combina com homem', !M.compativel(caso(jovemM, 41), D));
 check('"tentando engravidar" não combina com gestante', !M.compativel(caso(nP + 7, 0, nO + 3), D));
 // Varredura: nenhum texto com marcador sem valor
-let ruins = 0;
+let ruins = 0, contra = 0;
 for (let i = 0; i < 6000; i++) {
   const c = { perfil: i % D.perfil.length, situacao: (i * 7) % D.situacao.length, queixa: (i * 13) % D.queixa.length, experiencia: (i * 17) % D.experiencia.length, outros: (i * 19) % D.outros.length };
-  M.problemas(c).forEach(a => { if (/\{|undefined|NaN|null/.test(a.e) || !a.alvo) ruins++; });
+  const L = M.problemas(c); if (L.some(a => a.c === 'sp9' && a.ess && L.some(b => b.alvo === a.alvo && (b.c === 'sp4' || b.c === 'sp5')))) contra++;
+  L.forEach(a => { if (/\{|undefined|NaN|null/.test(a.e) || !a.alvo) ruins++; });
 }
 check('6.000 casos sem marcador vazio no texto', ruins === 0);
+check('nenhum medicamento contraindicado com dose a ajustar ao mesmo tempo', contra === 0);
 console.log(ok + '/' + (ok + falhas.length) + ' testes do motor passaram');
 if (falhas.length) { console.log('Falhas:\n- ' + falhas.join('\n- ')); process.exit(1); }

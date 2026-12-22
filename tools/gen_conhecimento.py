@@ -77,7 +77,7 @@ def med_de(l):
     t2 = re.search(r'toma\s+(\d)\s+por dia', l)
     if t2: n_toma = int(t2.group(1))
     inativo = bool(re.search(r'n[ãa]o toma|parou|desistiu|n[ãa]o iniciou', l, re.I))
-    sn = bool(re.search(r'\bSN\b|em caso de|nas crises|s[óo] quando', l)) and not re.search(r'continuamente|todos os dias|quase todos os dias|todo dia', l)
+    sn = bool(re.search(r'\bSN\b|em caso de|nas crises|s[óo] quando|quando falta', l)) and not re.search(r'continuamente|todos os dias|quase todos os dias|todo dia', l)
     n = n_toma if n_toma is not None else n_pres
     if 'continuamente' in l and n is None: n = n_pres
     dose_dia = round(dose * n, 3) if dose is not None and n else (dose if dose is not None and not sn else None)
@@ -197,6 +197,7 @@ def descreve(q):
         elif k == 'peso>=': P.append(f'peso ≥ {v} kg')
         elif k == 'peso<': P.append(f'peso < {v} kg')
         elif k == 'dose>': P.append(f'dose diária > {v}')
+        elif k == 'sn': P.append('uso quando necessário' if v else 'uso contínuo')
         elif k == 'dose<': P.append(f'dose diária < {v}')
         elif k == 'fertil': P.append('mulher em idade fértil')
         elif k == 'contracepcao': P.append('sem contracepção informada' if v is False else 'com contracepção')

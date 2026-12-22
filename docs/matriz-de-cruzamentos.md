@@ -323,9 +323,9 @@ Classes: contraceptivo
 
 | Gatilho | Blocos | PF | Peso | Texto do gabarito | Fonte |
 |---|---|---|---|---|---|
-| fumante e idade ≥ 35 | Perfil | sp9 · Medicamento inapropriado ou contraindicado | E | Contraceptivo oral combinado em fumante com 35 anos ou mais: risco alto de trombose e infarto (critério 4 da OMS). | Manual de Gestação de Alto Risco e Pré-natal (Ministério da Saúde) |
-| enxaqueca aura | Experiência/Outros/Perfil | sp9 · Medicamento inapropriado ou contraindicado | E | Contraceptivo oral combinado com enxaqueca com aura: risco de AVC. | Manual de Gestação de Alto Risco e Pré-natal (Ministério da Saúde) |
-| PA sistólica > 159 | Situação/Outros | sp9 · Medicamento inapropriado ou contraindicado | E | Contraceptivo oral combinado com PA de [pas] mmHg ou mais: contraindicado. | Manual de Gestação de Alto Risco e Pré-natal (Ministério da Saúde) |
+| fumante e idade ≥ 35 | Perfil | sp9 · Medicamento inapropriado ou contraindicado | E | Contraceptivo oral combinado em fumante com 35 anos ou mais: risco alto de trombose e infarto (critério 4 da OMS). | Critérios médicos de elegibilidade para uso de contraceptivos (OMS) |
+| enxaqueca aura | Experiência/Outros/Perfil | sp9 · Medicamento inapropriado ou contraindicado | E | Contraceptivo oral combinado com enxaqueca com aura: risco de AVC. | Critérios médicos de elegibilidade para uso de contraceptivos (OMS) |
+| PA sistólica > 159 | Situação/Outros | sp9 · Medicamento inapropriado ou contraindicado | E | Contraceptivo oral combinado com PA de [pas] mmHg ou mais: contraindicado. | Critérios médicos de elegibilidade para uso de contraceptivos (OMS) |
 
 ### Dapagliflozina
 
@@ -808,7 +808,7 @@ Classes: corticoide
 | Gatilho | Blocos | PF | Peso | Texto do gabarito | Fonte |
 |---|---|---|---|---|---|
 | diabetes tipo 2 ou diabetes tipo 1 e medicamento em uso | Situação/Outros | mo3 · Necessidade de automonitoramento | E | Prednisona eleva a glicemia: intensificar o automonitoramento no diabetes. | Diretriz da Sociedade Brasileira de Diabetes 2025 |
-| dose diária > 7.5 e sem bisfosfonato nem calcio | Situação | sp3 · Necessidade de tratamento preventivo | A | Prednisona acima de 7,5 mg/dia por mais de 3 meses: prevenir osteoporose (cálcio, vitamina D e avaliar bisfosfonato). | Diretrizes brasileiras para osteoporose (ABRASSO, FEBRASGO) |
+| dose diária > 7.5 e uso contínuo e sem bisfosfonato nem calcio | Situação | sp3 · Necessidade de tratamento preventivo | A | Prednisona acima de 7,5 mg/dia por mais de 3 meses: prevenir osteoporose (cálcio, vitamina D e avaliar bisfosfonato). | Diretrizes brasileiras para osteoporose (ABRASSO, FEBRASGO) |
 
 ### Propranolol
 
@@ -816,7 +816,7 @@ Classes: bb_ns
 
 | Gatilho | Blocos | PF | Peso | Texto do gabarito | Fonte |
 |---|---|---|---|---|---|
-| asma ou DPOC | Situação/Outros | sp9 · Medicamento inapropriado ou contraindicado | E | Propranolol é betabloqueador não seletivo: contraindicado na asma e evitado na DPOC. | GINA 2025 (asma) |
+| asma ou DPOC | Situação/Outros | sp9 · Medicamento inapropriado ou contraindicado | E | Propranolol é betabloqueador não seletivo: contraindicado na asma e evitado na DPOC. | GINA 2025 (asma) e GOLD 2025 (DPOC) |
 | diabetes tipo 1 ou diabetes tipo 2 e em uso de insulina | Situação/Outros | sp16 · Alternativa terapêutica mais segura | E | Propranolol mascara os sinais de hipoglicemia em quem usa insulina. | Diretriz da Sociedade Brasileira de Diabetes 2025 |
 | hipertensão e sem doença arterial coronariana nem fibrilação atrial | Situação, Situação/Outros | sp15 · Alternativa terapêutica mais efetiva | A | Propranolol não é primeira linha na hipertensão. | Diretriz Brasileira de Hipertensão Arterial 2025 (SBC, SBH, SBN) |
 
@@ -1101,6 +1101,9 @@ A e B podem ser um medicamento ou uma classe. Os dois precisam estar em uso; pod
 
 | Gatilho | Blocos | Alvo | PF | Peso | Texto | Fonte |
 |---|---|---|---|---|---|---|
+| sal light e em uso de sraa | Experiência/Outros/Perfil, Situação/Outros | Sal light | sp14 | E | O sal light é rico em cloreto de potássio: com IECA, BRA ou outro medicamento que retém potássio, há risco de hiperpotassemia. Trocar por redução de sal e temperos naturais. | Bases de interação (Micromedex, Lexicomp) e bula |
+| sal light e doença renal crônica e sem sraa | Experiência/Outros/Perfil, Situação/Outros | Sal light | sp14 | E | O sal light é rico em cloreto de potássio: evitar na doença renal crônica pelo risco de hiperpotassemia. | KDIGO 2024 (DRC) e KDIGO diabetes na DRC |
+| deseja gestar e sem folato | Experiência/Outros/Perfil | Planejamento da gravidez | sp3 | E | Quer engravidar e não usa ácido fólico: começar antes da concepção para prevenir defeitos do tubo neural, com dose definida pelo médico (maior em quem usa anticonvulsivante). | Recomendações da FEBRASGO e do Ministério da Saúde para o planejamento da gravidez |
 | hipertensão e PA fora da meta individual | Situação/Outros | Hipertensão | re2 | E | PA [pas]/[pad] mmHg acima da meta ([meta_pa]). | Diretriz Brasileira de Hipertensão Arterial 2025 (SBC, SBH, SBN) |
 | hipertensão e PA sistólica < 100 | Situação/Outros | Hipotensão | re3 | E | PA [pas]/[pad] mmHg: hipotensão; rever os anti-hipertensivos. | Diretriz Brasileira de Hipertensão Arterial 2025 (SBC, SBH, SBN) |
 | hipertensão e sem PA sistólica recente | Situação/Outros | Hipertensão | mo2 | A | Hipertensão sem PA aferida recentemente. | Diretriz Brasileira de Hipertensão Arterial 2025 (SBC, SBH, SBN) |

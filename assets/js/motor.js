@@ -12,7 +12,7 @@
   function arr(v) { return v == null ? [] : (Array.isArray(v) ? v : [v]); }
   function fmt(v) {
     if (typeof v !== 'number') return v == null ? '' : String(v);
-    var r = Math.abs(v) >= 100 ? Math.round(v) : Math.round(v * 10) / 10;
+    var r = Math.abs(v) >= 100 ? Math.round(v) : Math.abs(v) < 1 ? Math.round(v * 1000) / 1000 : Math.round(v * 10) / 10;
     return String(r).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   }
   function props(m) {
@@ -146,6 +146,7 @@
         case 'fato': return !!(F.fatos[v] || (v === 'quedas' && 'queda' in F.sint));
         case 'sem_fato': return !F.fatos[v];
         case 'ativo': return med ? med.ativo === v : true;
+        case 'sn': return med ? !!med.sn === v : false;
         case 'xr': return med ? !!med.xr === v : false;
         case 'any': return v.some(function (x) { return avalia(x, F, med, excl); });
         case 'all': return v.every(function (x) { return avalia(x, F, med, excl); });
@@ -241,6 +242,9 @@
       if (vistos[ch] != null) { if (a.ess && !out[vistos[ch]].ess) out[vistos[ch]] = a; return; }
       vistos[ch] = out.length; out.push(a);
     });
+    // não se ajusta a dose de um medicamento que é contraindicado para este paciente
+    var contra = {}; out.forEach(function (a) { if (a.c === 'sp9' && a.ess) contra[a.alvo.toLowerCase()] = 1; });
+    out = out.filter(function (a) { return !((a.c === 'sp4' || a.c === 'sp5') && contra[a.alvo.toLowerCase()]); });
     // a interação "tripla ameaça" já contém a dupla
     return out.filter(function (a) { return !(a.c === 'sp13' && !a.ess && out.some(function (b) { return b !== a && b.c === a.c && b.ess && b.alvo === a.alvo; })); });
   }

@@ -772,7 +772,7 @@
   }
   function placarTreino() {
     var b = $('trPlacar'); b.textContent = ''; if (!PL) return;
-    var v = el('div', 'pl-vidas'); v.setAttribute('aria-label', PL.vidas + ' de 3 vidas'); for (var i = 0; i < 3; i++) v.appendChild(ico('coracao', i < PL.vidas ? 'cheio' : 'vazio')); b.appendChild(v);
+    var v = el('div', 'pl-vidas'); v.setAttribute('role', 'img'); v.setAttribute('aria-label', PL.vidas + ' de 3 vidas'); for (var i = 0; i < 3; i++) v.appendChild(ico('coracao', i < PL.vidas ? 'cheio' : 'vazio')); b.appendChild(v);
     [['Caso', Math.min(PL.n, 10) + '/10'], ['Pontos', String(PL.pts)], ['Sequência', String(E.quiz.seq)], ['Recorde', String(E.quiz.recorde || 0)]].forEach(function (x) { var d = el('div', 'pl-st' + (x[0] === 'Sequência' && E.quiz.seq >= 3 ? ' quente' : '')); d.appendChild(el('span', null, x[0])); var st = el('strong'); if (x[0] === 'Sequência') st.appendChild(ico('chama')); st.appendChild(document.createTextNode(x[1])); d.appendChild(st); b.appendChild(d); });
     var t = el('button', 'btn small pl-cron', cronOn() ? 'Cronômetro: ligado' : 'Cronômetro: desligado'); t.type = 'button'; t.setAttribute('aria-pressed', String(E.cron !== false));
     if (document.body.classList.contains('proj')) t.disabled = true;

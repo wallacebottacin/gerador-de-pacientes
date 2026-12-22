@@ -26,6 +26,20 @@ def check(name, cond, info=''):
     print(('  OK  ' if cond else 'FALHOU') + f'  {name}' + (f'  [{info}]' if info and not cond else ''))
 
 
+# Páginas de leitura: existem, estão no sitemap, são legíveis sem JavaScript e seguem os dados do aplicativo
+def _paginas_de_leitura():
+    import pathlib, re as _re
+    raiz = pathlib.Path(__file__).resolve().parent.parent; mapa = (raiz / 'sitemap.xml').read_text(encoding='utf-8')
+    fluxo = next((raiz / '.github/workflows').glob('*.yml')).read_text(encoding='utf-8')
+    for slug in ['problemas-da-farmacoterapia', 'casos-clinicos/diabetes-hipertensao-doenca-renal', 'casos-clinicos/fibrilacao-atrial-varfarina-idosa', 'casos-clinicos/hipotireoidismo-gestante', 'casos-clinicos/epilepsia-valproato-planeja-gravidez', 'casos-clinicos/asma-sem-controle', 'casos-clinicos/pos-infarto-diabetes-obesidade', 'casos-clinicos/dpoc-betabloqueador', 'casos-clinicos']:
+        h = (raiz / slug / 'index.html').read_text(encoding='utf-8')
+        texto = _re.sub(r'<[^>]+>', ' ', h[h.index('<main'):h.index('</main>')])
+        check('página ' + slug + ': no sitemap, publicada e com texto no HTML', f'/{slug}/</loc>' in mapa and slug.split('/')[0] in fluxo and len(texto.split()) > 300 and h.count('<h1') == 1)
+    ini = (raiz / 'index.html').read_text(encoding='utf-8')
+    check('resumo do produto na página inicial', 'id="em-resumo"' in ini and 'Quanto custa' in ini)
+
+_paginas_de_leitura()
+
 def ler(p):
     return open(os.path.join(ROOT, p), encoding='utf-8').read()
 
